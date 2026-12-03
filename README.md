@@ -15,3 +15,6 @@ Varje färdighet har:
 
 ## Innehåll
 Färdigheterna ligger i listan `SKILLS` i `index.html`. Tanken är att flytta dem till egna datafiler och senare ge lärare ett sätt att redigera utan att röra koden.
+
+## Bilder
+Bilderna i `img/` är skapade med Gemini och utklippta för appen. Armbilden i venprovet används som bakgrund.

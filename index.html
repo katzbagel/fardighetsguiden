@@ -150,7 +150,7 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
 .anim.v2{grid-template-columns:minmax(0,1fr)}
 @media(min-width:900px){.anim.v2{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start}.anim.v2 .vtop{top:16px}}
 .vtop{position:sticky;top:env(safe-area-inset-top,0px);z-index:3;background:var(--surf);padding-block:6px}
-.v2 .scene{max-width:520px}
+.v2 .scene{max-width:560px;border-radius:10px}
 .pat{display:flex;gap:12px;align-items:center;margin-bottom:10px}
 .pat .av{width:44px;height:44px;border-radius:50%;background:var(--mint);display:grid;place-items:center;font-weight:800;color:var(--green);flex:none}
 .bubble{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:16px}
@@ -180,10 +180,15 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
 .tray2{display:flex;flex-wrap:wrap;gap:8px}
 .it{padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:600;font-size:15px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;min-height:44px;display:flex;align-items:center}
 .it.clk{cursor:pointer;border-style:dashed}
-.drops{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-.dz{border:2px dashed var(--line);border-radius:12px;padding:16px;text-align:center;font-weight:600;color:var(--mute)}
+.drops{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+.dz{border:2px dashed var(--line);border-radius:12px;padding:8px;text-align:center;font-weight:600;color:var(--mute)}
 .ghost{position:fixed;z-index:1000;pointer-events:none;opacity:.92;transform:scale(1.05);box-shadow:0 6px 16px rgba(0,0,0,.25);margin:0}
 #vId[hidden],#vAsk[hidden],#vCmp[hidden]{display:none}
+.it.pic{flex-direction:column;justify-content:flex-start;gap:4px;width:96px;padding:6px;background:#fff;color:#111;font-size:13px;text-align:center;line-height:1.2}
+.it.pic img{width:80px;height:80px;object-fit:contain;pointer-events:none}
+.dz{display:flex;align-items:center;justify-content:center;gap:8px;background:#fff;color:#333;min-height:48px}
+.dz img{width:40px;height:40px;object-fit:contain;pointer-events:none}
+.note2{margin:-4px 0 8px;font-size:14px;color:var(--mute)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -545,7 +550,7 @@ function kapScene(s){const f=s.f!=null?FING[s.f]:null,cx=f?f.x+f.w/2:0;
     <text x="35" y="${s.val?38:40}" text-anchor="middle" style="font:700 ${s.val?17:22}px Figtree,sans-serif;fill:#10201a">${s.val?s.val.toFixed(1).replace('.',','):'– –'}</text>${s.val?'<text x="35" y="49" text-anchor="middle" style="font:600 8px Figtree,sans-serif;fill:#10201a">mmol/l</text>':''}
     <rect x="29" y="-26" width="12" height="30" fill="#e9eef2" stroke="#8a96a3"/></g>`}
   return o}
-function venScene(s){const vein='M360 132Q280 124 214 106Q150 92 0 86',V=s.stas?.85:.35;
+function venScene(s){if(s.photo)return venPhoto(s);const vein='M360 132Q280 124 214 106Q150 92 0 86',V=s.stas?.85:.35;
   let o=`<path d="M0 46Q120 40 200 52L360 66V150L200 156Q120 160 0 154Z" ${SKIN}/>
   <path d="${vein}" stroke="#4d6fb3" stroke-width="${s.stas?8:6}" fill="none" opacity="${V}" stroke-linecap="round"/>
   <path d="M200 58Q192 104 200 152" stroke="#a8724e" stroke-width="2" fill="none" opacity=".6"/>
@@ -557,6 +562,14 @@ function venScene(s){const vein='M360 132Q280 124 214 106Q150 92 0 86',V=s.stas?
   if(s.needle){const x=s.site.x,y=s.site.y;o+=`<g transform="rotate(-14 ${x} ${y})"><line x1="${x}" y1="${y}" x2="${x+26}" y2="${y}" stroke="#7d8790" stroke-width="2"/><rect x="${x+26}" y="${y-9}" width="70" height="18" rx="4" fill="#eef2f5" stroke="#7d8790"/>${s.tube?`<rect x="${x+40}" y="${y-6}" width="62" height="12" rx="5" fill="${TUBES[s.tube].c}" stroke="#555"/><rect x="${x+42}" y="${y-4}" width="${s.fill||0}" height="8" fill="#9b1118" opacity=".85"/>`:''}</g>`}
   if(s.plaster)o+=`<rect x="${s.site.x-14}" y="${s.site.y-9}" width="28" height="18" rx="5" fill="#f1d6b8" stroke="#c9a27c"/>`;
   if(s.done&&s.done.length)o+=s.done.map((t,i)=>`<rect x="${250+i*22}" y="166" width="14" height="30" rx="5" fill="${TUBES[t].c}" stroke="#555"/>`).join('');
+  return o}
+function venPhoto(s){let o=`<image href="img/ven-arm.jpg" x="0" y="0" width="360" height="201" preserveAspectRatio="xMidYMid slice"/>`;
+  if(s.stas)o+=`<rect x="82" y="58" width="16" height="80" rx="5" fill="#2f5fb5" stroke="#1d3f80"/><rect x="84" y="88" width="12" height="16" rx="2" fill="#1d3f80"/>`;
+  if(s.site&&s.wet)o+=`<ellipse cx="${s.site.x}" cy="${s.site.y}" rx="24" ry="16" fill="#bfe6ff" opacity=".55"/>`;
+  if(s.site&&!s.needle&&!s.plaster)o+=`<circle cx="${s.site.x}" cy="${s.site.y}" r="7" fill="none" stroke="#1fae6b" stroke-width="3"/>`;
+  if(s.needle){const x=s.site.x,y=s.site.y;o+=`<g transform="rotate(-14 ${x} ${y})"><line x1="${x}" y1="${y}" x2="${x+26}" y2="${y}" stroke="#7d8790" stroke-width="2"/><rect x="${x+26}" y="${y-9}" width="70" height="18" rx="4" fill="#eef2f5" fill-opacity=".9" stroke="#7d8790"/>${s.tube?`<rect x="${x+40}" y="${y-6}" width="62" height="12" rx="5" fill="${TUBES[s.tube].c}" stroke="#555"/><rect x="${x+42}" y="${y-4}" width="${s.fill||0}" height="8" fill="#9b1118" opacity=".85"/>`:''}</g>`}
+  if(s.plaster)o+=`<circle cx="${s.site.x}" cy="${s.site.y}" r="11" fill="#e3b48f" stroke="#b98a66"/>`;
+  if(s.done&&s.done.length)o+=s.done.map((t,i)=>`<rect x="${290+i*16}" y="170" width="11" height="28" rx="4" fill="${TUBES[t].c}" stroke="#555"/>`).join('');
   return o}
 function veinHit(x,y){let best=1e9;for(let t=0;t<=1;t+=.01){const a=t<.5?t*2:(t-.5)*2;let px,py;if(t<.5){px=360-146*a;py=132-26*a}else{px=214-214*a;py=106-20*a}best=Math.min(best,Math.hypot(px-x,py-y))}return best}
 const PROCS={
@@ -656,11 +669,12 @@ const VPATS=[
 {n:'Karin Lindqvist',pnr:'19450127-8883',lab:'19450219-8429',tubes:['bla','gron','lila','gra'],an:{bla:'PK(INR)',gron:'Kreatinin',lila:'Blodstatus',gra:'Glukos'}},
 {n:'Erik Sandberg',pnr:'19450202-4732',lab:'19450202-4732',tubes:['bla','gul','lila'],an:{bla:'APTT',gul:'Kolesterol',lila:'HbA1c'}},
 {n:'Leila Haddad',pnr:'19941207-2382',lab:'19941207-2382',tubes:['gul','gron','lila'],an:{gul:'TSH',gron:'Kreatinin',lila:'Blodstatus'}}];
+const IMG={hand:'hand',stas:'stas',sprit:'sprit',kanyl:'kanyl',komp:'komp',plaster:'plaster',used:'kanyl'};
 const ITEMS={hand:'Handsprit',stas:'Stas',sprit:'Spritkompress',wait:'Vänta tills huden torkat',kanyl:'Kanyl och hållare',komp:'Torr kompress',plaster:'Plåster',lans:'Lansett',used:'Använd kanyl',doc:'Dokumentera'};
 const barcode=s=>{let x=0,o='';const d=s.replace(/\D/g,'');for(let i=0;i<d.length*2;i++){const w=1+((+d[i%d.length]+i)%3);if(i%2===0)o+=`<rect x="${x}" y="0" width="${w}" height="18"/>`;x+=w+1}return`<svg class="bc" viewBox="0 0 ${x} 18" preserveAspectRatio="none">${o}</svg>`};
 const VEN2_HTML=`<div class="wrap"><section class="anim v2" aria-label="Övning: venprov">
 <header><h2 style="margin:0">Öva: venprov steg för steg</h2><p>Dra saker från brickan till rätt ställe på bilden, till dina händer eller till stickburken. Tryck på stasen för att lossa den. Du får en ledtråd om du gör fel två gånger.</p></header>
-<div class="vtop"><svg class="scene" id="vScene" viewBox="0 0 360 210" role="img" aria-label="Patientens arm"></svg>
+<div class="vtop"><svg class="scene" id="vScene" viewBox="0 0 360 201" role="img" aria-label="Patientens arm"></svg><div class="drops"><div class="dz" data-drop="hands"><img src="img/handskar.jpg" alt="" draggable="false"><span>Dina händer</span></div><div class="dz" data-drop="burk"><img src="img/burk.jpg" alt="" draggable="false"><span>Stickburk</span></div></div>
 <div class="readrow" style="margin-top:6px"><span class="ear" id="vN">1</span><div><small id="vStep"></small><div id="vQ" style="font-weight:700;font-size:18px"></div></div></div>
 <div class="msg" id="vMsg" aria-live="polite"></div></div>
 <div class="vpanel">
@@ -669,8 +683,8 @@ const VEN2_HTML=`<div class="wrap"><section class="anim v2" aria-label="Övning:
 <div class="btns" style="justify-content:flex-start" id="vCmp" hidden><button class="btn" data-c="ok">Stämmer, fortsätt</button><button class="btn2" data-c="stop">Stämmer inte, avbryt</button></div></div>
 <h3 class="vh" id="vShH">Etiketter</h3><div class="sheet" id="vSheet"></div>
 <h3 class="vh">Rör</h3><div class="rack" id="vRack"></div>
-<h3 class="vh">Brickan</h3><div class="tray2" id="vTray"></div>
-<div class="drops"><div class="dz" data-drop="hands">Dina händer</div><div class="dz" data-drop="burk">Stickburk</div></div>
+<h3 class="vh">Brickan</h3><p class="note2">Dra en sak till rätt ställe. Knapparna med streckad kant trycker du på.</p><div class="tray2" id="vTray"></div>
+
 <ol class="log" id="vLog"></ol>
 <div class="btns" style="justify-content:flex-start;margin-top:12px"><button class="btn2" id="vNew">Ny patient</button></div>
 <p style="color:var(--mute);font-size:14px;margin:12px 0 0">Personnumren är testpersonnummer från Skatteverket och tillhör ingen verklig person. Rörordning och rutiner för märkning följer laboratoriets och arbetsplatsens anvisningar.</p>
@@ -696,7 +710,7 @@ function ven2Init(){
     ...(LABEL_BEFORE?[]:[{labels:true,log:'Etiketter på rören'}]),
     {click:'doc',ok:'Du kontrollerar rören mot remissen och dokumenterar tid och signatur.',hint:'Sista steget gäller papperen.',log:'Kontroll och dokumentation'}]};
   function reset(){clearTimeout(timer);P=VPATS[Math.floor(Math.random()*VPATS.length)];
-    st={ph:'id',i:0,errs:0,miss:0,asked:false,labeled:{},S:steps(),s:{done:[]},stamp:stamp()};
+    st={ph:'id',i:0,errs:0,miss:0,asked:false,labeled:{},S:steps(),s:{done:[],photo:true},stamp:stamp()};
     $('vLog').innerHTML='';say('');$('vId').hidden=false;$('vCmp').hidden=true;$('vAsk').hidden=false;
     $('vAv').textContent=P.n[0];$('vSay').textContent='Patienten sitter i provtagningsstolen.';
     $('vAsk').querySelector('[data-q=yn]').textContent=`Är du ${P.n}?`;
@@ -711,7 +725,7 @@ function ven2Init(){
   function renderSheet(){const all=P.tubes.every(k=>st.labeled[k]);$('vSheet').hidden=all;$('vShH').hidden=all;$('vSheet').innerHTML=P.tubes.map(t=>st.labeled[t]?`<div class="lab used"></div>`:labelHTML(t)).join('')}
   function renderRack(){$('vRack').innerHTML=Object.keys(TUBES).map(t=>{const L=st.labeled[t],used=st.s.done.includes(t);return`<div class="tube${used?' full':''}" data-drop="tube:${t}" data-tube="${t}"><i style="background:${TUBES[t].c}"></i><div class="tb">${L?`<span class="tl"><b>${pn(P.lab).slice(3)}</b> ${nm()} ${AB[P.an[t]]||P.an[t]}</span>`:''}</div><small>${TUBES[t].n}</small></div>`}).join('')}
   function renderTray(){const ks=['hand','stas','sprit','wait','kanyl','komp','plaster','lans',...(st.s.used?['used']:[]),'doc'];
-    $('vTray').innerHTML=ks.map(k=>`<div class="it${k==='wait'||k==='doc'?' clk':''}" data-it="${k}" tabindex="0" role="button">${ITEMS[k]}</div>`).join('')}
+    $('vTray').innerHTML=ks.map(k=>{const im=IMG[k];return`<div class="it${k==='wait'||k==='doc'?' clk':''}${im?' pic':''}" data-it="${k}" tabindex="0" role="button">${im?`<img src="img/${im}.jpg" alt="" draggable="false">`:''}<span>${ITEMS[k]}</span></div>`}).join('')}
   function say(h,c){$('vMsg').innerHTML=h?`<p${c?` class="${c}"`:''}>${h}</p>`:''}
   function render(){svg.innerHTML=venScene(st.s);const n=st.S.length;
     const step=st.S[st.i];
@@ -738,8 +752,8 @@ function ven2Init(){
   function zoneAt(x,y){const p=svgPt(svg,{clientX:x,clientY:y}),s=st.s;
     if(s.needle&&s.site&&p.x>s.site.x+15&&p.x<s.site.x+115&&Math.abs(p.y-(s.site.y-14))<34)return{z:'holder',p};
     if(s.site&&Math.hypot(p.x-s.site.x,p.y-s.site.y)<30)return{z:'site',p};
-    if(s.stas&&p.x>104&&p.x<148&&p.y>30&&p.y<170)return{z:'stas',p};
-    if(p.x>30&&p.x<185&&p.y>40&&p.y<160)return{z:'upperarm',p};
+    if(s.stas&&p.x>72&&p.x<108&&p.y>45&&p.y<150)return{z:'stas',p};
+    if(p.x>15&&p.x<122&&p.y>45&&p.y<140)return{z:'upperarm',p};
     if(p.y>40&&p.y<160)return{z:'arm',p};return{z:null,p}}
   function dropOn(kind,key,t,x,y){
     let zone=null;if(t){const d=t.closest('[data-drop]');if(d)zone=d.dataset.drop;else if(t.closest('#vScene'))zone=zoneAt(x,y).z}
@@ -764,7 +778,7 @@ function ven2Init(){
     if(step.drag===key)return wrong('Rätt sak, men fel ställe.');
     wrong(key==='lans'?'En lansett används vid kapillärprov, inte vid venprov.':'Inte nu.')}
   function tapScene(e){if(st.ph!=='go')return;const step=st.S[st.i];if(!step)return;const{z,p}=zoneAt(e.clientX,e.clientY);
-    if(step.tap==='vein'){const d=veinHit(p.x,p.y);if(d>12)return say('Där finns inget kärl. Leta efter venen som syns tydligare nu.','bad');if(p.x<170||p.x>245)return say('Välj kärlet i armvecket. Där är venerna stora och lätta att nå.','bad');st.s.site={x:p.x,y:p.y};return next(step,'Bra val, ett tydligt kärl i armvecket. Den gröna ringen visar stickstället.')}
+    if(step.tap==='vein'){const inCrease=((p.x-142)/22)**2+((p.y-100)/20)**2<=1,onArm=p.x>10&&p.x<350&&p.y>55&&p.y<135;if(!onArm)return say('Tryck på armen, där du ser ett kärl.','bad');if(!inCrease)return say('Välj kärlet i armvecket. Där är venerna stora och lätta att nå.','bad');st.s.site={x:p.x,y:p.y};return next(step,'Bra val, ett tydligt kärl i armvecket. Den gröna ringen visar stickstället.')}
     if(step.tap&&step.tap===z)return next(step);
     if(z==='stas'||z==='holder')wrong('Inte nu.')}
   svg.addEventListener('click',tapScene);
