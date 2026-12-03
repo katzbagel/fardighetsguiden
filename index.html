@@ -171,9 +171,6 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
 .lab.used{background:transparent;border:1px dashed light-dark(#b9c2ca,#3a4a44);box-shadow:none;cursor:default}
 .rack{display:flex;gap:6px;flex-wrap:wrap}
 .tube{display:grid;justify-items:center;gap:2px;width:58px;padding:4px 0;border-radius:8px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
-.tube i{width:32px;height:14px;border-radius:4px 4px 2px 2px;border:1px solid #444}
-.tube .tb{width:28px;height:72px;border:1px solid #777;border-top:0;border-radius:0 0 13px 13px;background:light-dark(#f7fafc,#2a3530);position:relative;overflow:hidden}
-.tube.full .tb{background:linear-gradient(to top,#9b1118 0,#9b1118 72%,transparent 72%)}
 .tube .tl{position:absolute;left:2px;right:0;top:4px;bottom:10px;background:#fff;color:#111;font:6.5px/1.1 Arial,sans-serif;padding:1px;writing-mode:vertical-rl;transform:rotate(180deg);overflow:hidden;white-space:nowrap}
 .tube .tl b{font-size:7.5px}
 .tube small{font-size:12px;color:var(--mute)}
@@ -189,6 +186,15 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
 .dz{display:flex;align-items:center;justify-content:center;gap:8px;background:#fff;color:#333;min-height:48px}
 .dz img{width:40px;height:40px;object-fit:contain;pointer-events:none}
 .note2{margin:-4px 0 8px;font-size:14px;color:var(--mute)}
+.tube .tim{position:relative;height:138px;width:51px;background:#fff;border-radius:8px;padding:4px 5px;box-sizing:border-box}
+.tube .tim img{height:130px;width:auto;display:block;pointer-events:none}
+.tube .tim .tl{left:24%;right:26%;top:29%;bottom:26%;font-size:6px}
+.tube .tim .blood{position:absolute;left:27%;right:29%;top:76%;bottom:7%;background:#9b1118;border-radius:0 0 40% 40%/0 0 60% 60%;opacity:.9}
+.rack{display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:6px}
+.v2.nosticky .vtop{position:static}
+.sheet{display:flex!important;overflow-x:auto;gap:10px;scroll-snap-type:x proximity}
+.sheet[hidden]{display:none!important}
+.sheet .lab{flex:0 0 118px;scroll-snap-align:start}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -534,7 +540,7 @@ function cuffInit(){
 }
 /* ---------- Stegövningar (kapillärprov, venprov) ---------- */
 const TOOLS={hand:'Handsprit och handskar',tval:'Tvål och vatten',sprit:'Spritkompress',wait:'Vänta tills huden torkat',meter:'Glukosmätare och teststicka',lans:'Lansett',stas:'Stas',kanyl:'Kanyl och rörhållare',komp:'Torr kompress',plaster:'Plåster',burk:'Burk för stickande avfall',doc:'Dokumentera'};
-const TUBES={bla:{n:'Ljusblå',c:'#7ec8f0',t:'citrat'},gul:{n:'Gul',c:'#f2c94c',t:'serum'},gron:{n:'Grön',c:'#3aa35a',t:'heparin'},lila:{n:'Lila',c:'#9b6bd0',t:'EDTA'},gra:{n:'Grå',c:'#9aa0a6',t:'glukos'}};
+const TUBES={lila:{n:'Lila',a:'lila',c:'#9b6bd0',t:'EDTA'},bla:{n:'Ljusblå',a:'ljusblå',c:'#7ec8f0',t:'citrat'},gron:{n:'Grön',a:'gröna',c:'#3aa35a',t:'heparin'},gul:{n:'Gul',a:'gula',c:'#f2c94c',t:'serum'},gra:{n:'Grå',a:'grå',c:'#9aa0a6',t:'glukos'},rod:{n:'Röd',a:'röda',c:'#d33a2c',t:'serum utan gel'},ljusgron:{n:'Ljusgrön',a:'ljusgröna',c:'#7fdcb5',t:'heparin med gel'},rosa:{n:'Rosa',a:'rosa',c:'#f29ac6',t:'glukos, FC-mix'}};
 const FING=[{n:'pekfingret',x:92,w:27,y:34},{n:'långfingret',x:122,w:28,y:14},{n:'ringfingret',x:153,w:28,y:20},{n:'lillfingret',x:184,w:25,y:46}];
 const HAND_SVG=`<path d="M78 340L96 236Q150 224 204 236L222 340Z" ${SKIN}/>
 <g ${SKIN}>${FING.map(f=>`<rect x="${f.x}" y="${f.y}" width="${f.w}" height="${144-f.y}" rx="${f.w/2}"/>`).join('')}<rect x="196" y="118" width="30" height="96" rx="15" transform="rotate(32 211 206)"/></g>
@@ -723,11 +729,11 @@ function ven2Init(){
   function labelHTML(t){const id=`2000 6433-00${String(P.tubes.indexOf(t)*23%97+1).padStart(2,'0')}`;
     return`<div class="lab" data-lab="${t}"><div class="lh">${barcode(id)}<b>${id}</b><span>${CODE[t]}</span></div><div class="lb">${vbar(P.lab+t)}<div class="lv"><b>${pn(P.lab)}</b><span>${nm()}</span><span>${AB[P.an[t]]||P.an[t]}</span><small>${st.stamp}</small></div></div><div class="lf">KKF ${id.replace(/\D/g,'')}Abc</div></div>`}
   function renderSheet(){const all=P.tubes.every(k=>st.labeled[k]);$('vSheet').hidden=all;$('vShH').hidden=all;$('vSheet').innerHTML=P.tubes.map(t=>st.labeled[t]?`<div class="lab used"></div>`:labelHTML(t)).join('')}
-  function renderRack(){$('vRack').innerHTML=Object.keys(TUBES).map(t=>{const L=st.labeled[t],used=st.s.done.includes(t);return`<div class="tube${used?' full':''}" data-drop="tube:${t}" data-tube="${t}"><i style="background:${TUBES[t].c}"></i><div class="tb">${L?`<span class="tl"><b>${pn(P.lab).slice(3)}</b> ${nm()} ${AB[P.an[t]]||P.an[t]}</span>`:''}</div><small>${TUBES[t].n}</small></div>`}).join('')}
+  function renderRack(){$('vRack').innerHTML=Object.keys(TUBES).map(t=>{const L=st.labeled[t],used=st.s.done.includes(t);return`<div class="tube${used?' full':''}" data-drop="tube:${t}" data-tube="${t}"><div class="tim"><img src="img/ror-${t}.jpg" alt="" draggable="false">${used?'<span class="blood"></span>':''}${L?`<span class="tl"><b>${pn(P.lab).slice(3)}</b> ${nm()} ${AB[P.an[t]]||P.an[t]}</span>`:''}</div><small>${TUBES[t].n}</small></div>`}).join('')}
   function renderTray(){const ks=['hand','stas','sprit','wait','kanyl','komp','plaster','lans',...(st.s.used?['used']:[]),'doc'];
     $('vTray').innerHTML=ks.map(k=>{const im=IMG[k];return`<div class="it${k==='wait'||k==='doc'?' clk':''}${im?' pic':''}" data-it="${k}" tabindex="0" role="button">${im?`<img src="img/${im}.jpg" alt="" draggable="false">`:''}<span>${ITEMS[k]}</span></div>`}).join('')}
   function say(h,c){$('vMsg').innerHTML=h?`<p${c?` class="${c}"`:''}>${h}</p>`:''}
-  function render(){svg.innerHTML=venScene(st.s);const n=st.S.length;
+  function render(){svg.innerHTML=venScene(st.s);svg.closest('section').classList.toggle('nosticky',st.ph==='id'||st.ph==='lab');const n=st.S.length;
     const step=st.S[st.i];
     $('vN').textContent=st.ph==='id'?'ID':st.ph==='lab'?'Et':Math.min(st.i+1,n);
     $('vStep').textContent=st.ph==='id'?'Identitetskontroll':st.ph==='stop'?'Avbrutet':st.ph==='lab'?'Märk rören':st.ph==='end'?'Klart':`Steg ${st.i+1} av ${n}`;
@@ -761,7 +767,7 @@ function ven2Init(){
     if(st.ph==='stop'||st.ph==='end')return;
     if(kind==='lab'){if(st.ph!=='lab'){wrong(LABEL_BEFORE?'Rören är redan märkta.':'Märk rören när provtagningen är klar.');return}
       if(!zone||!zone.startsWith('tube:'))return;const tt=zone.slice(5);
-      if(tt!==key){wrong(`Etiketten för ${P.an[key]} ska på ett ${TUBES[key].n.toLowerCase()} rör, inte ett ${TUBES[tt].n.toLowerCase()}.`);return}
+      if(tt!==key){wrong(`Etiketten för ${P.an[key]} ska på röret med ${TUBES[key].n.toLowerCase()} kork, inte ${TUBES[tt].n.toLowerCase()}.`);return}
       st.labeled[key]=true;renderSheet();renderRack();
       if(P.tubes.every(k=>st.labeled[k])){if(LABEL_BEFORE){st.ph='go';$('vLog').insertAdjacentHTML('beforeend','<li>Rören märkta vid patienten</li>');say('Alla rör är märkta. Nu kan du börja provtagningen.','good');render()}else{const step=st.S[st.i];st.ph='go';next(step,'Rören är märkta.')}}
       else say('Rätt rör.','good');return}
@@ -770,7 +776,7 @@ function ven2Init(){
     if(kind==='tube'){if(!step.tube){wrong(st.s.needle?'Nu är det inte dags för ett nytt rör.':'Inte än. Kanylen måste sitta i venen innan du tar rör.');return}
       if(zone!=='holder'){say('Dra röret till hållaren på kanylen.','bad');return}
       if(st.s.done.includes(key)){say('Det röret är redan fyllt.','bad');return}
-      if(!P.tubes.includes(key)){wrong(`Det ${TUBES[key].n.toLowerCase()}a röret står inte på remissen.`);return}
+      if(!P.tubes.includes(key)){wrong(`Det ${TUBES[key].a} röret (${TUBES[key].t}) står inte på remissen.`);return}
       if(key!==step.tube){wrong('Fel ordning. Ta rören i ordningen koagulation (ljusblå), serum (gul), heparin (grön), EDTA (lila), glukos (grå).');return}
       st.s.tube=key;st.s.fill=0;let f=0;const iv=setInterval(()=>{f+=6;st.s.fill=Math.min(58,f);svg.innerHTML=venScene(st.s);if(f>=58)clearInterval(iv)},60);
       st.s.done.push(key);next(step);return}
