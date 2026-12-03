@@ -147,6 +147,54 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
 .msg p.bad{color:light-dark(#9c2a14,#ff9c84)}
 .log{margin:16px 0 0;padding-left:22px;color:var(--mute);font-size:15px}
 .log li{margin-bottom:2px}
+.anim.v2{grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.anim.v2{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start}.anim.v2 .vtop{top:16px}}
+.vtop{position:sticky;top:env(safe-area-inset-top,0px);z-index:3;background:var(--surf);padding-block:6px}
+.v2 .scene{max-width:560px;border-radius:10px}
+.pat{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.pat .av{width:44px;height:44px;border-radius:50%;background:var(--mint);display:grid;place-items:center;font-weight:800;color:var(--green);flex:none}
+.bubble{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:16px}
+.vh{font-size:16px;margin:18px 0 8px}
+.sheet[hidden],.vh[hidden]{display:none}
+.sheet{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px;background:light-dark(#e6eaee,#1c2a25);padding:10px;border-radius:8px}
+.lab{background:#fff;color:#111;border-radius:4px;padding:5px 6px 4px;font:12px/1.2 Arial,Helvetica,sans-serif;display:grid;grid-template-rows:auto 1fr auto;gap:3px;height:184px;box-shadow:0 1px 2px rgba(0,0,0,.3);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.lab .lh{display:grid;gap:1px;text-align:right}
+.lab .lh .bc{width:100%;height:12px;fill:#111}
+.lab .lh b{font-size:12px}
+.lab .lh span{font-size:11px;border-top:1px solid #111;padding-top:1px}
+.lab .lb{display:flex;gap:4px;min-height:0}
+.lab .vb{width:16px;height:100%;fill:#111;flex:none}
+.lab .lv{writing-mode:vertical-rl;transform:rotate(180deg);display:flex;flex-direction:column;gap:2px;font-size:10px;white-space:nowrap;overflow:hidden}
+.lab .lv b{font-size:12.5px;font-weight:700;letter-spacing:.02em}
+.lab .lv small{font-size:9px;margin-top:auto}
+.lab .lf{font-size:8px;border-top:1px solid #111;padding-top:1px;white-space:nowrap;overflow:hidden}
+.lab.used{background:transparent;border:1px dashed light-dark(#b9c2ca,#3a4a44);box-shadow:none;cursor:default}
+.rack{display:flex;gap:6px;flex-wrap:wrap}
+.tube{display:grid;justify-items:center;gap:2px;width:58px;padding:4px 0;border-radius:8px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+.tube .tl{position:absolute;left:2px;right:0;top:4px;bottom:10px;background:#fff;color:#111;font:6.5px/1.1 Arial,sans-serif;padding:1px;writing-mode:vertical-rl;transform:rotate(180deg);overflow:hidden;white-space:nowrap}
+.tube .tl b{font-size:7.5px}
+.tube small{font-size:12px;color:var(--mute)}
+.tray2{display:flex;flex-wrap:wrap;gap:8px}
+.it{padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:600;font-size:15px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;min-height:44px;display:flex;align-items:center}
+.it.clk{cursor:pointer;border-style:dashed}
+.drops{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+.dz{border:2px dashed var(--line);border-radius:12px;padding:8px;text-align:center;font-weight:600;color:var(--mute)}
+.ghost{position:fixed;z-index:1000;pointer-events:none;opacity:.92;transform:scale(1.05);box-shadow:0 6px 16px rgba(0,0,0,.25);margin:0}
+#vId[hidden],#vAsk[hidden],#vCmp[hidden]{display:none}
+.it.pic{flex-direction:column;justify-content:flex-start;gap:4px;width:96px;padding:6px;background:#fff;color:#111;font-size:13px;text-align:center;line-height:1.2}
+.it.pic img{width:80px;height:80px;object-fit:contain;pointer-events:none}
+.dz{display:flex;align-items:center;justify-content:center;gap:8px;background:#fff;color:#333;min-height:48px}
+.dz img{width:40px;height:40px;object-fit:contain;pointer-events:none}
+.note2{margin:-4px 0 8px;font-size:14px;color:var(--mute)}
+.tube .tim{position:relative;height:138px;width:51px;background:#fff;border-radius:8px;padding:4px 5px;box-sizing:border-box}
+.tube .tim img{height:130px;width:auto;display:block;pointer-events:none}
+.tube .tim .tl{left:24%;right:26%;top:29%;bottom:26%;font-size:6px}
+.tube .tim .blood{position:absolute;left:27%;right:29%;top:76%;bottom:7%;background:#9b1118;border-radius:0 0 40% 40%/0 0 60% 60%;opacity:.9}
+.rack{display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:6px}
+.v2.nosticky .vtop{position:static}
+.sheet{display:flex!important;overflow-x:auto;gap:10px;scroll-snap-type:x proximity}
+.sheet[hidden]{display:none!important}
+.sheet .lab{flex:0 0 118px;scroll-snap-align:start}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -180,7 +228,7 @@ qs:['Vad gör du i de närmaste tio sekunderna, och i vilken ordning?','Vilka sm
 vhb:'https://www.vardhandboken.se/vardhygien-infektioner-och-smittspridning/vardhygien/basala-hygienrutiner/handhygien/',vhbName:'Handhygien'},
 {id:'blodtryck',t:'vit',icon:'cuff',name:'Blodtrycksmätning, manuell',short:'Mät blodtrycket med manschett och stetoskop och bedöm värdet.',
 desc:'Blodtrycket säger något om hur hjärtat och kärlen arbetar. Manuell mätning ger ofta ett säkrare värde än automatisk när patienten har oregelbunden puls eller när värdet behöver kontrolleras. Ett rätt uppmätt värde kräver förberedelse, rätt utrustning och ett lugnt utförande.',
-pts:['Låt patienten vila några minuter innan, sittande eller liggande, och prata inte under mätningen.','Välj manschett efter armens omfång, för liten manschett ger för högt värde.','Armen stöds i hjärthöjd. Känn efter pulsen innan du pumpar upp manschetten.','Släpp ut luften långsamt och notera när ljuden börjar och när de försvinner.','Dokumentera värdet, vilken arm och patientens läge, och rapportera avvikelser.'],
+pts:['Låt patienten vila några minuter innan, sittande eller liggande, och prata inte under mätningen.','Välj manschett efter armens omfång, för liten manschett ger för högt värde.','Armen stöds i hjärthöjd. Känn efter pulsen innan du pumpar upp manschetten.','Lägg stetoskopet på armartären i armvecket, nedanför manschetten och inte under den.','Släpp ut luften långsamt och notera när ljuden börjar och när de försvinner.','Dokumentera värdet, vilken arm och patientens läge, och rapportera avvikelser.'],
 story:{who:'Ahmed, 67 år',where:'Hemsjukvård, eftermiddagsbesök',text:['Ahmed har nyligen fått ett nytt blodtrycksläkemedel. När du kommer har han just gått uppför trapporna med matkassar och verkar andfådd.','Han vill gärna att du mäter snabbt, för han ska strax iväg. Förra veckan var trycket 150/95.']},
 qs:['Vad behöver du ta hänsyn till innan du mäter, och hur förklarar du det för Ahmed?','Om värdet blir 105/60, vad kan det betyda med tanke på det nya läkemedlet, och vem kontaktar du?','Vilka fel i utförandet kan ge ett missvisande värde?'],
 vhb:'https://www.vardhandboken.se/undersokning-och-provtagning/blodtrycksmatning-manuell/',vhbName:'Blodtrycksmätning, manuell',anims:['cuff','bp']},
@@ -207,7 +255,7 @@ desc:'Venös provtagning görs ofta av undersköterskor på vårdcentraler, mott
 pts:['Identifiera patienten och kontrollera remissen innan du börjar.','Stasen får sitta åtdragen högst en minut. Släpp den så snart blodet rinner i röret.','Desinfektera huden och låt den lufttorka.','Ta rören i laboratoriets ordning, ofta koagulation, serum, heparin, EDTA och sist glukos. Vänd varje rör försiktigt direkt.','Dra ut röret före kanylen och aktivera stickskyddet direkt.'],
 story:{who:'Leila, 34 år',where:'Vårdcentral, morgon',text:['Leila ska lämna prover inför en operation. Hon berättar att hon svimmade förra gången hon tog blodprov och att hennes kärl är svåra att hitta.','Det är fullt i väntrummet och du har bokat 10 minuter.']},
 qs:['Hur förbereder du Leila och dig själv så att provtagningen blir trygg?','Vad gör du om du inte hittar något kärl efter första försöket?','Varför spelar ordningen på rören roll för analysen?'],
-vhb:'https://www.vardhandboken.se/undersokning-och-provtagning/blodprov/blodprov-venos-provtagning/',vhbName:'Blodprov, venös provtagning',anims:['ven']}
+vhb:'https://www.vardhandboken.se/undersokning-och-provtagning/blodprov/blodprov-venos-provtagning/',vhbName:'Blodprov, venös provtagning',anims:['ven2']}
 ];
 const app=document.getElementById('app');
 let filter=null,query='';
@@ -476,7 +524,7 @@ function cuffInit(){
     svg.innerHTML=s;
     const g=$('cCuff');if(g)g.addEventListener('pointerdown',e=>{try{svg.setPointerCapture(e.pointerId)}catch(x){}st.drag=svgPt(svg,e).x-st.x;e.preventDefault()})}
   function check(){const c=CUFFS[st.size],gap=(EL-(st.x+c.w))/K;
-    if(gap>=1.5&&gap<=3.5){$('cMsg').innerHTML=`<p><b class="ok">Bra!</b> Nedre kanten sitter ${gap.toFixed(1).replace('.',',')} cm ovanför armvecket. Då får stetoskopet plats på armartären under manschetten.</p>`;$('cTask').textContent='Klart! Tryck på Ny patient för att öva igen.'}
+    if(gap>=1.5&&gap<=3.5){$('cMsg').innerHTML=`<p><b class="ok">Bra!</b> Nedre kanten sitter ${gap.toFixed(1).replace('.',',')} cm ovanför armvecket. Då får stetoskopet plats på armartären i armvecket, fritt från manschetten. Lägg det aldrig under manschetten: det kan göra ont och manschetten ger skrapljud.</p>`;$('cTask').textContent='Klart! Tryck på Ny patient för att öva igen.'}
     else $('cMsg').innerHTML=gap<0?'<p>Manschetten täcker armvecket. Då får stetoskopet inte plats. Dra den uppåt mot axeln.</p>':gap<1.5?'<p>Lite för nära armvecket. Sikta på 2–3 cm.</p>':'<p>Manschetten sitter för högt upp. Dra den närmare armvecket, så att avståndet blir 2–3 cm.</p>'}
   svg.addEventListener('pointermove',e=>{if(st.drag==null)return;st.x=svgPt(svg,e).x-st.drag;draw()});
   const end=()=>{if(st.drag!=null){st.drag=null;check()}};svg.addEventListener('pointerup',end);svg.addEventListener('pointercancel',end);
@@ -492,7 +540,7 @@ function cuffInit(){
 }
 /* ---------- Stegövningar (kapillärprov, venprov) ---------- */
 const TOOLS={hand:'Handsprit och handskar',tval:'Tvål och vatten',sprit:'Spritkompress',wait:'Vänta tills huden torkat',meter:'Glukosmätare och teststicka',lans:'Lansett',stas:'Stas',kanyl:'Kanyl och rörhållare',komp:'Torr kompress',plaster:'Plåster',burk:'Burk för stickande avfall',doc:'Dokumentera'};
-const TUBES={bla:{n:'Ljusblå',c:'#7ec8f0',t:'citrat'},gul:{n:'Gul',c:'#f2c94c',t:'serum'},gron:{n:'Grön',c:'#3aa35a',t:'heparin'},lila:{n:'Lila',c:'#9b6bd0',t:'EDTA'},gra:{n:'Grå',c:'#9aa0a6',t:'glukos'}};
+const TUBES={lila:{n:'Lila',a:'lila',c:'#9b6bd0',t:'EDTA'},bla:{n:'Ljusblå',a:'ljusblå',c:'#7ec8f0',t:'citrat'},gron:{n:'Grön',a:'gröna',c:'#3aa35a',t:'heparin'},gul:{n:'Gul',a:'gula',c:'#f2c94c',t:'serum'},gra:{n:'Grå',a:'grå',c:'#9aa0a6',t:'glukos'},rod:{n:'Röd',a:'röda',c:'#d33a2c',t:'serum utan gel'},ljusgron:{n:'Ljusgrön',a:'ljusgröna',c:'#7fdcb5',t:'heparin med gel'},rosa:{n:'Rosa',a:'rosa',c:'#f29ac6',t:'glukos, FC-mix'}};
 const FING=[{n:'pekfingret',x:92,w:27,y:34},{n:'långfingret',x:122,w:28,y:14},{n:'ringfingret',x:153,w:28,y:20},{n:'lillfingret',x:184,w:25,y:46}];
 const HAND_SVG=`<path d="M78 340L96 236Q150 224 204 236L222 340Z" ${SKIN}/>
 <g ${SKIN}>${FING.map(f=>`<rect x="${f.x}" y="${f.y}" width="${f.w}" height="${144-f.y}" rx="${f.w/2}"/>`).join('')}<rect x="196" y="118" width="30" height="96" rx="15" transform="rotate(32 211 206)"/></g>
@@ -508,7 +556,7 @@ function kapScene(s){const f=s.f!=null?FING[s.f]:null,cx=f?f.x+f.w/2:0;
     <text x="35" y="${s.val?38:40}" text-anchor="middle" style="font:700 ${s.val?17:22}px Figtree,sans-serif;fill:#10201a">${s.val?s.val.toFixed(1).replace('.',','):'– –'}</text>${s.val?'<text x="35" y="49" text-anchor="middle" style="font:600 8px Figtree,sans-serif;fill:#10201a">mmol/l</text>':''}
     <rect x="29" y="-26" width="12" height="30" fill="#e9eef2" stroke="#8a96a3"/></g>`}
   return o}
-function venScene(s){const vein='M360 132Q280 124 214 106Q150 92 0 86',V=s.stas?.85:.35;
+function venScene(s){if(s.photo)return venPhoto(s);const vein='M360 132Q280 124 214 106Q150 92 0 86',V=s.stas?.85:.35;
   let o=`<path d="M0 46Q120 40 200 52L360 66V150L200 156Q120 160 0 154Z" ${SKIN}/>
   <path d="${vein}" stroke="#4d6fb3" stroke-width="${s.stas?8:6}" fill="none" opacity="${V}" stroke-linecap="round"/>
   <path d="M200 58Q192 104 200 152" stroke="#a8724e" stroke-width="2" fill="none" opacity=".6"/>
@@ -520,6 +568,14 @@ function venScene(s){const vein='M360 132Q280 124 214 106Q150 92 0 86',V=s.stas?
   if(s.needle){const x=s.site.x,y=s.site.y;o+=`<g transform="rotate(-14 ${x} ${y})"><line x1="${x}" y1="${y}" x2="${x+26}" y2="${y}" stroke="#7d8790" stroke-width="2"/><rect x="${x+26}" y="${y-9}" width="70" height="18" rx="4" fill="#eef2f5" stroke="#7d8790"/>${s.tube?`<rect x="${x+40}" y="${y-6}" width="62" height="12" rx="5" fill="${TUBES[s.tube].c}" stroke="#555"/><rect x="${x+42}" y="${y-4}" width="${s.fill||0}" height="8" fill="#9b1118" opacity=".85"/>`:''}</g>`}
   if(s.plaster)o+=`<rect x="${s.site.x-14}" y="${s.site.y-9}" width="28" height="18" rx="5" fill="#f1d6b8" stroke="#c9a27c"/>`;
   if(s.done&&s.done.length)o+=s.done.map((t,i)=>`<rect x="${250+i*22}" y="166" width="14" height="30" rx="5" fill="${TUBES[t].c}" stroke="#555"/>`).join('');
+  return o}
+function venPhoto(s){let o=`<image href="img/ven-arm.jpg" x="0" y="0" width="360" height="201" preserveAspectRatio="xMidYMid slice"/>`;
+  if(s.stas)o+=`<rect x="82" y="58" width="16" height="80" rx="5" fill="#2f5fb5" stroke="#1d3f80"/><rect x="84" y="88" width="12" height="16" rx="2" fill="#1d3f80"/>`;
+  if(s.site&&s.wet)o+=`<ellipse cx="${s.site.x}" cy="${s.site.y}" rx="24" ry="16" fill="#bfe6ff" opacity=".55"/>`;
+  if(s.site&&!s.needle&&!s.plaster)o+=`<circle cx="${s.site.x}" cy="${s.site.y}" r="7" fill="none" stroke="#1fae6b" stroke-width="3"/>`;
+  if(s.needle){const x=s.site.x,y=s.site.y;o+=`<g transform="rotate(-14 ${x} ${y})"><line x1="${x}" y1="${y}" x2="${x+26}" y2="${y}" stroke="#7d8790" stroke-width="2"/><rect x="${x+26}" y="${y-9}" width="70" height="18" rx="4" fill="#eef2f5" fill-opacity=".9" stroke="#7d8790"/>${s.tube?`<rect x="${x+40}" y="${y-6}" width="62" height="12" rx="5" fill="${TUBES[s.tube].c}" stroke="#555"/><rect x="${x+42}" y="${y-4}" width="${s.fill||0}" height="8" fill="#9b1118" opacity=".85"/>`:''}</g>`}
+  if(s.plaster)o+=`<circle cx="${s.site.x}" cy="${s.site.y}" r="11" fill="#e3b48f" stroke="#b98a66"/>`;
+  if(s.done&&s.done.length)o+=s.done.map((t,i)=>`<rect x="${290+i*16}" y="170" width="11" height="28" rx="4" fill="${TUBES[t].c}" stroke="#555"/>`).join('');
   return o}
 function veinHit(x,y){let best=1e9;for(let t=0;t<=1;t+=.01){const a=t<.5?t*2:(t-.5)*2;let px,py;if(t<.5){px=360-146*a;py=132-26*a}else{px=214-214*a;py=106-20*a}best=Math.min(best,Math.hypot(px-x,py-y))}return best}
 const PROCS={
@@ -612,7 +668,153 @@ function procInit(k){
   $('xReset').onclick=reset;stops.push(()=>clearTimeout(timer));
   reset();
 }
-const W={bp:{html:()=>BP_HTML,init:bpInit},pulse:{html:()=>PULSE_HTML,init:pulseInit},cuff:{html:()=>CUFF_HTML,init:cuffInit},kap:{html:()=>PROC_HTML('kap'),init:()=>procInit('kap')},ven:{html:()=>PROC_HTML('ven'),init:()=>procInit('ven')}};
+/* ---------- Venprov, dra och släpp ---------- */
+const LABEL_BEFORE=true; /* true: etiketter före sticket enligt rutin. false: efter provtagningen. */
+const VPATS=[
+{n:'Karin Lindqvist',pnr:'19450127-8883',lab:'19450127-8883'},
+{n:'Karin Lindqvist',pnr:'19450127-8883',lab:'19450219-8429'},
+{n:'Erik Sandberg',pnr:'19450202-4732',lab:'19450202-4732'},
+{n:'Leila Haddad',pnr:'19941207-2382',lab:'19941207-2382'}];
+/* Analyser per grupp i provtagningsordning. Rörtypen inom gruppen slumpas. Utkast: kontrollera mot laboratoriets anvisningar. */
+const AGRP=[{tubes:['bla'],an:['PK(INR)','APTT','D-dimer']},{tubes:['gul','rod'],an:['TSH','Kolesterol','Järn','B12']},{tubes:['gron','ljusgron'],an:['Kreatinin','Kalium','Natrium','CRP','ALAT']},{tubes:['lila'],an:['Blodstatus','HbA1c']},{tubes:['gra','rosa'],an:['Glukos']}];
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+function remiss(){const g=AGRP.map((x,i)=>i).sort(()=>Math.random()-.5).slice(0,3+Math.floor(Math.random()*2)).sort((a,b)=>a-b),tubes=[],an={};g.forEach(i=>{const t=pick(AGRP[i].tubes);tubes.push(t);an[t]=pick(AGRP[i].an)});return{tubes,an}}
+const IMG={hand:'hand',stas:'stas',sprit:'sprit',kanyl:'kanyl',komp:'komp',plaster:'plaster',used:'kanyl'};
+const ITEMS={hand:'Handsprit',stas:'Stas',sprit:'Spritkompress',wait:'Vänta tills huden torkat',kanyl:'Kanyl och hållare',komp:'Torr kompress',plaster:'Plåster',lans:'Lansett',used:'Använd kanyl',doc:'Dokumentera'};
+const barcode=s=>{let x=0,o='';const d=s.replace(/\D/g,'');for(let i=0;i<d.length*2;i++){const w=1+((+d[i%d.length]+i)%3);if(i%2===0)o+=`<rect x="${x}" y="0" width="${w}" height="18"/>`;x+=w+1}return`<svg class="bc" viewBox="0 0 ${x} 18" preserveAspectRatio="none">${o}</svg>`};
+const VEN2_HTML=`<div class="wrap"><section class="anim v2" aria-label="Övning: venprov">
+<header><h2 style="margin:0">Öva: venprov steg för steg</h2><div class="seg" role="group" aria-label="Läge" style="margin:10px 0 0"><button id="vmO" aria-pressed="true">Övning</button><button id="vmT" aria-pressed="false">Test</button></div><p id="vModeTxt" style="font-weight:600;color:var(--ink)">Övning: du får ledtrådar och kan fortsätta efter fel.</p><p>Dra saker från brickan till rätt ställe på bilden, till dina händer eller till stickburken. Tryck på stasen för att lossa den. Du får en ledtråd om du gör fel två gånger.</p></header>
+<div class="vtop"><svg class="scene" id="vScene" viewBox="0 0 360 201" role="img" aria-label="Patientens arm"></svg><div class="drops"><div class="dz" data-drop="hands"><img src="img/handskar.jpg" alt="" draggable="false"><span>Dina händer</span></div><div class="dz" data-drop="burk"><img src="img/burk.jpg" alt="" draggable="false"><span>Stickburk</span></div></div>
+<div class="readrow" style="margin-top:6px"><span class="ear" id="vN">1</span><div><small id="vStep"></small><div id="vQ" style="font-weight:700;font-size:18px"></div></div></div>
+<div class="msg" id="vMsg" aria-live="polite"></div></div>
+<div class="vpanel">
+<div id="vId"><div class="pat"><span class="av" id="vAv"></span><div class="bubble" id="vSay">…</div></div>
+<div class="btns" style="justify-content:flex-start" id="vAsk"><button class="btn2" data-q="yn"></button><button class="btn2" data-q="open">Kan du säga ditt namn och personnummer?</button></div>
+<div class="btns" style="justify-content:flex-start" id="vCmp" hidden><button class="btn" data-c="ok">Stämmer, fortsätt</button><button class="btn2" data-c="stop">Stämmer inte, avbryt</button></div></div>
+<h3 class="vh" id="vShH">Etiketter</h3><div class="sheet" id="vSheet"></div>
+<h3 class="vh">Rör</h3><div class="rack" id="vRack"></div>
+<h3 class="vh">Brickan</h3><p class="note2">Dra en sak till rätt ställe. Knapparna med streckad kant trycker du på.</p><div class="tray2" id="vTray"></div>
+
+<ol class="log" id="vLog"></ol>
+<div class="btns" style="justify-content:flex-start;margin-top:12px"><button class="btn2" id="vNew">Ny patient</button></div>
+<p style="color:var(--mute);font-size:14px;margin:12px 0 0">Personnumren är testpersonnummer från Skatteverket och tillhör ingen verklig person. Rörordning och rutiner för märkning följer laboratoriets och arbetsplatsens anvisningar.</p>
+</div></section></div>`;
+function ven2Init(){
+  const $=id=>document.getElementById(id),svg=$('vScene');
+  let st,P,timer=0,vmode='ovning';
+  const steps=()=>{const T=P.tubes,tubeSteps=[];T.forEach((t,i)=>{tubeSteps.push({tube:t,ok:`Röret för ${P.an[t]} fylls. Vänd det försiktigt minst 5 gånger.`,log:`Rör: ${P.an[t]} (${TUBES[t].n.toLowerCase()})`});if(i===0)tubeSteps.push({tap:'stas',ok:'Blodet rinner. Du släpper stasen direkt.',hint:'Blodet rinner i röret. Stasen ska släppas så snart blodet kommer.',set:s=>{s.stas=false},log:'Släpp stasen när blodet rinner'})});
+    return[
+    {drag:'hand',to:'hands',ok:'Händerna är desinfekterade. Handskar och plastförkläde på.',hint:'Börja med dina egna händer.',log:'Handdesinfektion, handskar och förkläde'},
+    {drag:'stas',to:'upperarm',ok:'Stasen sitter löst på överarmen. Venerna syns tydligare.',hint:'Stasa lätt för att lättare hitta ett kärl.',set:s=>{s.stas=true},log:'Stasa lätt'},
+    {tap:'vein',ask:'Leta kärl: tryck på venen du vill sticka i.',hint:'Venerna i armvecket är oftast lättast att nå.',log:'Leta kärl i armvecket'},
+    {tap:'stas',ok:'Du lossar stasen medan du desinfekterar. Den får inte sitta åtdragen mer än en minut.',hint:'Stasen har suttit en stund. Tryck på den.',set:s=>{s.stas=false},log:'Lossa stasen'},
+    {drag:'sprit',to:'site',ok:'Huden är spritad. Rör inte stickstället igen.',hint:'Huden ska desinfekteras före sticket.',set:s=>{s.wet=true},log:'Sprita stickstället'},
+    {click:'wait',ok:'Huden har lufttorkat.',hint:'Huden är fortfarande blöt.',set:s=>{s.wet=false},log:'Låt huden torka'},
+    {drag:'stas',to:'upperarm',ok:'Stasen sätts på igen, en bit ovanför stickstället.',hint:'Venen behöver fyllas innan du sticker.',set:s=>{s.stas=true},log:'Stasa igen'},
+    {drag:'kanyl',to:'site',ok:'Du sträcker huden och sticker med kanylens öppning uppåt. Kanylen sitter i venen.',hint:'Stasen sitter och huden är torr. Dags att sticka.',set:s=>{s.needle=true},log:'Stick'},
+    ...tubeSteps,
+    {tap:'holder',ok:'Du drar ut röret, sedan kanylen, och aktiverar stickskyddet direkt.',hint:'Alla rör är tagna. Tryck på hållaren för att avsluta.',set:s=>{s.needle=false;s.tube=null;s.used=true},log:'Rör ut, kanyl ut, stickskydd'},
+    {drag:'komp',to:'site',ok:'Du trycker med torr kompress på stickstället.',hint:'Stickstället blöder lite.',log:'Kompress'},
+    {drag:'used',to:'burk',ok:'Kanylen ligger i stickburken.',hint:'Den använda kanylen ska bort direkt.',set:s=>{s.used=false},log:'Kanyl i stickburken'},
+    {drag:'plaster',to:'site',ok:'Plåster på. Patienten trycker en stund till.',hint:'Stickstället ska skyddas.',set:s=>{s.plaster=true},log:'Plåster'},
+    ...(LABEL_BEFORE?[]:[{labels:true,log:'Etiketter på rören'}]),
+    {click:'doc',ok:'Du kontrollerar rören mot remissen och dokumenterar tid och signatur.',hint:'Sista steget gäller papperen.',log:'Kontroll och dokumentation'}]};
+  function reset(){clearTimeout(timer);P={...pick(VPATS),...remiss()};
+    st={ph:'id',i:0,errs:0,miss:0,asked:false,labeled:{},S:steps(),s:{done:[],photo:true},stamp:stamp()};
+    $('vLog').innerHTML='';say('');$('vId').hidden=false;$('vCmp').hidden=true;$('vAsk').hidden=false;
+    $('vAv').textContent=P.n[0];$('vSay').textContent='Patienten sitter i provtagningsstolen.';
+    $('vAsk').querySelector('[data-q=yn]').textContent=`Är du ${P.n}?`;
+    renderSheet();renderRack();renderTray();render()}
+  const lname=()=>{const[f,...l]=P.n.split(' ');return`${l.join(' ').toUpperCase()}, ${f}`};
+  const AB={'PK(INR)':'PK','Kreatinin':'Krea','Blodstatus':'Blst','Glukos':'Gluk','APTT':'APTT','Kolesterol':'Kol','HbA1c':'HbA1c','TSH':'TSH','D-dimer':'D-dim','Järn':'Fe','B12':'B12','Kalium':'K','Natrium':'Na','CRP':'CRP','ALAT':'ALAT'},CODE={bla:'LjusblåSvart5',gul:'Gul5',rod:'Röd5',gron:'Grön5',ljusgron:'Ljusgrön5',lila:'Lila5',gra:'Grå4',rosa:'Rosa3'};
+  const pn=p=>p.slice(0,2)+' '+p.slice(2),nm=()=>{const[f,...l]=P.n.split(' ');return`${l.join(' ')} ${f}`};
+  const stamp=()=>{const d=new Date(),z=n=>String(n).padStart(2,'0');return`${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())} ${z(d.getHours())}:${z(d.getMinutes())}`};
+  const vbar=s=>{let y=0,o='';const d=s.replace(/\D/g,'');for(let i=0;i<d.length*3;i++){const h=1+((+d[i%d.length]+i)%3);if(i%2===0)o+=`<rect x="0" y="${y}" width="16" height="${h}"/>`;y+=h+1}return`<svg class="vb" viewBox="0 0 16 ${y}" preserveAspectRatio="none">${o}</svg>`};
+  function labelHTML(t){const id=`2000 6433-00${String(P.tubes.indexOf(t)*23%97+1).padStart(2,'0')}`;
+    return`<div class="lab" data-lab="${t}"><div class="lh">${barcode(id)}<b>${id}</b><span>${CODE[t]}</span></div><div class="lb">${vbar(P.lab+t)}<div class="lv"><b>${pn(P.lab)}</b><span>${nm()}</span><span>${AB[P.an[t]]||P.an[t]}</span><small>${st.stamp}</small></div></div><div class="lf">KKF ${id.replace(/\D/g,'')}Abc</div></div>`}
+  function renderSheet(){const all=P.tubes.every(k=>st.labeled[k]);$('vSheet').hidden=all;$('vShH').hidden=all;$('vSheet').innerHTML=P.tubes.map(t=>st.labeled[t]?`<div class="lab used"></div>`:labelHTML(t)).join('')}
+  function renderRack(){$('vRack').innerHTML=Object.keys(TUBES).map(t=>{const L=st.labeled[t],used=st.s.done.includes(t);return`<div class="tube${used?' full':''}" data-drop="tube:${t}" data-tube="${t}"><div class="tim"><img src="img/ror-${t}.jpg" alt="" draggable="false">${used?'<span class="blood"></span>':''}${L?`<span class="tl"><b>${pn(P.lab).slice(3)}</b> ${nm()} ${AB[P.an[t]]||P.an[t]}</span>`:''}</div><small>${TUBES[t].n}</small></div>`}).join('')}
+  function renderTray(){const ks=['hand','stas','sprit','wait','kanyl','komp','plaster','lans',...(st.s.used?['used']:[]),'doc'];
+    $('vTray').innerHTML=ks.map(k=>{const im=IMG[k];return`<div class="it${k==='wait'||k==='doc'?' clk':''}${im?' pic':''}" data-it="${k}" tabindex="0" role="button">${im?`<img src="img/${im}.jpg" alt="" draggable="false">`:''}<span>${ITEMS[k]}</span></div>`}).join('')}
+  function say(h,c){$('vMsg').innerHTML=h?`<p${c?` class="${c}"`:''}>${h}</p>`:''}
+  function render(){svg.innerHTML=venScene(st.s);svg.closest('section').classList.toggle('nosticky',st.ph==='id'||st.ph==='lab');const n=st.S.length;
+    const step=st.S[st.i];
+    $('vN').textContent=st.ph==='id'?'ID':st.ph==='lab'?'Et':Math.min(st.i+1,n);
+    $('vStep').textContent=st.ph==='id'?'Identitetskontroll':st.ph==='stop'?'Avbrutet':st.ph==='lab'?'Märk rören':st.ph==='end'?'Klart':`Steg ${st.i+1} av ${n}`;
+    $('vQ').textContent=st.ph==='id'?'Kontrollera vem patienten är.':st.ph==='lab'?'Dra varje etikett till rätt rör.':st.ph==='end'?'Bra jobbat!':st.ph==='stop'?'Provtagningen avbruten.':(step&&step.ask&&st.pending)?step.ask:'Vad gör du nu?'}
+  function next(step,okText){if(step.set)step.set(st.s);$('vLog').insertAdjacentHTML('beforeend',`<li>${step.log}</li>`);say(okText||step.ok,'good');st.i++;st.miss=0;st.pending=false;
+    const nx=st.S[st.i];
+    if(nx&&nx.labels){st.ph='lab';say((okText||step.ok)+' Märk nu rören vid patienten.','good')}
+    else if(nx&&nx.tap==='vein'){st.pending=true}
+    if(st.i>=st.S.length){st.ph='end';say(vmode==='test'?'<b class="ok">Godkänt!</b> Du klarade hela provtagningen utan fel.':`<b class="ok">Klart!</b> Du gjorde ${st.errs===0?'inga fel':st.errs===1?'ett fel':st.errs+' fel'}. Alla steg står i listan nedan.`)}
+    renderTray();renderRack();render()}
+  function wrong(m){st.errs++;st.miss++;const step=st.S[st.i];if(vmode==='test'){st.ph='stop';$('vLog').insertAdjacentHTML('beforeend','<li>Fel, testet avbröts</li>');say(`<b>Fel:</b> ${m} Testet är slut. Tryck på Börja om och försök igen från början.`,'bad');render();return}say(m+(st.miss>=2&&step&&step.hint?` <b>Ledtråd:</b> ${step.hint}`:''),'bad')}
+  /* Identitet */
+  $('vAsk').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+    if(b.dataset.q==='yn'){$('vSay').textContent='”Ja, det är jag.”';wrong('Undvik ja- och nejfrågor. En trött, orolig eller förvirrad patient kan svara ja ändå. Be patienten säga namn och personnummer själv.');return}
+    $('vSay').textContent=`”${P.n}, ${P.pnr}.”`;$('vAsk').hidden=true;$('vCmp').hidden=false;say('Jämför med namn och personnummer på etiketterna.')});
+  $('vCmp').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const match=P.pnr===P.lab;
+    if(b.dataset.c==='ok'){if(match){$('vId').hidden=true;$('vLog').insertAdjacentHTML('beforeend','<li>Identitetskontroll</li>');st.ph=LABEL_BEFORE?'lab':'go';say(LABEL_BEFORE?'Identiteten stämmer. Märk rören vid patienten innan du sticker.':'Identiteten stämmer. Börja provtagningen.','good');render()}
+      else{st.errs++;st.ph='stop';say(`<b>Stopp!</b> Patienten har personnummer ${P.pnr}, men etiketterna gäller ${P.lab}. Två patienter kan ha samma namn. Prover på fel patient kan leda till allvarliga fel. Tryck på Ny patient och försök igen.`,'bad');render()}}
+    else{if(!match){st.ph='stop';$('vLog').insertAdjacentHTML('beforeend','<li>Identitetskontroll: avbruten</li>');say(`<b class="ok">Rätt!</b> Personnumret på etiketterna (${P.lab}) stämmer inte med patientens (${P.pnr}). Avbryt, kontakta ansvarig sjuksköterska och ta fram rätt remiss och etiketter. Tryck på Ny patient för att öva igen.`,'good');render()}
+      else wrong('Både namn och personnummer stämmer med etiketterna.')}});
+  /* Dra och släpp */
+  function zoneAt(x,y){const p=svgPt(svg,{clientX:x,clientY:y}),s=st.s;
+    if(s.needle&&s.site&&p.x>s.site.x+15&&p.x<s.site.x+115&&Math.abs(p.y-(s.site.y-14))<34)return{z:'holder',p};
+    if(s.site&&Math.hypot(p.x-s.site.x,p.y-s.site.y)<30)return{z:'site',p};
+    if(s.stas&&p.x>72&&p.x<108&&p.y>45&&p.y<150)return{z:'stas',p};
+    if(p.x>15&&p.x<122&&p.y>45&&p.y<140)return{z:'upperarm',p};
+    if(p.y>40&&p.y<160)return{z:'arm',p};return{z:null,p}}
+  function dropOn(kind,key,t,x,y){
+    let zone=null;if(t){const d=t.closest('[data-drop]');if(d)zone=d.dataset.drop;else if(t.closest('#vScene'))zone=zoneAt(x,y).z}
+    if(st.ph==='id'){say('Gör identitetskontrollen först.','bad');return}
+    if(st.ph==='stop'||st.ph==='end')return;
+    if(kind==='lab'){if(st.ph!=='lab'){wrong(LABEL_BEFORE?'Rören är redan märkta.':'Märk rören när provtagningen är klar.');return}
+      if(!zone||!zone.startsWith('tube:'))return;const tt=zone.slice(5);
+      if(tt!==key){wrong(`Etiketten för ${P.an[key]} ska på röret med ${TUBES[key].n.toLowerCase()} kork, inte ${TUBES[tt].n.toLowerCase()}.`);return}
+      st.labeled[key]=true;renderSheet();renderRack();
+      if(P.tubes.every(k=>st.labeled[k])){if(LABEL_BEFORE){st.ph='go';$('vLog').insertAdjacentHTML('beforeend','<li>Rören märkta vid patienten</li>');say('Alla rör är märkta. Nu kan du börja provtagningen.','good');render()}else{const step=st.S[st.i];st.ph='go';next(step,'Rören är märkta.')}}
+      else say('Rätt rör.','good');return}
+    if(st.ph==='lab'){wrong('Märk rören först.');return}
+    const step=st.S[st.i];if(!step)return;
+    if(kind==='tube'){if(!step.tube){wrong(st.s.needle?'Nu är det inte dags för ett nytt rör.':'Inte än. Kanylen måste sitta i venen innan du tar rör.');return}
+      if(zone!=='holder'){say('Dra röret till hållaren på kanylen.','bad');return}
+      if(st.s.done.includes(key)){say('Det röret är redan fyllt.','bad');return}
+      if(!P.tubes.includes(key)){wrong(`Det ${TUBES[key].a} röret (${TUBES[key].t}) står inte på remissen.`);return}
+      if(key!==step.tube){wrong('Fel ordning. Ta rören i ordningen koagulation (ljusblå), serum (gul eller röd), heparin (grön eller ljusgrön), EDTA (lila), glukos (grå eller rosa).');return}
+      st.s.tube=key;st.s.fill=0;let f=0;const iv=setInterval(()=>{f+=6;st.s.fill=Math.min(58,f);svg.innerHTML=venScene(st.s);if(f>=58)clearInterval(iv)},60);
+      st.s.done.push(key);next(step);return}
+    if(step.drag===key&&step.to===zone)return next(step);
+    if(step.drag===key)return wrong('Rätt sak, men fel ställe.');
+    wrong(key==='lans'?'En lansett används vid kapillärprov, inte vid venprov.':'Inte nu.')}
+  function tapScene(e){if(st.ph!=='go')return;const step=st.S[st.i];if(!step)return;const{z,p}=zoneAt(e.clientX,e.clientY);
+    if(step.tap==='vein'){const inCrease=((p.x-142)/22)**2+((p.y-100)/20)**2<=1,onArm=p.x>10&&p.x<350&&p.y>55&&p.y<135;if(!onArm)return say('Tryck på armen, där du ser ett kärl.','bad');if(!inCrease)return say('Välj kärlet i armvecket. Där är venerna stora och lätta att nå.','bad');st.s.site={x:p.x,y:p.y};return next(step,'Bra val, ett tydligt kärl i armvecket. Den gröna ringen visar stickstället.')}
+    if(step.tap&&step.tap===z)return next(step);
+    if(z==='stas'||z==='holder')wrong('Inte nu.')}
+  svg.addEventListener('click',tapScene);
+  function clickItem(k){if(st.ph==='id')return say('Gör identitetskontrollen först.','bad');if(st.ph!=='go')return;const step=st.S[st.i];
+    if(k==='wait'||k==='doc'){if(step.click===k){if(k==='wait'){say('Låter huden lufttorka i minst 30 sekunder…');timer=setTimeout(()=>next(step),1800)}else next(step)}else wrong('Inte nu.');return}
+    say('Dra saken till rätt ställe.')}
+  let D=null;
+  function down(e){const it=e.target.closest('[data-it],[data-lab],.tube[data-tube]');if(!it||it.classList.contains('used'))return;
+    const kind=it.dataset.it?'it':it.dataset.lab?'lab':'tube',key=it.dataset.it||it.dataset.lab||it.dataset.tube;
+    if(kind==='tube'&&st.ph==='lab')return;
+    e.preventDefault();const r=it.getBoundingClientRect();D={kind,key,el:it,sx:e.clientX,sy:e.clientY,ox:e.clientX-r.left,oy:e.clientY-r.top,g:null,w:r.width}}
+  function move(e){if(!D)return;if(!D.g){if(Math.hypot(e.clientX-D.sx,e.clientY-D.sy)<6)return;D.g=D.el.cloneNode(true);D.g.classList.add('ghost');D.g.style.width=D.w+'px';document.body.appendChild(D.g)}
+    D.g.style.left=(e.clientX-D.ox)+'px';D.g.style.top=(e.clientY-D.oy)+'px';
+    if(e.clientY<50)scrollBy(0,-10);else if(e.clientY>innerHeight-50)scrollBy(0,10)}
+  function up(e){if(!D)return;const d=D;D=null;if(!d.g){if(d.kind==='it')clickItem(d.key);return}d.g.remove();
+    const t=document.elementFromPoint(e.clientX,e.clientY);dropOn(d.kind==='it'?'item':d.kind,d.key,t,e.clientX,e.clientY)}
+  const sec=svg.closest('section');sec.addEventListener('pointerdown',down);addEventListener('pointermove',move);addEventListener('pointerup',up);addEventListener('pointercancel',()=>{if(D&&D.g)D.g.remove();D=null});
+  $('vTray').addEventListener('keydown',e=>{if(e.key==='Enter'){const it=e.target.closest('[data-it]');if(it)clickItem(it.dataset.it)}});
+  $('vNew').onclick=reset;
+  const setM=m=>{vmode=m;$('vmO').setAttribute('aria-pressed',m==='ovning');$('vmT').setAttribute('aria-pressed',m==='test');$('vModeTxt').textContent=m==='test'?'Test: inga ledtrådar. Vid första felet får du börja om från början.':'Övning: du får ledtrådar och kan fortsätta efter fel.';$('vNew').textContent=m==='test'?'Börja om':'Ny patient';reset()};
+  $('vmO').onclick=()=>setM('ovning');$('vmT').onclick=()=>setM('test');
+  stops.push(()=>{clearTimeout(timer);removeEventListener('pointermove',move);removeEventListener('pointerup',up)});
+  reset();
+}
+
+const W={bp:{html:()=>BP_HTML,init:bpInit},pulse:{html:()=>PULSE_HTML,init:pulseInit},cuff:{html:()=>CUFF_HTML,init:cuffInit},kap:{html:()=>PROC_HTML('kap'),init:()=>procInit('kap')},ven:{html:()=>PROC_HTML('ven'),init:()=>procInit('ven')},ven2:{html:()=>VEN2_HTML,init:ven2Init}};
 function route(){
   stops.forEach(f=>f());stops=[];
   const h=location.hash.slice(1);const s=SKILLS.find(x=>x.id===h);
