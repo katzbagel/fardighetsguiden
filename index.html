@@ -702,7 +702,7 @@ function ven2Init(){
     $('vAsk').querySelector('[data-q=yn]').textContent=`Är du ${P.n}?`;
     renderSheet();renderRack();renderTray();render()}
   const lname=()=>{const[f,...l]=P.n.split(' ');return`${l.join(' ').toUpperCase()}, ${f}`};
-  const AB={'PK(INR)':'PK','Kreatinin':'Krea','Blodstatus':'Blst','Glukos':'Gluk','APTT':'APTT','Kolesterol':'Kol','HbA1c':'HbA1c','TSH':'TSH'},CODE={bla:'LjusblåSvart5',gul:'Gul5',gron:'Grön4',lila:'Lila5',gra:'Grå4'};
+  const AB={'PK(INR)':'PK','Kreatinin':'Krea','Blodstatus':'Blst','Glukos':'Gluk','APTT':'APTT','Kolesterol':'Kol','HbA1c':'HbA1c','TSH':'TSH'},CODE={bla:'LjusblåSvart5',gul:'Gul5',gron:'Grön5',lila:'Lila5',gra:'Grå4'};
   const pn=p=>p.slice(0,2)+' '+p.slice(2),nm=()=>{const[f,...l]=P.n.split(' ');return`${l.join(' ')} ${f}`};
   const stamp=()=>{const d=new Date(),z=n=>String(n).padStart(2,'0');return`${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())} ${z(d.getHours())}:${z(d.getMinutes())}`};
   const vbar=s=>{let y=0,o='';const d=s.replace(/\D/g,'');for(let i=0;i<d.length*3;i++){const h=1+((+d[i%d.length]+i)%3);if(i%2===0)o+=`<rect x="0" y="${y}" width="16" height="${h}"/>`;y+=h+1}return`<svg class="vb" viewBox="0 0 16 ${y}" preserveAspectRatio="none">${o}</svg>`};
