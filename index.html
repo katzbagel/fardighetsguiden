@@ -195,7 +195,79 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
 .sheet{display:flex!important;overflow-x:auto;gap:10px;scroll-snap-type:x proximity}
 .sheet[hidden]{display:none!important}
 .sheet .lab{flex:0 0 118px;scroll-snap-align:start}
+/* ---- Designlyft v2: klinisk, ljus, kort-baserad ---- */
+:root{--page:light-dark(#f2f6f8,#0b1215);--bg:light-dark(#ffffff,#121c20);--ink:light-dark(#0f222b,#e4eef2);--mute:light-dark(#566872,#9fb2ba);--line:light-dark(#dce5ea,#24333a);--surf:light-dark(#f4f8fa,#17242a);--green:light-dark(#0a6670,#16838d);--mint:light-dark(#dcf0f0,#173238);--coral:light-dark(#d9573a,#ff7f5f);--t1:#2f6db3;--t2:#c2453b;--t3:#b07614;--sh:0 1px 2px rgba(15,34,43,.05),0 6px 20px rgba(15,34,43,.06)}
+body{background:var(--page)}
+.hero,.shead{position:relative;overflow:hidden}
+.hero{background:linear-gradient(135deg,#08525b 0%,#0a6670 55%,#0f7c84 100%)}
+.hero::before,.shead::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:22px 22px;pointer-events:none}
+.ecg{position:absolute;left:0;right:0;bottom:8px;width:100%;height:70px;pointer-events:none;opacity:.35}
+.ecg path{fill:none;stroke:#bff3ec;stroke-width:2;stroke-linejoin:round;stroke-dasharray:1400;stroke-dashoffset:1400;animation:ecg 3.2s ease-out .3s forwards}
+@keyframes ecg{to{stroke-dashoffset:0}}
+.hero .wrap,.shead .wrap{position:relative}
+.hero{padding-bottom:clamp(56px,8vw,88px)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#bfe9e4;margin-bottom:10px}
+.eyebrow i{width:8px;height:8px;border-radius:50%;background:#5ee0c9;box-shadow:0 0 0 4px rgba(94,224,201,.2)}
+.search{box-shadow:0 8px 24px rgba(0,0,0,.15)}
+.tab{background:rgba(255,255,255,.1)!important;border:1px solid rgba(255,255,255,.18);border-left:5px solid var(--tc);border-radius:12px;backdrop-filter:blur(4px);transition:background .15s,transform .15s}
+.tab:hover{background:rgba(255,255,255,.18)!important;transform:translateX(-3px)}
+.tab[aria-pressed=true]{background:#fff!important;color:#0f222b;outline:0}
+.tab[aria-pressed=true] small{opacity:.7}
+.tab b{font-size:15px;min-width:32px;height:32px;border-radius:99px;display:grid;place-items:center;background:rgba(255,255,255,.16)}
+.tab[aria-pressed=true] b{background:var(--tc);color:#fff}
+.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin:calc(-1*clamp(40px,6vw,64px)) 0 28px;position:relative}
+.feat{display:flex;gap:12px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--sh)}
+.feat .fi{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:var(--mint);color:var(--green);flex:none}
+.feat b{display:block;font-size:16px}.feat span{font-size:14px;color:var(--mute)}
+.draftnote{background:light-dark(#fff8ec,#241d10);border-radius:12px}
+.card{background:var(--bg);box-shadow:var(--sh);border-radius:16px;grid-template-columns:48px minmax(0,1fr);padding:20px;position:relative}
+.card:hover,.card:focus-visible{border-color:color-mix(in srgb,var(--tc) 55%,transparent);transform:translateY(-3px);box-shadow:0 2px 4px rgba(15,34,43,.06),0 14px 30px rgba(15,34,43,.1)}
+.card .ic{width:48px;height:48px;border-radius:12px;background:color-mix(in srgb,var(--tc) 13%,var(--bg))!important;color:var(--tc)}
+.card h3{font-size:19px}
+.card .foot{display:flex;gap:8px;align-items:center;margin-top:12px;font-size:13px;font-weight:600;color:var(--mute)}
+.card .foot .ex{color:var(--green);background:var(--mint);padding:2px 9px;border-radius:99px}
+.card .foot .go{margin-left:auto;color:var(--tc)}
+.shead{background:linear-gradient(135deg,color-mix(in srgb,var(--tc) 82%,#000) 0%,var(--tc) 100%)!important;padding-bottom:clamp(28px,4vw,44px)}
+.shead .big{border-radius:24px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22)}
+.vhb{box-shadow:0 6px 18px rgba(0,0,0,.15)}
+.cols>div>.sec{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,26px);box-shadow:var(--sh);margin-bottom:20px}
+.sec h2{font-size:20px;display:flex;align-items:center;gap:10px}
+.sec h2::before{content:"";width:4px;height:20px;border-radius:2px;background:var(--tc,var(--green))}
+.anim{background:var(--bg);box-shadow:var(--sh);border-radius:18px}
+.anim>header h2{font-size:22px}
+.vtop{background:var(--bg)}
+.story{background:var(--surf);border:1px solid var(--line)}
+.btn{background:var(--green);box-shadow:0 2px 6px rgba(10,102,112,.25)}
+.btn:hover{filter:brightness(1.08)}
+.btn2:hover{border-color:var(--green)}
+.seg{background:var(--surf);padding:3px;border-radius:12px;gap:3px}
+.seg button{border-radius:9px;background:transparent}
+.nav2 a{background:var(--bg);box-shadow:var(--sh)}
+footer{background:var(--bg)}
+/* KAD-påse */
+.kad{display:grid;gap:18px 32px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:760px){.kad{grid-template-columns:minmax(0,300px) minmax(0,1fr);align-items:start}}
+.bag{display:block;width:100%;max-width:300px;margin:0 auto}
+.bag text{font:600 11px Figtree,system-ui,sans-serif;fill:#3d4f58}
+.swg{font-size:14px;font-weight:700;margin:14px 0 6px;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+.sws{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}
+.sw{display:grid;gap:4px;justify-items:start;padding:8px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit;font-size:13px;text-align:left;cursor:pointer;min-height:44px;line-height:1.2}
+.sw i{width:100%;height:22px;border-radius:6px;background:var(--sc);border:1px solid rgba(0,0,0,.12)}
+.sw b{font-size:14px}
+.sw[aria-pressed=true]{border-color:var(--green);box-shadow:0 0 0 3px color-mix(in srgb,var(--green) 20%,transparent)}
+.obs{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--surf);border:1px solid var(--line);min-height:3em}
+.warn{display:flex;gap:10px;align-items:flex-start;margin-top:12px;padding:10px 12px;border-radius:10px;background:light-dark(#fff4e5,#2b2210);border:1px solid light-dark(#f0c98a,#5a4520);font-size:14px}
+.ksteps{list-style:none;padding:0;margin:0 0 12px;display:grid;gap:6px}
+.ksteps li{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:10px;border:1px solid var(--line);color:var(--mute);font-size:15px}
+.ksteps li.done{color:var(--ink);border-color:color-mix(in srgb,var(--green) 40%,transparent);background:var(--mint)}
+.ksteps li.done::before{content:"✓";font-weight:800;color:var(--green)}
+.kread{font-size:15px;text-align:center;color:var(--mute);margin:6px 0 10px;font-variant-numeric:tabular-nums;min-height:1.4em}
+.gq{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin-top:8px}
+.kad .stream{stroke-dasharray:6 6;animation:flow .4s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-12}}
+.draftnote .badge,.warn .badge{flex:none}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){.ecg path,.kad .stream{animation:none;stroke-dashoffset:0}}
 </style>
 </head>
 <body>
@@ -243,7 +315,7 @@ desc:'En kvarliggande kateter ökar risken för urinvägsinfektion och skador p�
 pts:['Använd basala hygienrutiner och handskar när du hanterar katetern och påsen.','Håll systemet slutet. Påsen ska hänga under blåsans nivå men inte ligga på golvet.','Se till att slangen inte är vikt och att katetern är fixerad så att den inte drar.','Gör nedre toalett dagligen med tvål och vatten.','Observera urinens mängd, färg och lukt samt tecken på infektion, som feber, smärta eller ny förvirring.'],
 story:{who:'Bertil, 78 år',where:'Ortopedavdelning, nattpass',text:['Bertil opererades för en höftfraktur i går och har KAD. Klockan tre på natten är han orolig, plockar med täcket och vill gå hem.','När du tittar i påsen har det kommit väldigt lite urin sedan kvällen.']},
 qs:['Vilka möjliga orsaker kan finnas till att det kommer lite urin?','Vad kontrollerar du först, och vad rapporterar du till sjuksköterskan?','Hur kan Bertils oro hänga ihop med katetern?'],
-vhb:'https://www.vardhandboken.se/katetrar-sonder-och-dran/kateterisering-av-urinblasa/oversikt/',vhbName:'Kateterisering av urinblåsa'},
+vhb:'https://www.vardhandboken.se/katetrar-sonder-och-dran/kateterisering-av-urinblasa/oversikt/',vhbName:'Kateterisering av urinblåsa',anims:['kad']},
 {id:'kapillar',t:'prov',icon:'drop',name:'Kapillärt blodsocker',short:'Ta ett kapillärt prov i fingret och mät blodsockret med glukosmätare.',
 desc:'Kapillär provtagning görs med ett litet stick i fingret. Undersköterskan mäter ofta blodsocker hos patienter med diabetes eller vid misstanke om för lågt eller för högt blodsocker. Rätt stickställe, ren hud och rätt hantering av droppen påverkar både hur säkert värdet blir och hur ont det gör.',
 pts:['Patienten tvättar händerna med tvål och vatten, eftersom socker på huden kan ge för högt värde. Desinfektera sedan och låt huden lufttorka.','Stick i lång- eller ringfingret, vid sidan av fingerblomman. Undvik tumme, pekfinger och lillfinger.','Gör i ordning mätaren och teststickan innan du sticker.','Torka bort första droppen om lokal rutin säger det. Pressa försiktigt, mjölka inte fingret.','Lansetten är engångs och läggs direkt i burken för stickande avfall.'],
@@ -264,13 +336,18 @@ const store={get(k){try{return localStorage.getItem(k)||''}catch(e){return''}},s
 const SEARCH='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4d5f58" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>';
 
 function home(){
-  app.innerHTML=`<header class="band hero"><div class="wrap">
-  <div><h1>Färdighetsguiden</h1>
+  app.innerHTML=`<header class="band hero"><svg class="ecg" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 45H260l12-8 12 8h40l10 6 14-46 16 62 12-24h60l14-10 16 10H600l12-8 12 8h40l10 6 14-46 16 62 12-24h60l14-10 16 10H1200"/></svg><div class="wrap">
+  <div><span class="eyebrow"><i></i>Övningsbank för undersköterskor</span><h1>Färdighetsguiden</h1>
   <p class="lead">Omvårdnadstekniska och medicintekniska färdigheter för undersköterskor, med patientberättelser att reflektera kring och länkar till Vårdhandboken.</p>
   <label class="search" for="q">${SEARCH}<input id="q" type="search" placeholder="Sök färdighet, till exempel blodtryck" autocomplete="off"></label></div>
-  <nav class="tabs" aria-label="Teman">${THEMES.map(t=>`<button class="tab" data-t="${t.id}" aria-pressed="${filter===t.id}" style="background:${t.c}"><span>${t.name}<small>${t.sub}</small></span><b>${SKILLS.filter(s=>s.t===t.id).length}</b></button>`).join('')}</nav>
+  <nav class="tabs" aria-label="Teman">${THEMES.map(t=>`<button class="tab" data-t="${t.id}" aria-pressed="${filter===t.id}" style="--tc:${t.c}"><span>${t.name}<small>${t.sub}</small></span><b>${SKILLS.filter(s=>s.t===t.id).length}</b></button>`).join('')}</nav>
   </div></header>
   <main class="band"><div class="wrap">
+  <div class="feats">
+   <div class="feat"><span class="fi">${ICON.pulse}</span><span><b>${SKILLS.filter(s=>s.anims).length} interaktiva övningar</b><span>Mät, dra och bedöm själv</span></span></div>
+   <div class="feat"><span class="fi">${ICON.hand}</span><span><b>Patientberättelser</b><span>Reflektera kring verkliga situationer</span></span></div>
+   <div class="feat"><span class="fi">${ICON.tube}</span><span><b>Länkar till Vårdhandboken</b><span>Följ alltid aktuella rutiner</span></span></div>
+  </div>
   <div class="draftnote"><span class="badge">Utkast</span><span>Prototyp med sex exempelfärdigheter. Texterna är skrivna som underlag och behöver granskas av en lärare innan de används i undervisningen.</span></div>
   <div class="top"><h2 id="lh" style="margin:0"></h2><button id="clr" class="chip" style="border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;min-height:36px" hidden>Visa alla</button></div>
   <div class="grid" id="list"></div></div></main>`;
@@ -285,16 +362,16 @@ function list(){
   const r=SKILLS.filter(s=>(!filter||s.t===filter)&&(!query||n(s.name+' '+s.short+' '+th(s.t).name).includes(n(query.trim()))));
   document.getElementById('lh').textContent=filter?th(filter).name:(query?'Sökresultat':'Alla färdigheter');
   document.getElementById('clr').hidden=!(filter||query);
-  document.getElementById('list').innerHTML=r.length?r.map(s=>{const t=th(s.t);return`<a class="card" href="#${s.id}"><span class="ic" style="background:${t.c}">${ICON[s.icon]}</span><span><span class="chip" style="background:color-mix(in srgb,${t.c} 14%,transparent);color:color-mix(in srgb,${t.c} 65%,var(--ink))">${t.name}</span><h3>${s.name}</h3><p>${s.short}</p></span></a>`}).join(''):`<div class="empty">Ingen färdighet matchar sökningen.</div>`;
+  document.getElementById('list').innerHTML=r.length?r.map(s=>{const t=th(s.t);return`<a class="card" href="#${s.id}" style="--tc:${t.c}"><span class="ic">${ICON[s.icon]}</span><span><span class="chip" style="background:color-mix(in srgb,${t.c} 14%,transparent);color:color-mix(in srgb,${t.c} 65%,var(--ink))">${t.name}</span><h3>${s.name}</h3><p>${s.short}</p><span class="foot">${s.anims?'<span class="ex">Interaktiv övning</span>':'<span>Text och reflektion</span>'}<span class="go">Öppna →</span></span></span></a>`}).join(''):`<div class="empty">Ingen färdighet matchar sökningen.</div>`;
 }
 function skill(s){
   const t=th(s.t),i=SKILLS.indexOf(s),prev=SKILLS[(i-1+SKILLS.length)%SKILLS.length],next=SKILLS[(i+1)%SKILLS.length];
-  app.innerHTML=`<header class="band shead" style="background:${t.c}"><div class="wrap">
+  app.innerHTML=`<header class="band shead" style="--tc:${t.c}"><div class="wrap">
   <a class="back" href="#">‹ Alla färdigheter</a>
   <div class="row"><div><span class="badge">Utkast, ej granskat</span><p style="margin:12px 0 6px;font-size:15px">${t.name}</p><h1>${s.name}</h1><p>${s.short}</p>
   <a class="vhb" href="${s.vhb}" target="_blank" rel="noopener">Läs i Vårdhandboken: ${s.vhbName} ↗</a></div>
   <div class="big">${ICON[s.icon].replace('width="28" height="28"','')}</div></div></div></header>
-  <main class="band">${(s.anims||[]).map(a=>W[a].html()).join('')}<div class="wrap cols">
+  <main class="band" style="--tc:${t.c}">${(s.anims||[]).map(a=>W[a].html()).join('')}<div class="wrap cols">
   <div>
    <section class="sec"><h2>Om färdigheten</h2><p style="margin:0">${s.desc}</p></section>
    <section class="sec"><h2>Att tänka på</h2><ul class="pts">${s.pts.map(p=>`<li>${p}</li>`).join('')}</ul>
@@ -814,7 +891,88 @@ function ven2Init(){
   reset();
 }
 
-const W={bp:{html:()=>BP_HTML,init:bpInit},pulse:{html:()=>PULSE_HTML,init:pulseInit},cuff:{html:()=>CUFF_HTML,init:cuffInit},kap:{html:()=>PROC_HTML('kap'),init:()=>procInit('kap')},ven:{html:()=>PROC_HTML('ven'),init:()=>procInit('ven')},ven2:{html:()=>VEN2_HTML,init:ven2Init}};
+const HYD=[{g:'0',n:'Övervätskad',c:'#f6f5dc'},{g:'1',n:'Bra',c:'#f7eea0'},{g:'2',n:'Okej',c:'#f3e06a'},{g:'3',n:'Lätt dehydrerad',c:'#f0cb1c'},{g:'4',n:'Dehydrerad',c:'#e6a015'},{g:'5',n:'Mycket dehydrerad',c:'#dd7419'},{g:'6',n:'Svårt dehydrerad',c:'#cc4310'}];
+const HEM=[{g:'0',n:'Gul',b:'Ingen hematuri',c:'#efd04f'},{g:'1–2',n:'Ljusröd',b:'Lätt hematuri',c:'#de7a6a'},{g:'3–4',n:'Mörkröd',b:'Massiv hematuri',c:'#981c25'},{g:'5',n:'Svartröd',b:'Grav eller gammal hematuri',c:'#3d0b0f'}];
+const KSTEPS=['Handdesinfektion och rena handskar','Ställ mätkannan under tömningskranen utan att kranen nuddar kannan','Öppna kranen och låt urinen rinna ut','Stäng kranen och torka av den enligt lokal rutin','Läs av mängden och notera mängd, färg och klockslag'];
+const KAD_HTML=`<div class="wrap"><section class="anim" aria-label="Tömma urinpåse">
+<header><h2 style="margin:0">Töm påsen och bedöm urinen</h2><p>Töm urinpåsen steg för steg och titta på färgen. Välj en färg för att se exempel, eller öva på att bedöma själv.</p></header>
+<div class="kad"><div>
+<svg class="bag" id="kSvg" viewBox="0 0 300 460" role="img" aria-label="Urinpåse med tömningskran och mätkanna"></svg>
+<p class="kread" id="kRead"></p>
+<div class="btns"><button class="btn2" id="kG">Handsprit och handskar</button><button class="btn2" id="kJ">Ställ fram mätkanna</button><button class="btn" id="kO">Öppna kranen</button><button class="btn2" id="kN">Ny påse</button></div>
+</div><div>
+<ol class="ksteps" id="kSteps">${KSTEPS.map(t=>`<li>${t}</li>`).join('')}</ol>
+<p class="msg" id="kMsg" aria-live="polite"></p>
+<div class="seg" role="group" aria-label="Läge"><button id="kmE" aria-pressed="true">Utforska färger</button><button id="kmT" aria-pressed="false">Öva bedömning</button></div>
+<div id="kPal"></div>
+<div class="obs" id="kObs" aria-live="polite"></div>
+<div class="warn"><span class="badge">Obs</span><span>Exempelfärgerna är inte verifierade. De är ungefärliga illustrationer, och skärmar visar färger olika. Bedöm alltid enligt arbetsplatsens skala och rutiner, och rapportera avvikelser till sjuksköterskan.</span></div>
+</div></div></section></div>`;
+function kadInit(){
+  const $=id=>document.getElementById(id),svg=$('kSvg'),NS='http://www.w3.org/2000/svg';
+  const LY=v=>338-v/2000*274, JY=v=>450-v/2000*64;
+  const BAG='M84 44H216Q232 44 232 60V280Q232 300 214 312L162 338H138L86 312Q68 300 68 280V60Q68 44 84 44Z';
+  let ticks='';for(let v=100;v<=2000;v+=100){const y=LY(v),big=v%500===0;ticks+=`<line x1="70" x2="${big?86:78}" y1="${y}" y2="${y}" stroke="#5d6f78" stroke-width="${big?1.6:1}"/>`+(big?`<text x="90" y="${y+4}">${v}</text>`:'')}
+  let jt='';for(let v=500;v<=2000;v+=500){const y=JY(v);jt+=`<line x1="186" x2="196" y1="${y}" y2="${y}" stroke="#5d6f78"/>`}
+  svg.innerHTML=`<defs><clipPath id="kBagC"><path d="${BAG}"/></clipPath><clipPath id="kJugC"><path d="M101 382H199L193 450H107Z"/></clipPath>
+  <linearGradient id="kGl" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".25" stop-color="#fff" stop-opacity="0"/><stop offset=".85" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".08"/></linearGradient></defs>
+  <rect x="14" y="10" width="272" height="10" rx="5" fill="#8a989f"/><path d="M104 20v16a8 8 0 0 0 8 8M196 20v16a8 8 0 0 1-8 8" fill="none" stroke="#8a989f" stroke-width="4"/>
+  <path d="M150 44V30C150 6 80 14 40 2" fill="none" stroke="#cfd8dc" stroke-width="9" stroke-linecap="round"/><path id="kTube" d="M150 44V30C150 6 80 14 40 2" fill="none" stroke-width="4" stroke-linecap="round"/>
+  <path d="${BAG}" fill="#f7fafb" stroke="#a7b6bd" stroke-width="2"/>
+  <g clip-path="url(#kBagC)"><rect id="kFl" x="60" width="180" height="400" opacity=".92"/><rect id="kFs" x="60" width="180" height="3" fill="#fff" opacity=".35"/></g>
+  <path d="${BAG}" fill="url(#kGl)" stroke="#a7b6bd" stroke-width="2"/>${ticks}<text x="205" y="62" style="font-size:10px">ml</text>
+  <rect x="142" y="336" width="16" height="22" rx="3" fill="#7d8c94"/>
+  <g id="kLev"><rect x="150" y="344" width="30" height="10" rx="5" fill="#d14b3a"/><circle cx="150" cy="349" r="5" fill="#a8372a"/></g>
+  <line id="kStr" class="stream" x1="150" y1="358" x2="150" y2="440" stroke-width="5" stroke-linecap="round" visibility="hidden"/>
+  <g id="kJug" visibility="hidden"><g clip-path="url(#kJugC)"><rect id="kJf" x="100" width="100" height="80"/></g><path d="M98 380H202L195 452H105Z" fill="rgba(255,255,255,.35)" stroke="#8fa1aa" stroke-width="2"/>${jt}<path d="M202 392q14 0 14 14t-16 16" fill="none" stroke="#8fa1aa" stroke-width="4"/></g>`;
+  let vol,jug,open,gloves,placed,col,raf,last,mode='e',cur=null,ans=null;
+  const setStep=()=>{const d=[gloves,placed,jug>0,jug>0&&!open,jug>0&&!open];$('kSteps').querySelectorAll('li').forEach((li,i)=>li.classList.toggle('done',d[i]))};
+  function draw(){
+    $('kFl').setAttribute('y',LY(vol));$('kFl').setAttribute('fill',col);$('kFs').setAttribute('y',LY(vol));
+    $('kTube').setAttribute('stroke',col);$('kJf').setAttribute('y',JY(jug));$('kJf').setAttribute('fill',col);$('kStr').setAttribute('stroke',col);
+    $('kStr').setAttribute('y2',Math.max(JY(jug),384));$('kStr').setAttribute('visibility',open&&vol>0?'visible':'hidden');
+    $('kLev').setAttribute('transform',open?'rotate(90 150 349)':'');$('kJug').setAttribute('visibility',placed?'visible':'hidden');
+    $('kRead').textContent=jug>0?`I mätkannan: ${Math.round(jug/10)*10} ml`:`Påsen innehåller ungefär ${Math.round(vol/50)*50} ml. Läs av skalan.`;
+    $('kO').textContent=open?'Stäng kranen':'Öppna kranen';$('kG').disabled=gloves;$('kJ').disabled=placed;setStep();
+  }
+  const msg=h=>$('kMsg').innerHTML=h;
+  function tick(t){const dt=Math.min(.05,(t-last)/1000);last=t;const dv=Math.min(vol,220*dt);vol-=dv;jug+=dv;draw();
+    if(vol<=0){vol=0;draw();msg('<p>Påsen är tom. Stäng kranen.</p>');return}raf=requestAnimationFrame(tick)}
+  $('kG').onclick=()=>{gloves=true;msg('<p>Bra. Nu kan du ställa fram mätkannan.</p>');draw()};
+  $('kJ').onclick=()=>{if(!gloves){msg('<p class="bad">Börja med handdesinfektion och handskar.</p>');return}placed=true;msg('<p>Kannan står under kranen. Öppna kranen.</p>');draw()};
+  $('kO').onclick=()=>{
+    if(!open){if(!gloves){msg('<p class="bad">Börja med handdesinfektion och handskar.</p>');return}
+      if(!placed){msg('<p class="bad">Ställ fram mätkannan först, annars hamnar urinen på golvet.</p>');return}
+      if(vol<=0){msg('<p>Påsen är redan tom.</p>');return}
+      open=true;msg('<p>Urinen rinner ut. Låt inte kranen nudda kannan.</p>');last=performance.now();raf=requestAnimationFrame(tick)}
+    else{open=false;cancelAnimationFrame(raf);msg(`<p><b class="ok">Klart.</b> Du tömde ungefär ${Math.round(jug/10)*10} ml. Torka av kranen enligt rutin, ta av handskarna och desinfektera händerna. Notera mängd, färg och klockslag, till exempel i vätskelistan.</p>`)}
+    draw()};
+  function newBag(keep){cancelAnimationFrame(raf);vol=400+Math.floor(Math.random()*23)*50;jug=0;open=false;gloves=false;placed=false;
+    if(!keep){const all=[...HYD.slice(1,5),HEM[0]];col=all[Math.floor(Math.random()*all.length)].c}
+    msg('<p>Börja med handdesinfektion och handskar.</p>');draw()}
+  $('kN').onclick=()=>{newBag(mode==='e');if(mode==='t')quiz()};
+  const sw=(x,k,i)=>`<button class="sw" data-k="${k}" data-i="${i}" aria-pressed="false" style="--sc:${x.c}"><i></i><b>${k==='h'?'Grad ':''}${x.g}</b>${x.n}</button>`;
+  function pal(){
+    if(mode==='e'){$('kPal').innerHTML=`<p class="swg">Vätskestatus, skala 0–6</p><div class="sws">${HYD.map((x,i)=>sw(x,'v',i)).join('')}</div><p class="swg">Hematuri, grad 0–5</p><div class="sws">${HEM.map((x,i)=>sw(x,'h',i)).join('')}</div>`;
+      $('kObs').innerHTML='<p style="margin:0;color:var(--mute)">Tryck på en färg för att se den i påsen.</p>';
+      $('kPal').querySelectorAll('.sw').forEach(b=>b.onclick=()=>{$('kPal').querySelectorAll('.sw').forEach(x=>x.setAttribute('aria-pressed',x===b));
+        const i=+b.dataset.i;if(b.dataset.k==='v'){const x=HYD[i];col=x.c;$('kObs').innerHTML=`<b>Vätskestatus ${x.g}: ${x.n}</b><br>${i===0?'Mycket ljus, nästan färglös urin. Kan bero på stort vätskeintag.':i<=2?'Ljusgul urin brukar tala för att patienten får i sig tillräckligt.':i<=4?'Mörkare urin kan tyda på att patienten dricker för lite. Följ vätskebalansen.':'Mycket mörk urin kan tyda på uttorkning. Rapportera till sjuksköterskan.'} Färgen påverkas också av läkemedel och mat.`}
+        else{const x=HEM[i];col=x.c;$('kObs').innerHTML=`<b>Hematurigrad ${x.g}: ${x.b}</b><br>Ungefärlig färg: ${x.n.toLowerCase()}.${i>0?' Blod i urinen ska rapporteras till sjuksköterskan.':''}`}
+        draw()})}
+    else quiz()}
+  function quiz(){
+    const hem=Math.random()<.5,L=hem?HEM:HYD,i=Math.floor(Math.random()*L.length);cur={hem,i};col=L[i].c;draw();
+    $('kPal').innerHTML=`<p class="swg">${hem?'Vilken hematurigrad stämmer bäst?':'Vilken vätskestatus stämmer bäst?'}</p><div class="gq">${L.map((x,j)=>`<button class="btn2" data-j="${j}">${hem?'Grad '+x.g:x.g+' '+x.n}</button>`).join('')}</div><div class="btns" style="justify-content:flex-start;margin-top:10px"><button class="btn" id="kQn">Ny färg</button></div>`;
+    $('kObs').innerHTML='<p style="margin:0;color:var(--mute)">Titta på påsen och välj.</p>';
+    $('kQn').onclick=quiz;
+    $('kPal').querySelectorAll('.gq button').forEach(b=>b.onclick=()=>{const j=+b.dataset.j,ok=hem?j===i:Math.abs(j-i)<=1,x=L[i];
+      $('kObs').innerHTML=`<p style="margin:0">${ok?'<b class="ok">Rätt!</b>':'<b>Inte riktigt.</b>'} Färgen motsvarar ${hem?`grad ${x.g}, ${x.b.toLowerCase()}`:`${x.g}, ${x.n.toLowerCase()}`}.${!hem&&ok&&j!==i?' Du var en grad ifrån, och det räknas som rätt eftersom färgerna ligger nära varandra.':''}</p>`})}
+  const setMode=m=>{mode=m;$('kmE').setAttribute('aria-pressed',m==='e');$('kmT').setAttribute('aria-pressed',m==='t');pal()};
+  $('kmE').onclick=()=>setMode('e');$('kmT').onclick=()=>setMode('t');
+  col=HYD[1].c;newBag(true);pal();
+  stops.push(()=>cancelAnimationFrame(raf));
+}
+const W={kad:{html:()=>KAD_HTML,init:kadInit},bp:{html:()=>BP_HTML,init:bpInit},pulse:{html:()=>PULSE_HTML,init:pulseInit},cuff:{html:()=>CUFF_HTML,init:cuffInit},kap:{html:()=>PROC_HTML('kap'),init:()=>procInit('kap')},ven:{html:()=>PROC_HTML('ven'),init:()=>procInit('ven')},ven2:{html:()=>VEN2_HTML,init:ven2Init}};
 function route(){
   stops.forEach(f=>f());stops=[];
   const h=location.hash.slice(1);const s=SKILLS.find(x=>x.id===h);
