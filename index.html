@@ -266,6 +266,8 @@ footer{background:var(--bg)}
 .kad .stream{stroke-dasharray:6 6;animation:flow .4s linear infinite}
 @keyframes flow{to{stroke-dashoffset:-12}}
 .draftnote .badge,.warn .badge{flex:none}
+.kad{grid-column:1/-1}
+.ksteps li{align-items:flex-start}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media(prefers-reduced-motion:reduce){.ecg path,.kad .stream{animation:none;stroke-dashoffset:0}}
 </style>
@@ -524,9 +526,8 @@ const PULSE_HTML=`<div class="wrap"><section class="anim" aria-label="Övning: h
 <path d="M90 140V208Q92 240 120 242H182Q208 240 212 208V150" fill="none" stroke="#a8724e" stroke-width="2"/>
 <path d="M112 248Q150 256 190 248M116 258Q150 264 186 258" fill="none" stroke="#a8724e" stroke-width="1.5" opacity=".7"/>
 <path d="M140 270V380M160 270V380" stroke="#a8724e" stroke-width="2" opacity=".25"/>
-<text x="150" y="410" text-anchor="middle" style="font-size:13px;fill:#5c3a22">Höger hand, handflatan uppåt</text>
 <g id="pRip"></g><circle id="pFing" r="18" fill="var(--green)" fill-opacity=".35" stroke="var(--green)" stroke-width="2" style="display:none"/>
-</svg></div>
+</svg><p class="now">Höger hand, handflatan uppåt</p></div>
 <div>
 <div class="ctrl"><label for="pMode">Rytm<select id="pMode"><option value="r">Regelbunden, räkna 30 sekunder</option><option value="o">Oregelbunden, räkna 60 sekunder</option></select></label></div>
 <div class="readrow"><span class="ear" id="pEar">${ICON.pulse}</span><div><small id="pLbl">Steg 1</small><div style="font-weight:700;font-size:19px" id="pState">Leta upp pulsen</div></div></div>
