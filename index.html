@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>[hidden]{display:none!important}img{max-width:100%}</style>
 <title>Färdighetsguiden</title>
+<meta name="theme-color" content="#0a6670">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
@@ -290,7 +294,7 @@ footer{background:var(--bg)}
 .nst p{margin:0 0 8px}
 .nst .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .nst input{width:6em;font:inherit;font-size:18px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
-.nst .say{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:8px 0}
+.nst .nsay{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:8px 0}
 .acv{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:8px}
 .acv button,.nst .opt{font:inherit;text-align:left;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;min-height:44px}
 .acv button b{display:block}
@@ -315,12 +319,92 @@ footer{background:var(--bg)}
 .ntab .p3{background:light-dark(#f6c9c2,#5a1f18)}.ntab .p2{background:light-dark(#fbd9b0,#5a3a12)}.ntab .p1{background:light-dark(#fdf0b5,#4a4212)}
 .prot details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
 .lvl{margin-top:12px;padding:12px 14px;border-radius:12px;border-left:6px solid var(--lc);background:var(--surf)}
+/* ---- Lättläst och pedagogik ---- */
+.term{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:help;text-decoration:underline dotted color-mix(in srgb,var(--tc,var(--green)) 85%,var(--ink));text-decoration-thickness:2px;text-underline-offset:3px;border-radius:3px}
+.term:hover,.term[aria-expanded=true]{background:color-mix(in srgb,var(--tc,var(--green)) 14%,transparent)}
+.term:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.gpop{position:absolute;z-index:2000;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-left:4px solid var(--green);border-radius:12px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.18);font-size:16px}
+.gpop p{margin:4px 0 8px}
+.say{display:inline-flex;align-items:center;gap:6px;margin-left:auto;font:inherit;font-size:14px;font-weight:600;letter-spacing:0;padding:6px 12px;min-height:36px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.say:hover{border-color:var(--green)}
+.say[aria-pressed=true]{background:var(--green);color:#fff;border-color:var(--green)}
+.say.sm{margin:0}
+.hbtns{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:20px}
+.hbtns .vhb{margin-top:0}
+.hb{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 16px;border-radius:10px;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.12);color:#fff;font:inherit;font-weight:700;font-size:16px;text-decoration:none;cursor:pointer;margin:0}
+.hb:hover{background:rgba(255,255,255,.22)}
+.hb.say[aria-pressed=true]{background:#fff;color:#0f222b}
+.tip{margin:12px 0 0;font-size:14px;color:var(--mute)}
+.tip .term{cursor:default}
+.mistakes{border-left:4px solid light-dark(#e2552f,#ff8a6a)!important}
+.mistakes h2::before{background:light-dark(#c2361f,#ff8a6a)!important}
+.words{margin:0;display:grid;gap:10px}
+.words div{display:grid;gap:2px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.words div:last-child{border:0;padding:0}
+.words dt{font-weight:700}
+.words dd{margin:0;color:var(--mute)}
+.qz{list-style:none;padding:0;margin:0;display:grid;gap:14px;counter-reset:z}
+.qz li{border:1px solid var(--line);border-radius:12px;padding:14px 16px;counter-increment:z}
+.qq{margin:0 0 10px;font-weight:700}
+.qq::before{content:counter(z) ". "}
+.qa{display:grid;gap:8px}
+.qa .btn2{text-align:left;font-weight:600}
+.qa .btn2:disabled{opacity:.6}
+.qa .btn2.right{opacity:1;border:2px solid var(--green);background:var(--mint)}
+.qa .btn2.wrong{opacity:1;border:2px solid light-dark(#c2361f,#ff8a6a);background:light-dark(#fde3dc,#3a1a12)}
+.qwhy{margin:10px 0 0}
+.qwhy .ok,.qzres b{color:var(--green)}
+.qwhy .bad{color:light-dark(#9c2a14,#ff9c84)}
+.qzres{min-height:1.4em}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:3000;max-width:min(480px,calc(100vw - 32px));background:#0f222b;color:#fff;padding:12px 16px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.3);font-size:15px}
+.dzi{display:grid;place-items:center;width:40px;height:40px;color:#0a6670}
+.dzi svg{width:30px;height:30px}
+.rtab{margin-top:14px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg)}
+.rtab summary{font-weight:700;cursor:pointer;min-height:32px}
+.rtab table{width:100%;border-collapse:collapse;font-size:14px}
+.rtab th,.rtab td{text-align:left;padding:6px 6px;border-top:1px solid var(--line);vertical-align:top}
+.rtab th{font-size:13px;color:var(--mute)}
+.rtab small{color:var(--mute)}
+.tk{display:inline-flex;align-items:center;gap:5px;font-weight:600;white-space:nowrap}
+.tk i{width:10px;height:18px;border-radius:2px 2px 5px 5px;background:var(--tc);border:1px solid #555}
+/* Checklista för handledare */
+.cl h1{font-size:clamp(28px,4vw,40px);margin-bottom:8px}
+.clk{margin:0 0 6px;font-size:14px;color:var(--mute);font-weight:600}
+.cli{margin:0 0 18px;max-width:40em}
+.clf{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px 24px;margin-bottom:18px}
+.clf label{display:grid;gap:2px;font-size:13px;font-weight:600;color:var(--mute)}
+.clf label span{display:block;border-bottom:1px solid var(--ink);height:28px}
+.clt{width:100%;border-collapse:collapse;background:var(--bg);font-size:15px}
+.clt th,.clt td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.clt th{background:var(--surf);font-size:13px}
+.clt td:first-child,.clt th:first-child{width:2.5em;text-align:center}
+.clt td:nth-child(3),.clt td:nth-child(4){width:4.8em;text-align:center}
+.clt th:nth-child(3),.clt th:nth-child(4){text-align:center}
+.clt td.cm{width:30%}
+.clt input{width:20px;height:20px}
+.clo{display:grid;gap:0;margin:20px 0}
+.clo span{display:block;border-bottom:1px solid var(--ink);height:30px}
+.sig{margin-top:10px}
+.src{font-size:13px;color:var(--mute);margin-top:18px;max-width:60em}
+body.clpage footer{display:none}
+@media print{
+  @page{margin:14mm}
+  :root{color-scheme:light}
+  body{background:#fff!important;color:#000;font-size:12pt}
+  .noprint,footer,.gpop,.toast{display:none!important}
+  .cl{padding:0!important}
+  .clt{font-size:11pt}
+  .clt th,.clt td{border-color:#888;padding:6px 8px}
+  .clt tr{break-inside:avoid}
+  .clf label span,.clo span{border-color:#000}
+  .src a{color:#000}
+}
 </style>
 </head>
 <body>
 
 <div id="app"></div>
-<footer class="band"><div class="wrap">Färdighetsguiden, prototyp (arbetsnamn). Allt innehåll är utkast som ska granskas av lärare. Följ alltid aktuella rutiner i Vårdhandboken och på arbetsplatsen.</div></footer>
+<footer class="band"><div class="wrap">Färdighetsguiden, prototyp (arbetsnamn). Allt innehåll är utkast som ska granskas av lärare. Följ alltid aktuella rutiner i Vårdhandboken och på arbetsplatsen. <span id="offl"></span></div></footer>
 
 <script>
 {
@@ -338,54 +422,169 @@ const THEMES=[
 {id:'kat',name:'Katetrar och eliminering',sub:'Urin, tarm och dränage',c:'var(--t3)'},
 {id:'prov',name:'Provtagning',sub:'Blodprov och mätningar',c:'#7a3fb0'}
 ];
+/* Texterna är skrivna på lättläst svenska. [[ord]] eller [[visat ord|nyckel]] blir ett förklarat ord (se GLOSS). **text** blir fetstil och används bara för det allra viktigaste.
+   mist = vanliga misstag. quiz = kunskapskoll, svaret som står först är rätt (alternativen blandas när de visas). check = handledarens checklista, byggd på Vårdhandbokens tillvägagångssätt men skriven med egna ord. */
 const SKILLS=[
-{id:'handhygien',t:'hyg',icon:'hand',name:'Handhygien',short:'Den enskilt viktigaste åtgärden för att förhindra smitta i vården.',
-desc:'Handhygien är en del av basala hygienrutiner och gäller alla som arbetar i vård och omsorg, vid varje patientkontakt. Händerna är den vanligaste vägen för smitta mellan patienter. Undersköterskan har många nära vårdmoment under ett pass och har därför en nyckelroll.',
-pts:['Desinfektera händerna före och efter patientnära arbete, före rena moment och efter att du tagit av handskar.','Tvätta med tvål och vatten när händerna är synligt smutsiga eller vid magsjuka, och desinfektera sedan.','Inga ringar, klockor eller armband. Korta naglar utan lack eller konstgjorda naglar.','Låt desinfektionsmedlet torka in helt, och glöm inte fingertoppar och tummar.'],
-story:{who:'Ingrid, 84 år',where:'Medicinavdelning, morgonpass',text:['Du hjälper Ingrid med morgontoaletten. Mitt i momentet ringer patienten i sängen bredvid och behöver hjälp att komma upp, han är ostadig och verkar bråttom.','Du har fortfarande handskarna på dig. Kollegan är upptagen på annan sal.']},
-qs:['Vad gör du i de närmaste tio sekunderna, och i vilken ordning?','Vilka smittvägar finns i situationen, och vem kan drabbas?','Hur kan stress påverka följsamheten till hygienrutinerna, och vad kan arbetslaget göra åt det?'],
-vhb:'https://www.vardhandboken.se/vardhygien-infektioner-och-smittspridning/vardhygien/basala-hygienrutiner/handhygien/',vhbName:'Handhygien'},
+{id:'handhygien',t:'hyg',icon:'hand',name:'Handhygien',short:'Rena händer är det viktigaste sättet att stoppa smitta i vården.',
+desc:'Handhygien är en del av [[basala hygienrutiner]]. Rutinerna gäller alla som arbetar i vård och omsorg, varje gång du möter en patient. Smitta sprids oftast med händerna. Som undersköterska har du nära kontakt med många patienter under ett arbetspass. Därför spelar dina händer stor roll.',
+pts:['**Desinfektera händerna** före och efter att du rör en patient. Gör det också före rena moment och när du har tagit av handskarna.','Tvätta med tvål och vatten när händerna är synligt smutsiga och när patienten har magsjuka. Desinfektera sedan händerna.','Ta 2–4 ml handsprit. Gnid tills händerna är helt torra. Det tar ungefär 30 sekunder.','Glöm inte fingertoppar, tummar och handleder.','Bär inga ringar, klockor eller armband. Ha korta naglar utan nagellack och utan lösnaglar.'],
+mist:['Du tar för lite handsprit, eller torkar av händerna innan de är torra.','Du glömmer tummarna och fingertopparna.','Du tror att handskar ersätter handsprit. Desinfektera alltid händerna när du har tagit av handskarna.','Du har kvar samma handskar när du går från smutsigt till rent arbete, eller till nästa patient.'],
+story:{who:'Ingrid, 84 år',where:'Medicinavdelning, morgonpass',text:['Du hjälper Ingrid att tvätta sig på morgonen. Mitt i arbetet ringer mannen i sängen bredvid. Han vill ha hjälp att komma upp. Han är ostadig och verkar ha bråttom.','Du har fortfarande handskarna på dig. Din kollega är upptagen i ett annat rum.']},
+qs:['Vad gör du de närmaste tio sekunderna? I vilken ordning gör du det?','Hur kan smitta spridas i den här situationen? Vem kan bli smittad?','Stress kan göra att man slarvar med hygienen. Varför? Vad kan arbetslaget göra åt det?'],
+quiz:[
+ {q:'När ska du desinfektera händerna?',a:['Före och efter patientkontakt, och när du har tagit av handskarna','Bara när händerna ser smutsiga ut','Bara när du ska gå hem'],why:'Smitta syns inte. Därför desinfekterar du händerna vid varje patientkontakt, även om händerna ser rena ut.'},
+ {q:'Händerna är synligt smutsiga. Vad gör du?',a:['Tvättar med tvål och vatten, och desinfekterar sedan','Tar extra mycket handsprit','Torkar av dem med en pappershandduk'],why:'Handsprit fungerar dåligt på smuts. Tvätta först och desinfektera sedan.'},
+ {q:'Hur länge gnider du in handspriten?',a:['Tills händerna är helt torra','I fem sekunder','Tills du kan torka av resten med papper'],why:'Spriten verkar medan den torkar in. Det tar ungefär 30 sekunder.'}],
+check:['Bär inga ringar, klockor eller armband. Har korta naglar utan lack.','Väljer rätt metod: handsprit, eller tvål och vatten när händerna är smutsiga eller vid magsjuka.','Tar tillräckligt med handsprit, 2–4 ml.','Gnider in handflator, handryggar, mellan fingrarna, fingertoppar, tummar och handleder.','Gnider tills händerna är torra.','Desinfekterar vid rätt tillfällen: före och efter patientkontakt, före rena moment och efter handskar.'],
+vhb:'https://www.vardhandboken.se/vardhygien-infektioner-och-smittspridning/vardhygien/basala-hygienrutiner/handhygien/',vhbName:'Handhygien',
+vhbSteps:'https://www.vardhandboken.se/vardhygien-infektioner-och-smittspridning/vardhygien/basala-hygienrutiner/handhygien/'},
 {id:'blodtryck',t:'vit',icon:'cuff',name:'Blodtrycksmätning, manuell',short:'Mät blodtrycket med manschett och stetoskop och bedöm värdet.',
-desc:'Blodtrycket säger något om hur hjärtat och kärlen arbetar. Manuell mätning ger ofta ett säkrare värde än automatisk när patienten har oregelbunden puls eller när värdet behöver kontrolleras. Ett rätt uppmätt värde kräver förberedelse, rätt utrustning och ett lugnt utförande.',
-pts:['Låt patienten vila några minuter innan, sittande eller liggande, och prata inte under mätningen.','Välj manschett efter armens omfång, för liten manschett ger för högt värde.','Armen stöds i hjärthöjd. Känn efter pulsen innan du pumpar upp manschetten.','Lägg stetoskopet på armartären i armvecket, nedanför manschetten och inte under den.','Släpp ut luften långsamt och notera när ljuden börjar och när de försvinner.','Dokumentera värdet, vilken arm och patientens läge, och rapportera avvikelser.'],
-story:{who:'Ahmed, 67 år',where:'Hemsjukvård, eftermiddagsbesök',text:['Ahmed har nyligen fått ett nytt blodtrycksläkemedel. När du kommer har han just gått uppför trapporna med matkassar och verkar andfådd.','Han vill gärna att du mäter snabbt, för han ska strax iväg. Förra veckan var trycket 150/95.']},
-qs:['Vad behöver du ta hänsyn till innan du mäter, och hur förklarar du det för Ahmed?','Om värdet blir 105/60, vad kan det betyda med tanke på det nya läkemedlet, och vem kontaktar du?','Vilka fel i utförandet kan ge ett missvisande värde?'],
-vhb:'https://www.vardhandboken.se/undersokning-och-provtagning/blodtrycksmatning-manuell/',vhbName:'Blodtrycksmätning, manuell',anims:['cuff','bp']},
-{id:'puls',t:'vit',icon:'pulse',name:'Pulsmätning',short:'Palpera pulsen och bedöm frekvens, rytm och styrka.',
-desc:'Pulsen är en av de vitalparametrar som undersköterskan mäter oftast. Den ger snabbt information om cirkulationen. Det är inte bara antalet slag som räknas, utan också om rytmen är jämn och hur pulsen känns.',
-pts:['Känn pulsen med två eller tre fingrar, oftast vid handleden. Använd inte tummen.','Räkna under en hel minut om rytmen är oregelbunden.','Bedöm frekvens, rytm och styrka, och jämför med tidigare värden.','Se hela patienten: hudfärg, andning och hur patienten mår.'],
-story:{who:'Elsa, 91 år',where:'Särskilt boende, kvällspass',text:['Elsa brukar vara pratglad men sitter i kväll tyst i fåtöljen. Hon säger att hon är trött och känner sig konstig.','Du känner på pulsen och den känns snabb och ojämn.']},
-qs:['Hur går du vidare efter att du har mätt pulsen?','Vilka andra observationer är viktiga just nu?','Hur rapporterar du till sjuksköterskan så att det blir tydligt? Prova att formulera det enligt SBAR.'],
-vhb:'https://www.vardhandboken.se/undersokning-och-provtagning/pulspalpation-pulsmatning/oversikt/',vhbName:'Pulspalpation, pulsmätning',anims:['pulse']},
-{id:'kad',t:'kat',icon:'cath',name:'KAD-skötsel',short:'Skötsel av kvarliggande urinkateter för att förebygga infektion och skador.',
-desc:'En kvarliggande kateter ökar risken för urinvägsinfektion och skador på urinröret. God skötsel handlar om hygien, ett slutet system som fungerar och om att observera patienten. Undersköterskan sköter ofta katetern i det dagliga arbetet.',
-pts:['Använd basala hygienrutiner och handskar när du hanterar katetern och påsen.','Håll systemet slutet. Påsen ska hänga under blåsans nivå men inte ligga på golvet.','Se till att slangen inte är vikt och att katetern är fixerad så att den inte drar.','Gör nedre toalett dagligen med tvål och vatten.','Observera urinens mängd, färg och lukt samt tecken på infektion, som feber, smärta eller ny förvirring.'],
-story:{who:'Bertil, 78 år',where:'Ortopedavdelning, nattpass',text:['Bertil opererades för en höftfraktur i går och har KAD. Klockan tre på natten är han orolig, plockar med täcket och vill gå hem.','När du tittar i påsen har det kommit väldigt lite urin sedan kvällen.']},
-qs:['Vilka möjliga orsaker kan finnas till att det kommer lite urin?','Vad kontrollerar du först, och vad rapporterar du till sjuksköterskan?','Hur kan Bertils oro hänga ihop med katetern?'],
-vhb:'https://www.vardhandboken.se/katetrar-sonder-och-dran/kateterisering-av-urinblasa/oversikt/',vhbName:'Kateterisering av urinblåsa',anims:['kad']},
-{id:'kapillar',t:'prov',icon:'drop',name:'Kapillärt blodsocker',short:'Ta ett kapillärt prov i fingret och mät blodsockret med glukosmätare.',
-desc:'Kapillär provtagning görs med ett litet stick i fingret. Undersköterskan mäter ofta blodsocker hos patienter med diabetes eller vid misstanke om för lågt eller för högt blodsocker. Rätt stickställe, ren hud och rätt hantering av droppen påverkar både hur säkert värdet blir och hur ont det gör.',
-pts:['Patienten tvättar händerna med tvål och vatten, eftersom socker på huden kan ge för högt värde. Desinfektera sedan och låt huden lufttorka.','Stick i lång- eller ringfingret, vid sidan av fingerblomman. Undvik tumme, pekfinger och lillfinger.','Gör i ordning mätaren och teststickan innan du sticker.','Torka bort första droppen om lokal rutin säger det. Pressa försiktigt, mjölka inte fingret.','Lansetten är engångs och läggs direkt i burken för stickande avfall.'],
-story:{who:'Gunnar, 72 år',where:'Korttidsboende, före lunch',text:['Gunnar har diabetes och tar insulin. Han är blek, svettig och svarar lite konstigt när du pratar med honom.','Han säger att han inte orkade äta frukost i dag.']},
-qs:['Vad misstänker du, och varför är det bråttom att mäta?','Vad gör du om värdet är 3,1 mmol/l?','Varför kan det bli fel värde om Gunnar har ätit en kaka och inte tvättat händerna?'],
-vhb:'https://www.vardhandboken.se/undersokning-och-provtagning/blodprov/blodprov-kapillar-provtagning/oversikt/',vhbName:'Blodprov, kapillär provtagning',anims:['kap']},
-{id:'venprov',t:'prov',icon:'tube',name:'Venprov med vakuumrör',short:'Ta venösa blodprov i armvecket med stas, kanyl och rör i rätt ordning.',
-desc:'Venös provtagning görs ofta av undersköterskor på vårdcentraler, mottagningar och avdelningar. Ett säkert prov kräver rätt förberedelse, kort stastid och att rören tas i rätt ordning, så att tillsatser från ett rör inte påverkar nästa. Följ alltid laboratoriets anvisningar.',
-pts:['Identifiera patienten och kontrollera remissen innan du börjar.','Stasen får sitta åtdragen högst en minut. Släpp den så snart blodet rinner i röret.','Desinfektera huden och låt den lufttorka.','Ta rören i laboratoriets ordning, ofta koagulation, serum, heparin, EDTA och sist glukos. Vänd varje rör försiktigt direkt.','Dra ut röret före kanylen och aktivera stickskyddet direkt.'],
-story:{who:'Leila, 34 år',where:'Vårdcentral, morgon',text:['Leila ska lämna prover inför en operation. Hon berättar att hon svimmade förra gången hon tog blodprov och att hennes kärl är svåra att hitta.','Det är fullt i väntrummet och du har bokat 10 minuter.']},
-qs:['Hur förbereder du Leila och dig själv så att provtagningen blir trygg?','Vad gör du om du inte hittar något kärl efter första försöket?','Varför spelar ordningen på rören roll för analysen?'],
-vhb:'https://www.vardhandboken.se/undersokning-och-provtagning/blodprov/blodprov-venos-provtagning/',vhbName:'Blodprov, venös provtagning',anims:['ven2']}
+desc:'Blodtrycket visar hur hårt blodet trycker mot kärlens väggar. Det säger något om hur hjärtat och kärlen arbetar. Ibland är det säkrare att mäta för hand än med en automatisk mätare, till exempel när pulsen är oregelbunden. För att få ett rätt värde behöver du förbereda dig, ha rätt utrustning och arbeta lugnt.',
+pts:['Låt patienten vila några minuter innan, sittande eller liggande. Ingen ska prata under mätningen.','Första gången mäter du i båda armarna.','**Välj [[manschett]] efter hur tjock armen är.** En för liten manschett ger för högt värde.','Armen ska ha stöd och vila i hjärthöjd.','Känn pulsen i handleden ([[radialis]]). Pumpa upp tills pulsen försvinner, och sedan ungefär 30 mmHg till.','Lägg [[stetoskop]]et på armartären i armvecket ([[brachialis]]), nedanför manschetten. **Aldrig under manschetten.**','Släpp ut luften långsamt, 2–3 mmHg per sekund. När ljuden börjar läser du av det [[systoliska]] värdet. När ljuden försvinner läser du av det [[diastoliska]] värdet.','[[Dokumentera]] värdet, vilken arm du mätte i och om patienten satt eller låg. Säg till sjuksköterskan om värdet [[avviker]].'],
+mist:['Manschetten är för liten eller för stor för armen.','Stetoskopet trycks in under manschetten.','Du släpper ut luften för snabbt och missar rätt värde.','Patienten pratar, eller har nyss gått i trappor.','Armen hänger ner i stället för att vila i hjärthöjd.'],
+story:{who:'Ahmed, 67 år',where:'Hemsjukvård, eftermiddagsbesök',text:['Ahmed har nyss fått ett nytt läkemedel mot högt blodtryck. När du kommer har han just gått uppför trapporna med matkassar. Han är andfådd.','Han vill att du mäter snabbt, för han ska strax gå iväg. Förra veckan var trycket 150/95.']},
+qs:['Vad behöver du tänka på innan du mäter? Hur förklarar du det för Ahmed?','Värdet blir 105/60. Vad kan det bero på, när han har ett nytt läkemedel? Vem kontaktar du?','Vilka misstag kan ge ett felaktigt värde?'],
+quiz:[
+ {q:'Manschetten är för liten för armen. Vad händer med värdet?',a:['Det blir för högt','Det blir för lågt','Det påverkas inte'],why:'En för smal manschett måste pumpas hårdare för att trycka ihop artären. Då visar mätaren för högt.'},
+ {q:'Var lägger du stetoskopet?',a:['I armvecket, nedanför manschetten','Under manschetten','På handleden'],why:'Under manschetten hörs ljuden sämre, och manschetten trycker inte jämnt.'},
+ {q:'Hur fort släpper du ut luften?',a:['2–3 mmHg per sekund','10 mmHg per sekund','Så fort som möjligt'],why:'Släpper du ut för fort hinner du inte höra exakt när ljuden börjar och slutar.'},
+ {q:'Vilket värde är det systoliska?',a:['Trycket när du hör de första ljuden','Trycket när ljuden försvinner','Det högsta trycket du pumpar upp till'],why:'De första ljuden är det systoliska värdet. När ljuden försvinner är det det diastoliska värdet.'}],
+check:['Informerar patienten och låter hen vila. Ingen pratar under mätningen.','Mäter i båda armarna första gången.','Väljer manschett efter armens omfång.','Sätter manschetten rätt, med plats för ett finger mellan manschett och hud.','Armen har stöd i hjärthöjd.','Känner radialispulsen och pumpar upp ungefär 30 mmHg över där pulsen försvinner.','Lägger stetoskopet i armvecket, inte under manschetten.','Släpper ut 2–3 mmHg per sekund.','Läser av systoliskt och diastoliskt värde rätt.','Dokumenterar värde, arm, läge och manschettstorlek. Rapporterar avvikelser.'],
+vhb:'https://www.vardhandboken.se/undersokning-och-provtagning/blodtrycksmatning-manuell/',vhbName:'Blodtrycksmätning, manuell',
+vhbSteps:'https://www.vardhandboken.se/undersokning-och-provtagning/blodtrycksmatning-manuell/tillvagagangssatt/',anims:['cuff','bp']},
+{id:'puls',t:'vit',icon:'pulse',name:'Pulsmätning',short:'Känn pulsen och bedöm hur snabb, jämn och stark den är.',
+desc:'Pulsen är en av de [[vitalparametrar]] som du mäter oftast. Den ger snabbt information om blodets [[cirkulation]]. Du räknar inte bara antalet slag. Du känner också efter om [[rytm]]en är jämn och hur stark pulsen är.',
+pts:['Känn med pekfingret, långfingret och gärna ringfingret. **Använd inte tummen.** Den har en egen puls.','Oftast känner du pulsen i handleden, på tumsidan ([[radialis]]).','Tryck lätt. Om dina naglar blir vita trycker du för hårt.','**Räkna under en hel minut**, särskilt om pulsen är långsam eller ojämn.','Bedöm [[frekvens]], [[rytm]] och [[fyllnad]]. Jämför med tidigare värden.','Titta på hela patienten: hudfärg, andning och hur patienten mår.'],
+mist:['Du känner med tummen och räknar din egen puls.','Du trycker så hårt att pulsen försvinner.','Du räknar i 15 sekunder och gångrar med fyra, fast pulsen är ojämn.','Du skriver bara antalet slag och missar att rytmen var ojämn.'],
+story:{who:'Elsa, 91 år',where:'Särskilt boende, kvällspass',text:['Elsa brukar vara pratglad. I kväll sitter hon tyst i fåtöljen. Hon säger att hon är trött och känner sig konstig.','Du känner på pulsen. Den känns snabb och ojämn.']},
+qs:['Vad gör du efter att du har mätt pulsen?','Vad mer behöver du titta på just nu?','Hur berättar du för sjuksköterskan så att det blir tydligt? Prova att använda [[SBAR]].'],
+quiz:[
+ {q:'Vilka fingrar känner du pulsen med?',a:['Pek-, lång- och ringfingret','Tummen','Bara lillfingret'],why:'Tummen har en egen puls. Då kan du råka räkna din egen puls i stället för patientens.'},
+ {q:'Pulsen är ojämn. Hur länge räknar du?',a:['En hel minut','15 sekunder och gångrar med fyra','10 sekunder och gångrar med sex'],why:'När pulsen är ojämn blir det fel om du räknar en kort stund och gångrar.'},
+ {q:'Dina naglar blir vita när du känner pulsen. Vad betyder det?',a:['Du trycker för hårt','Patienten har låg puls','Du trycker precis lagom'],why:'Trycker du för hårt kan du klämma ihop artären så att pulsen inte känns.'},
+ {q:'Vad bedömer du, förutom antalet slag?',a:['Rytm och fyllnad','Bara blodtrycket','Inget mer'],why:'Rytm är om pulsen är jämn. Fyllnad är hur stark den känns.'}],
+check:['Informerar patienten och desinfekterar händerna.','Känner med pek-, lång- och ringfinger, inte tummen.','Hittar pulsen och trycker lagom hårt.','Räknar en hel minut vid ojämn eller långsam puls.','Bedömer frekvens, rytm och fyllnad.','Observerar hudfärg, andning och allmäntillstånd.','Dokumenterar och rapporterar avvikelser, gärna enligt SBAR.'],
+vhb:'https://www.vardhandboken.se/undersokning-och-provtagning/pulspalpation-pulsmatning/oversikt/',vhbName:'Pulspalpation, pulsmätning',
+vhbSteps:'https://www.vardhandboken.se/undersokning-och-provtagning/pulspalpation-pulsmatning/tillvagagangssatt/',anims:['pulse']},
+{id:'kad',t:'kat',icon:'cath',name:'KAD-skötsel',short:'Sköt en urinkateter så att patienten inte får infektion eller skador.',
+desc:'[[KAD]] är en kateter som sitter kvar i urinblåsan. Den ökar risken för [[urinvägsinfektion]] och för skador på urinröret. Bra skötsel handlar om tre saker: god hygien, ett [[slutet system]] som fungerar och att du observerar patienten. Det är ofta undersköterskan som sköter katetern varje dag.',
+pts:['Följ [[basala hygienrutiner]]. Använd handskar när du hanterar katetern och påsen.','**Håll systemet slutet.** Koppla inte isär katetern och påsen i onödan.','Påsen ska hänga under blåsans nivå. Den får inte ligga på golvet.','Se till att slangen inte är vikt. Fäst katetern så att den inte drar.','Gör [[nedre toalett]] varje dag med mild tvål och vatten.','Titta på urinens mängd, färg och lukt. Var uppmärksam på tecken på infektion, som feber, smärta eller att patienten blir förvirrad.'],
+mist:['Påsen hänger högre än blåsan, så att urinen rinner tillbaka.','Tömningskranen nuddar mätkannan eller golvet.','Slangen är vikt eller ligger i kläm under patienten.','Du kopplar isär katetern och påsen utan att det behövs.','Du glömmer att skriva upp mängd, färg och klockslag.'],
+story:{who:'Bertil, 78 år',where:'Ortopedavdelning, nattpass',text:['Bertil opererades för en höftfraktur i går. Han har KAD. Klockan tre på natten är han orolig. Han plockar med täcket och vill gå hem.','Du tittar i påsen. Det har kommit väldigt lite urin sedan i kväll.']},
+qs:['Vad kan det bero på att det kommer lite urin?','Vad kontrollerar du först? Vad berättar du för sjuksköterskan?','Hur kan Bertils oro hänga ihop med katetern?'],
+quiz:[
+ {q:'Var ska urinpåsen hänga?',a:['Under blåsans nivå, men inte på golvet','På golvet bredvid sängen','Högre än blåsan, så att den syns'],why:'Under blåsan rinner urinen åt rätt håll. På golvet kan påsen bli smutsig.'},
+ {q:'Det kommer nästan ingen urin i påsen. Vad kontrollerar du först?',a:['Att slangen inte är vikt eller ligger i kläm','Ingenting, det är normalt','Att påsen har rätt färg'],why:'En vikt slang är en vanlig och enkel orsak. Kontrollera den och rapportera sedan till sjuksköterskan.'},
+ {q:'Vad kan vara tecken på urinvägsinfektion hos en äldre person?',a:['Feber, smärta eller att hen blir förvirrad','Ljusgul urin','Att hen är hungrig'],why:'Hos äldre kan förvirring vara det första tecknet på infektion.'},
+ {q:'Varför ska systemet vara slutet?',a:['Så att bakterier inte kommer in','Så att påsen blir tyngre','För att spara påsar'],why:'Varje gång systemet öppnas kan bakterier komma in.'}],
+check:['Desinfekterar händerna och tar på handskar och förkläde.','Kontrollerar att påsen hänger under blåsans nivå och inte ligger på golvet.','Kontrollerar att slangen inte är vikt och att katetern är fäst.','Tömmer påsen utan att kranen nuddar kannan.','Torkar av kranen enligt rutin.','Läser av och dokumenterar mängd, färg och klockslag.','Gör nedre toalett med mild tvål och vatten.','Observerar tecken på infektion och rapporterar.'],
+vhb:'https://www.vardhandboken.se/katetrar-sonder-och-dran/kateterisering-av-urinblasa/oversikt/',vhbName:'Kateterisering av urinblåsa',
+vhbSteps:'https://www.vardhandboken.se/katetrar-sonder-och-dran/kateterisering-av-urinblasa/kad-kvinna/',anims:['kad']},
+{id:'kapillar',t:'prov',icon:'drop',name:'Kapillärt blodsocker',short:'Ta ett blodprov i fingret och mät blodsockret.',
+desc:'[[Kapillär]] provtagning betyder att du tar blod med ett litet stick i fingret. Undersköterskan mäter ofta blodsocker hos patienter med diabetes. Du mäter också när någon kan ha för lågt eller för högt blodsocker. Värdet blir säkrare, och sticket gör mindre ont, om du väljer rätt ställe, har ren hud och tar hand om droppen på rätt sätt.',
+pts:['Patienten tvättar händerna med tvål och vatten. Socker på huden kan ge för högt värde. En varm hand blöder lättare.','Desinfektera dina händer och **ta på handskar**.','Desinfektera fingret och låt huden lufttorka.','Stick i lång- eller ringfingret, vid sidan av [[fingerblomman]]. Undvik tummen, pekfingret och lillfingret.','Gör i ordning mätaren och teststickan innan du sticker.','Torka bort den första droppen om din arbetsplats rutin säger det. Tryck försiktigt. **Mjölka inte fingret.**','Lägg [[lansett]]en direkt i burken för stickande avfall.'],
+mist:['Patienten har socker på fingrarna, och värdet blir för högt.','Du sticker medan fingret fortfarande är blött av sprit.','Du mjölkar fingret hårt, så att blodet blandas med [[vävnadsvätska]].','Du sticker mitt på fingerblomman, där det gör mest ont.','Lansetten blir liggande framme i stället för att hamna i burken.'],
+story:{who:'Gunnar, 72 år',where:'Korttidsboende, före lunch',text:['Gunnar har diabetes och tar insulin. Han är blek och svettig. Han svarar konstigt när du pratar med honom.','Han säger att han inte orkade äta frukost i dag.']},
+qs:['Vad tror du är fel? Varför är det bråttom att mäta?','Vad gör du om värdet är 3,1 [[mmol/l]]?','Gunnar har ätit en kaka och inte tvättat händerna. Varför kan det ge fel värde?'],
+quiz:[
+ {q:'Vilket finger väljer du helst?',a:['Långfingret eller ringfingret','Tummen','Pekfingret'],why:'Tummen och pekfingret använder patienten mest, och huden är tjockare. Lillfingret är tunt.'},
+ {q:'Varför ska patienten tvätta händerna med tvål och vatten först?',a:['Socker på huden kan ge för högt värde','Det gör att sticket inte känns','Det behövs inte, sprit räcker'],why:'Sprit tar inte bort socker. Tvål och vatten gör det.'},
+ {q:'Varför ska du inte mjölka fingret?',a:['Blodet blandas med vävnadsvätska och värdet blir fel','Det tar för lång tid','Det blir för mycket blod'],why:'Tryck lätt och släpp i stället. Låt droppen bildas av sig själv.'},
+ {q:'Var lägger du lansetten när du har stuckit?',a:['Direkt i burken för stickande avfall','I papperskorgen','På brickan tills du är klar'],why:'En lansett som ligger framme kan ge stickskador.'}],
+check:['Kontrollerar patientens identitet och informerar.','Patienten tvättar händerna med tvål och vatten.','Desinfekterar händerna och tar på handskar.','Gör i ordning mätare och teststicka.','Väljer lång- eller ringfinger, vid sidan av fingerblomman.','Desinfekterar och låter huden lufttorka.','Sticker med engångslansett och lägger den direkt i burken.','Torkar bort första droppen om rutinen säger det. Mjölkar inte.','Läser av rätt, dokumenterar och rapporterar avvikande värden.'],
+vhb:'https://www.vardhandboken.se/undersokning-och-provtagning/blodprov/blodprov-kapillar-provtagning/oversikt/',vhbName:'Blodprov, kapillär provtagning',
+vhbSteps:'https://www.vardhandboken.se/undersokning-och-provtagning/blodprov/blodprov-kapillar-provtagning/tillvagagangssatt/',anims:['kap']},
+{id:'venprov',t:'prov',icon:'tube',name:'Venprov med vakuumrör',short:'Ta blodprov från en ven i armvecket med stas, kanyl och rör.',
+desc:'[[Venös]] provtagning betyder att du tar blod från en ven. Undersköterskor gör det ofta på vårdcentraler, mottagningar och avdelningar. Ett säkert prov kräver att du förbereder dig väl och att [[stas]]en sitter kort tid. Rören ska tas i rätt ordning, så att [[tillsats]]en i ett rör inte påverkar nästa rör. Ordningen står i laboratoriets tabell, så du behöver inte kunna den utantill.',
+pts:['**Kontrollera vem patienten är.** Be patienten säga sitt namn och personnummer. Jämför med [[remiss]]en och etiketterna.','Desinfektera händerna och **ta på handskar** och plastförkläde.','Stasen får sitta åtdragen **högst en minut**. Släpp den så snart blodet rinner in i röret.','Desinfektera huden och låt den lufttorka i minst 30 sekunder.','Stick med [[kanyl]]ens öppning uppåt.','Ta rören i den ordning som står i laboratoriets tabell. Vänd varje rör försiktigt minst 5 gånger direkt.','Dra ut röret först och sedan kanylen. Aktivera [[stickskydd]]et direkt.','Lägg kanylen i burken för stickande avfall.'],
+mist:['Du frågar ”Är du Karin?” i stället för att be patienten säga namn och personnummer.','Stasen sitter för länge. Det kan ge fel provsvar.','Du sticker innan spriten har torkat. Det svider.','Du trycker på stickstället innan kanylen är ute. Det gör ont och kan skada venen.','Du glömmer att vända rören, så att blodet [[koagulerar]].','Du lägger kanylen på brickan i stället för direkt i burken.'],
+story:{who:'Leila, 34 år',where:'Vårdcentral, morgon',text:['Leila ska lämna prover inför en operation. Hon berättar att hon svimmade förra gången hon tog blodprov. Hon säger också att hennes vener är svåra att hitta.','Väntrummet är fullt, och du har 10 minuter på dig.']},
+qs:['Hur förbereder du Leila och dig själv så att provtagningen känns trygg?','Vad gör du om du inte hittar någon ven första gången?','Varför spelar det roll i vilken ordning du tar rören?'],
+quiz:[
+ {q:'Hur kontrollerar du patientens identitet?',a:['Ber patienten säga namn och personnummer och jämför med etiketterna','Frågar ”Är du Leila Haddad?”','Läser namnet på dörren'],why:'En trött, orolig eller förvirrad patient kan svara ja på en ja- eller nejfråga, även om det är fel.'},
+ {q:'Hur länge får stasen sitta åtdragen?',a:['Högst en minut','Tills alla rör är fyllda','Fem minuter'],why:'Om stasen sitter för länge ändras blodet i armen, och provsvaren kan bli fel.'},
+ {q:'Du är osäker på i vilken ordning rören ska tas. Vad gör du?',a:['Tittar i laboratoriets tabell','Gissar','Tar dem i den ordning de ligger på brickan'],why:'Det finns alltid en tabell att slå upp i. Det viktiga är att du vet var den finns och använder den.'},
+ {q:'Vad gör du direkt när ett rör är fyllt?',a:['Vänder det försiktigt minst 5 gånger','Skakar det hårt','Låter det stå orört'],why:'Tillsatsen i röret ska blandas med blodet. Om du skakar kan blodkropparna gå sönder.'},
+ {q:'Hur avslutar du?',a:['Röret ut, kanylen ut, stickskydd på, sedan tryck med kompress','Kanylen ut först, sedan röret','Trycker hårt på stickstället medan kanylen sitter kvar'],why:'Röret ut först gör att det inte droppar blod. Tryck inte förrän kanylen är ute.'}],
+check:['Kontrollerar remissen och gör i ordning materialet.','Kontrollerar identiteten: patienten säger själv namn och personnummer. Jämför med remiss och etiketter.','Informerar patienten och frågar om tidigare svimning.','Desinfekterar händerna och tar på handskar och plastförkläde.','Stasar och väljer ven. Stasen sitter åtdragen högst en minut.','Desinfekterar huden och låter den lufttorka minst 30 sekunder.','Sticker med kanylens öppning uppåt.','Tar rören i laboratoriets ordning och vänder varje rör minst 5 gånger.','Släpper stasen när blodet rinner.','Drar ut röret och sedan kanylen. Aktiverar stickskyddet och lägger kanylen i burken.','Trycker med kompress och sätter plåster.','Tar av handskarna och desinfekterar händerna.','Kontrollerar märkningen och dokumenterar tid och signatur.'],
+vhb:'https://www.vardhandboken.se/undersokning-och-provtagning/blodprov/blodprov-venos-provtagning/',vhbName:'Blodprov, venös provtagning',
+vhbSteps:'https://www.vardhandboken.se/undersokning-och-provtagning/blodprov/blodprov-venos-provtagning/tillvagagangssatt/',anims:['ven2']}
 ];
+/* Ordförklaringar. Nyckeln skrivs med små bokstäver. Visas när eleven trycker på ett understruket ord. */
+const GLOSS={
+'basala hygienrutiner':'Regler för hygien som alla i vården följer, varje dag och med alla patienter. Till exempel handsprit, handskar och förkläde.',
+'manschett':'Den uppblåsbara delen som du sätter runt överarmen när du mäter blodtryck.',
+'radialis':'Artären på tumsidan av handleden. Där känner man oftast pulsen.',
+'brachialis':'Armartären i armvecket, på lillfingersidan. Där lägger du stetoskopet.',
+'stetoskop':'Instrument som du lyssnar med. Du hör ljud från kroppen, till exempel blodflödet i en artär.',
+'systoliska':'Det övre värdet i blodtrycket. Trycket när hjärtat drar ihop sig och pumpar ut blod.',
+'diastoliska':'Det undre värdet i blodtrycket. Trycket när hjärtat vilar mellan slagen.',
+'dokumentera':'Skriva in i patientens journal eller på den lista som gäller, så att andra kan läsa det.',
+'avviker':'Är annorlunda än vad som är normalt för patienten, eller än vad läkaren har bestämt.',
+'vitalparametrar':'Mätvärden som visar hur kroppens viktigaste funktioner fungerar. Till exempel puls, blodtryck, andning, syremättnad och temperatur.',
+'cirkulation':'Hur blodet flyter runt i kroppen.',
+'rytm':'Om slagen kommer jämnt eller ojämnt.',
+'frekvens':'Hur många slag det är per minut.',
+'fyllnad':'Hur stark pulsen känns under fingrarna.',
+'sbar':'Ett sätt att rapportera tydligt: Situation, Bakgrund, Aktuellt tillstånd och Rekommendation.',
+'kad':'Kvarliggande kateter. En tunn slang som sitter kvar i urinblåsan och leder urinen till en påse.',
+'urinvägsinfektion':'Infektion i urinblåsan eller njurarna. Kan ge feber, smärta, sveda och hos äldre ibland förvirring.',
+'slutet system':'Katetern och påsen hålls ihopkopplade. Då kommer inga bakterier in.',
+'nedre toalett':'Att tvätta underlivet och området runt katetern.',
+'kapillär':'Från de minsta blodkärlen, kapillärerna. Ett kapillärt prov tas med ett litet stick, oftast i fingret.',
+'fingerblomman':'Den mjuka delen av fingertoppen, där fingeravtrycket sitter.',
+'lansett':'En liten engångsnål som gör ett snabbt stick i fingret.',
+'vävnadsvätska':'Vätska som finns mellan kroppens celler. Den späder ut blodet om du klämmer för hårt.',
+'mmol/l':'Millimol per liter. Enheten för blodsocker. Normalt blodsocker är ungefär 4–6 mmol/l före måltid.',
+'venös':'Från en ven. Venerna för blodet tillbaka till hjärtat.',
+'stas':'Ett band som du drar åt runt överarmen. Venerna fylls med blod och blir lättare att se och känna.',
+'tillsats':'Ett ämne i röret som blandas med blodet, till exempel för att blodet inte ska levra sig.',
+'remiss':'Beställningen av provet. Där står vilka prover som ska tas och på vilken patient.',
+'kanyl':'Den ihåliga nålen som du sticker med.',
+'stickskydd':'Ett skydd som du fäller över kanylen direkt efter sticket, så att ingen sticker sig.',
+'koagulerar':'Levrar sig. Blodet blir klumpigt och går inte att analysera.'};
 const app=document.getElementById('app');
 let filter=null,query='';
 const th=id=>THEMES.find(x=>x.id===id);
 const store={get(k){try{return localStorage.getItem(k)||''}catch(e){return''}},set(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}}};
 const SEARCH='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4d5f58" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>';
+/* ---------- Lättläst: ordförklaringar, fetstil och uppläsning ---------- */
+const TERM_RE=/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g;
+/* Gör om [[ord]] till ett ord man kan trycka på, och **text** till fetstil. */
+function md(t){return t.replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(TERM_RE,(m,a,k)=>{k=(k||a).toLowerCase();return GLOSS[k]?`<button type="button" class="term" data-g="${k}" aria-expanded="false">${a}</button>`:a})}
+const plain=t=>t.replace(TERM_RE,'$1').replace(/\*\*/g,'');
+function termsIn(s){const all=[s.desc,...s.pts,...(s.mist||[]),...s.story.text,...s.qs].join(' '),ks=[];let m;TERM_RE.lastIndex=0;while((m=TERM_RE.exec(all))){const k=(m[2]||m[1]).toLowerCase();if(GLOSS[k]&&!ks.includes(k))ks.push(k)}return ks}
+const gpop=document.createElement('div');gpop.className='gpop';gpop.id='gpop';gpop.setAttribute('role','dialog');gpop.hidden=true;document.body.appendChild(gpop);
+let gOpen=null;
+function closeGloss(){gpop.hidden=true;if(gOpen)gOpen.setAttribute('aria-expanded','false');gOpen=null}
+function openGloss(b){closeGloss();const k=b.dataset.g;gOpen=b;b.setAttribute('aria-expanded','true');
+  gpop.innerHTML=`<b>${k==='kad'||k==='sbar'?k.toUpperCase():k[0].toUpperCase()+k.slice(1)}</b><p>${GLOSS[k]}</p>${TTS.ok?'<button type="button" class="say sm" data-read="pop"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Lyssna</span></button>':''}`;
+  gpop.hidden=false;const r=b.getBoundingClientRect(),w=Math.min(320,innerWidth-24);gpop.style.width=w+'px';
+  gpop.style.left=Math.max(12,Math.min(r.left+scrollX,scrollX+innerWidth-w-12))+'px';gpop.style.top=(r.bottom+scrollY+8)+'px'}
+document.addEventListener('click',e=>{const t=e.target.closest('.term');if(t){e.preventDefault();gOpen===t?closeGloss():openGloss(t);return}
+  const sb=e.target.closest('.say');if(sb){TTS.play(sb,sb.dataset.read==='pop'?readText(gpop):sb.dataset.read==='all'?readText(document.querySelector('.cols')):readText(sb.closest('section')));return}
+  if(!e.target.closest('#gpop'))closeGloss()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeGloss()});
+addEventListener('resize',closeGloss);
+/* Uppläsning med webbläsarens inbyggda talsyntes (svensk röst om den finns). */
+const SPK='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+const SAY=(read='')=>TTS.ok?`<button type="button" class="say"${read?` data-read="${read}"`:''} aria-pressed="false">${SPK}<span>Lyssna</span></button>`:'';
+function readText(el){if(!el)return'';const c=el.cloneNode(true);c.querySelectorAll('.say,textarea,.saved,.noread,.qa,.qwhy,.qzres,details,.btns').forEach(n=>n.remove());
+  c.querySelectorAll('h2,h3,p,li,b,div,dt,dd').forEach(n=>n.append('. '));return c.textContent.replace(/\s+/g,' ').replace(/([.!?:])\s*\.(\s*\.)*/g,'$1').replace(/\s\./g,'.').trim()}
+const TTS={ok:'speechSynthesis' in window&&'SpeechSynthesisUtterance' in window,cur:null,
+  voice(){return speechSynthesis.getVoices().find(v=>/^sv/i.test(v.lang))},
+  stop(){if(!this.ok)return;speechSynthesis.cancel();if(this.cur){this.cur.setAttribute('aria-pressed','false');this.cur.querySelector('span').textContent='Lyssna'}this.cur=null},
+  play(btn,text){const same=this.cur===btn;this.stop();if(same||!text)return;
+    const v=this.voice(),parts=text.match(/[^.!?]+[.!?]*/g)||[text];this.cur=btn;btn.setAttribute('aria-pressed','true');btn.querySelector('span').textContent='Stoppa';
+    if(!v&&speechSynthesis.getVoices().length&&!this.warned){this.warned=true;alertBox('Din enhet saknar svensk röst. Uppläsningen kan låta konstig. Du kan lägga till svenska under talinställningarna på enheten.')}
+    parts.forEach((p,i)=>{const u=new SpeechSynthesisUtterance(p.trim());u.lang='sv-SE';if(v)u.voice=v;u.rate=.95;if(i===parts.length-1)u.onend=()=>{if(this.cur===btn)this.stop()};speechSynthesis.speak(u)})}};
+if(TTS.ok)speechSynthesis.getVoices();
+function alertBox(t){const d=document.createElement('div');d.className='toast';d.setAttribute('role','status');d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),7000)}
 
 function home(){
   app.innerHTML=`<header class="band hero"><svg class="ecg" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 45H260l12-8 12 8h40l10 6 14-46 16 62 12-24h60l14-10 16 10H600l12-8 12 8h40l10 6 14-46 16 62 12-24h60l14-10 16 10H1200"/></svg><div class="wrap">
   <div><span class="eyebrow"><i></i>Övningsbank för undersköterskor</span><h1>Färdighetsguiden</h1>
-  <p class="lead">Omvårdnadstekniska och medicintekniska färdigheter för undersköterskor, med patientberättelser att reflektera kring och länkar till Vårdhandboken.</p>
+  <p class="lead">Öva på färdigheter som undersköterskor behöver. Här finns övningar, patientberättelser att fundera på och länkar till Vårdhandboken.</p>
   <label class="search" for="q">${SEARCH}<input id="q" type="search" placeholder="Sök färdighet, till exempel blodtryck" autocomplete="off"></label></div>
   <nav class="tabs" aria-label="Teman">${THEMES.map(t=>`<button class="tab" data-t="${t.id}" aria-pressed="${filter===t.id}" style="--tc:${t.c}"><span>${t.name}<small>${t.sub}</small></span><b>${SKILLS.filter(s=>s.t===t.id).length}</b></button>`).join('')}</nav>
   </div></header>
@@ -412,26 +611,56 @@ function list(){
   document.getElementById('list').innerHTML=r.length?r.map(s=>{const t=th(s.t);return`<a class="card" href="#${s.id}" style="--tc:${t.c}"><span class="ic">${ICON[s.icon]}</span><span><span class="chip" style="background:color-mix(in srgb,${t.c} 14%,transparent);color:color-mix(in srgb,${t.c} 65%,var(--ink))">${t.name}</span><h3>${s.name}</h3><p>${s.short}</p><span class="foot">${s.anims?'<span class="ex">Interaktiv övning</span>':'<span>Text och reflektion</span>'}<span class="go">Öppna →</span></span></span></a>`}).join(''):`<div class="empty">Ingen färdighet matchar sökningen.</div>`;
 }
 function skill(s){
-  const t=th(s.t),i=SKILLS.indexOf(s),prev=SKILLS[(i-1+SKILLS.length)%SKILLS.length],next=SKILLS[(i+1)%SKILLS.length];
+  const t=th(s.t),i=SKILLS.indexOf(s),prev=SKILLS[(i-1+SKILLS.length)%SKILLS.length],next=SKILLS[(i+1)%SKILLS.length],terms=termsIn(s);
+  const shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+  const quizHTML=()=>(s.quiz||[]).map((q,k)=>`<li data-k="${k}"><p class="qq">${q.q}</p><div class="qa">${shuf(q.a.map((a,j)=>({a,j}))).map(o=>`<button type="button" class="btn2" data-ok="${o.j===0}">${o.a}</button>`).join('')}</div><p class="qwhy" aria-live="polite" hidden></p></li>`).join('');
   app.innerHTML=`<header class="band shead" style="--tc:${t.c}"><div class="wrap">
   <a class="back" href="#">‹ Alla färdigheter</a>
   <div class="row"><div><span class="badge">Utkast, ej granskat</span><p style="margin:12px 0 6px;font-size:15px">${t.name}</p><h1>${s.name}</h1><p>${s.short}</p>
-  <a class="vhb" href="${s.vhb}" target="_blank" rel="noopener">Läs i Vårdhandboken: ${s.vhbName} ↗</a></div>
+  <div class="hbtns"><a class="vhb" href="${s.vhb}" target="_blank" rel="noopener">Läs i Vårdhandboken: ${s.vhbName} ↗</a>${s.check?`<a class="hb" href="#checklista/${s.id}">Checklista för handledare</a>`:''}${TTS.ok?`<button type="button" class="hb say" data-read="all" aria-pressed="false">${SPK}<span>Lyssna</span></button>`:''}</div></div>
   <div class="big">${ICON[s.icon].replace('width="28" height="28"','')}</div></div></div></header>
   <main class="band" style="--tc:${t.c}">${(s.anims||[]).map(a=>W[a].html()).join('')}<div class="wrap cols">
   <div>
-   <section class="sec"><h2>Om färdigheten</h2><p style="margin:0">${s.desc}</p></section>
-   <section class="sec"><h2>Att tänka på</h2><ul class="pts">${s.pts.map(p=>`<li>${p}</li>`).join('')}</ul>
-   <p style="color:var(--mute);font-size:15px;margin-top:14px">En sammanfattning för lärande. Hela tillvägagångssättet och aktuella rutiner finns i Vårdhandboken och i arbetsplatsens riktlinjer.</p></section>
+   <section class="sec"><h2>Om färdigheten ${SAY()}</h2><p style="margin:0">${md(s.desc)}</p>
+   ${terms.length?`<p class="tip noread">Tips: tryck på ett <span class="term" aria-hidden="true">understruket ord</span> för att se vad det betyder.</p>`:''}</section>
+   <section class="sec"><h2>Att tänka på ${SAY()}</h2><ul class="pts">${s.pts.map(p=>`<li><span>${md(p)}</span></li>`).join('')}</ul>
+   <p class="noread" style="color:var(--mute);font-size:15px;margin-top:14px">Det här är en sammanfattning för att lära sig. Hela arbetssättet och de senaste rutinerna finns i Vårdhandboken och på din arbetsplats.</p></section>
+   ${s.mist?`<section class="sec mistakes"><h2>Vanliga misstag ${SAY()}</h2><ul class="pts">${s.mist.map(p=>`<li class="no"><span>${md(p)}</span></li>`).join('')}</ul></section>`:''}
+   ${terms.length?`<section class="sec"><h2>Ord att kunna ${SAY()}</h2><dl class="words">${terms.map(k=>`<div><dt>${k==='kad'||k==='sbar'?k.toUpperCase():k[0].toUpperCase()+k.slice(1)}</dt><dd>${GLOSS[k]}</dd></div>`).join('')}</dl></section>`:''}
   </div>
   <div>
-   <section class="sec"><h2>Patientberättelse</h2><div class="story"><div class="who"><span class="av">${s.story.who[0]}</span><span><b>${s.story.who}</b><br><span style="color:var(--mute);font-size:15px">${s.story.where}</span></span></div>${s.story.text.map(p=>`<p>${p}</p>`).join('')}</div></section>
-   <section class="sec"><h2>Reflektera</h2><ol class="qs">${s.qs.map((q,k)=>`<li><div>${q}</div><textarea id="n-${s.id}-${k}" aria-label="Dina tankar" placeholder="Skriv dina tankar här"></textarea></li>`).join('')}</ol>
+   <section class="sec"><h2>Patientberättelse ${SAY()}</h2><div class="story"><div class="who"><span class="av">${s.story.who[0]}</span><span><b>${s.story.who}</b><br><span style="color:var(--mute);font-size:15px">${s.story.where}</span></span></div>${s.story.text.map(p=>`<p>${md(p)}</p>`).join('')}</div></section>
+   <section class="sec"><h2>Reflektera ${SAY()}</h2><ol class="qs">${s.qs.map((q,k)=>`<li><div>${md(q)}</div><textarea id="n-${s.id}-${k}" aria-label="Dina tankar" placeholder="Skriv dina tankar här"></textarea></li>`).join('')}</ol>
    <p class="saved" id="sv">Dina anteckningar sparas bara i den här webbläsaren.</p></section>
+   ${s.quiz?`<section class="sec quiz"><h2>Kunskapskoll ${SAY()}</h2><p class="noread" style="margin:0 0 12px;color:var(--mute)">Välj ett svar. Du får en förklaring direkt.</p><ol class="qz" id="qz">${quizHTML()}</ol><p class="qzres" id="qzRes" aria-live="polite"></p><div class="btns" style="justify-content:flex-start"><button type="button" class="btn2" id="qzAgain">Gör om</button></div></section>`:''}
   </div></div>
   <div class="wrap"><nav class="nav2"><a href="#${prev.id}"><small>‹ Föregående</small>${prev.name}</a><a href="#${next.id}"><small>Nästa ›</small>${next.name}</a></nav></div></main>`;
   app.querySelectorAll('textarea').forEach(a=>{const k='fg-'+a.id;a.value=store.get(k);a.addEventListener('input',()=>{const ok=store.set(k,a.value);document.getElementById('sv').textContent=ok?'Sparat i den här webbläsaren.':'Anteckningar kan inte sparas här.'})});
+  const qz=document.getElementById('qz');
+  if(qz){const bind=()=>{let n=0,right=0;document.getElementById('qzRes').textContent='';
+    qz.querySelectorAll('li').forEach(li=>li.querySelector('.qa').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||li.dataset.done)return;li.dataset.done=1;
+      const ok=b.dataset.ok==='true',q=s.quiz[+li.dataset.k];li.querySelectorAll('.qa button').forEach(x=>{x.disabled=true;if(x.dataset.ok==='true')x.classList.add('right')});if(!ok)b.classList.add('wrong');
+      const w=li.querySelector('.qwhy');w.hidden=false;w.innerHTML=`${ok?'<b class="ok">Rätt!</b>':`<b class="bad">Inte riktigt.</b> Rätt svar: ${q.a[0]}.`} ${q.why}`;
+      n++;if(ok)right++;if(n===s.quiz.length)document.getElementById('qzRes').innerHTML=`Du hade <b>${right} av ${n}</b> rätt.${right===n?' Bra jobbat!':' Läs igenom förklaringarna och prova igen.'}`}))};
+    bind();document.getElementById('qzAgain').onclick=()=>{qz.innerHTML=quizHTML();bind()}}
   (s.anims||[]).forEach(a=>W[a].init());
+}
+/* Utskrivbar checklista för handledaren. Momenten bygger på Vårdhandbokens tillvägagångssätt men är skrivna med egna ord. */
+function checklist(s){
+  const t=th(s.t),d=new Date().toLocaleDateString('sv-SE');
+  app.innerHTML=`<main class="band cl" style="--tc:${t.c}"><div class="wrap">
+  <div class="btns noprint" style="justify-content:flex-start;margin-bottom:20px"><a class="btn2" href="#${s.id}" style="text-decoration:none;display:inline-flex;align-items:center">‹ Tillbaka</a><button type="button" class="btn" id="clPrint">Skriv ut</button></div>
+  <p class="clk">Färdighetsguiden · ${t.name}</p>
+  <h1>Checklista: ${s.name}</h1>
+  <p class="cli">För handledare under APL. Bocka i det eleven gör. Skriv en kommentar när något behöver övas mer.</p>
+  <div class="clf">${['Elev','Handledare','Arbetsplats','Datum'].map(x=>`<label>${x}<span></span></label>`).join('')}</div>
+  <table class="clt"><thead><tr><th>#</th><th>Moment</th><th>Utfört</th><th>Öva mer</th><th>Kommentar</th></tr></thead>
+  <tbody>${s.check.map((c,k)=>`<tr><td>${k+1}</td><td>${c}</td><td><input type="checkbox" aria-label="Utfört: moment ${k+1}"></td><td><input type="checkbox" aria-label="Öva mer: moment ${k+1}"></td><td class="cm"></td></tr>`).join('')}</tbody></table>
+  <div class="clo"><b>Helhetsbedömning och övrigt</b><span></span><span></span><span></span></div>
+  <div class="clf sig"><label>Signatur handledare<span></span></label><label>Signatur elev<span></span></label></div>
+  <p class="src">Momenten bygger på Vårdhandbokens tillvägagångssätt, skrivna med egna ord. Läs hela texten där: <a href="${s.vhbSteps||s.vhb}" target="_blank" rel="noopener">${(s.vhbSteps||s.vhb).replace('https://','')}</a>. Kontrollera alltid den senaste versionen och följ arbetsplatsens rutiner. Utkast, ej granskat av lärare. Utskriven ${d}.</p>
+  </div></main>`;
+  document.getElementById('clPrint').onclick=()=>print();
 }
 const STETH='<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3v5a4 4 0 0 0 8 0V3"/><path d="M9 12v3a5 5 0 0 0 10 0v-2"/><circle cx="19" cy="11" r="2"/></svg>';
 const PATS=[{n:'Ahmed, 67 år',s:128,d:82,hr:76},{n:'Patient med högt tryck',s:162,d:98,hr:84},{n:'Patient med lågt tryck',s:104,d:62,hr:66},{n:'Slumpad patient',r:1}];
@@ -662,7 +891,7 @@ function cuffInit(){
   reset();
 }
 /* ---------- Stegövningar (kapillärprov, venprov) ---------- */
-const TOOLS={hand:'Handsprit och handskar',tval:'Tvål och vatten',sprit:'Spritkompress',wait:'Vänta tills huden torkat',meter:'Glukosmätare och teststicka',lans:'Lansett',stas:'Stas',kanyl:'Kanyl och rörhållare',komp:'Torr kompress',plaster:'Plåster',burk:'Burk för stickande avfall',doc:'Dokumentera'};
+const TOOLS={hand:'Handsprit',handskar:'Handskar',tval:'Tvål och vatten',sprit:'Spritkompress',wait:'Vänta tills huden torkat',meter:'Glukosmätare och teststicka',lans:'Lansett',stas:'Stas',kanyl:'Kanyl och rörhållare',komp:'Torr kompress',plaster:'Plåster',burk:'Burk för stickande avfall',doc:'Dokumentera'};
 const TUBES={lila:{n:'Lila',a:'lila',c:'#9b6bd0',t:'EDTA'},bla:{n:'Ljusblå',a:'ljusblå',c:'#7ec8f0',t:'citrat'},gron:{n:'Grön',a:'gröna',c:'#3aa35a',t:'heparin'},gul:{n:'Gul',a:'gula',c:'#f2c94c',t:'serum'},gra:{n:'Grå',a:'grå',c:'#9aa0a6',t:'glukos'},rod:{n:'Röd',a:'röda',c:'#d33a2c',t:'serum utan gel'},ljusgron:{n:'Ljusgrön',a:'ljusgröna',c:'#7fdcb5',t:'heparin med gel'},rosa:{n:'Rosa',a:'rosa',c:'#f29ac6',t:'glukos, FC-mix'}};
 const FING=[{n:'pekfingret',x:92,w:27,y:34},{n:'långfingret',x:122,w:28,y:14},{n:'ringfingret',x:153,w:28,y:20},{n:'lillfingret',x:184,w:25,y:46}];
 const HAND_SVG=`<path d="M78 340L96 236Q150 224 204 236L222 340Z" ${SKIN}/>
@@ -703,10 +932,11 @@ function venPhoto(s){let o=`<image href="img/ven-arm.jpg" x="0" y="0" width="360
 function veinHit(x,y){let best=1e9;for(let t=0;t<=1;t+=.01){const a=t<.5?t*2:(t-.5)*2;let px,py;if(t<.5){px=360-146*a;py=132-26*a}else{px=214-214*a;py=106-20*a}best=Math.min(best,Math.hypot(px-x,py-y))}return best}
 const PROCS={
 kap:{title:'Öva: kapillärt blodsocker',intro:'Välj rätt sak i rätt ordning. Ibland ska du också trycka på bilden. Du får en ledtråd om du väljer fel två gånger.',view:'0 0 300 340',scene:kapScene,
- tools:['hand','tval','sprit','wait','meter','lans','komp','burk','doc','stas','plaster'],
+ tools:['hand','handskar','tval','sprit','wait','meter','lans','komp','burk','doc','stas','plaster'],
  start:()=>({val:Math.round((4+Math.random()*10)*10)/10}),
  steps:[
- {tool:'hand',ok:'Du desinfekterar händerna och tar på handskar.',hint:'Börja alltid med dina egna händer.',log:'Handdesinfektion och handskar'},
+ {tool:'hand',ok:'Du desinfekterar händerna.',hint:'Börja alltid med dina egna händer.',log:'Handdesinfektion'},
+ {tool:'handskar',ok:'Du tar på handskar. Du kan komma i kontakt med blod.',hint:'Du ska snart hantera blod. Vad skyddar dig?',log:'Handskar'},
  {tool:'tval',ok:'Patienten tvättar händerna med tvål och vatten. Socker på huden kan ge för högt värde.',hint:'Vid blodsockerprov behöver fingret vara rent från socker innan du desinfekterar.',log:'Tvätta händerna'},
  {tool:'sprit',ask:'Tryck på det finger du vill sticka i, så spritar du det.',spot:(x,y,s)=>{const i=fingerAt(x,y);if(i==null)return{msg:'Tryck på ett finger.'};if(i==='tumme')return{msg:'Tummen har tjock hud och en egen puls. Välj lång- eller ringfingret.'};if(i===0)return{msg:'Pekfingret använder patienten mest, och huden är tjockare. Välj lång- eller ringfingret.'};if(i===3)return{msg:'Lillfingret är tunt, och det finns risk att sticka för djupt. Välj lång- eller ringfingret.'};s.f=i;s.wet=true;return{ok:`Du spritar ${FING[i].n}.`}},hint:'Desinfektera stickstället innan du sticker.',log:'Sprita fingret'},
  {tool:'wait',wait:1,ok:'Huden har torkat. Sprit i sticket svider och kan påverka provet.',hint:'Fingret är fortfarande blött av sprit.',set:s=>{s.wet=false},log:'Låt huden torka'},
@@ -719,11 +949,12 @@ kap:{title:'Öva: kapillärt blodsocker',intro:'Välj rätt sak i rätt ordning.
  {tool:'doc',input:{ask:'Vad visar mätaren? Skriv värdet i mmol/l.',check:(v,s)=>Math.abs(parseFloat(v.replace(',','.'))-s.val)<.05},ok:'Rätt avläst. Du dokumenterar värdet och rapporterar till sjuksköterskan om det avviker.',hint:'Värdet ska föras in i journalen.',log:'Läs av och dokumentera'}
  ]},
 ven:{title:'Öva: venprov med vakuumrör',intro:'Välj rätt sak i rätt ordning och tryck på bilden när det behövs. Remissen visar vilka rör som ska tas. Du får en ledtråd om du väljer fel två gånger.',view:'0 0 360 200',scene:venScene,
- tools:['hand','stas','sprit','wait','kanyl','komp','plaster','burk','doc','lans','tval'],
+ tools:['hand','handskar','stas','sprit','wait','kanyl','komp','plaster','burk','doc','lans','tval'],
  remiss:['bla','gron','lila','gra'],remissTxt:'PK(INR), kreatinin, blodstatus, glukos',
  start:()=>({done:[]}),
  steps:[
- {tool:'hand',ok:'Du desinfekterar händerna och tar på handskar och plastförkläde.',hint:'Börja alltid med dina egna händer.',log:'Handdesinfektion, handskar och förkläde'},
+ {tool:'hand',ok:'Du desinfekterar händerna.',hint:'Börja alltid med dina egna händer.',log:'Handdesinfektion'},
+ {tool:'handskar',ok:'Du tar på handskar och plastförkläde.',hint:'Du ska snart hantera blod. Vad skyddar dig?',log:'Handskar och förkläde'},
  {tool:'stas',ask:'Stasen sitter löst. Tryck på det kärl du vill sticka i.',spot:(x,y,s)=>{const d=veinHit(x,y);if(d>12)return{msg:'Där finns inget kärl. Leta efter venen som syns tydligare nu.'};if(x<170||x>245)return{msg:'Välj kärlet i armvecket. Där är venerna stora och lätta att nå.'};s.site={x,y};return{ok:'Bra val, ett tydligt kärl i armvecket.'}},hint:'Stasa lätt för att se och känna kärlen bättre.',set:s=>{s.stas=true},log:'Stasa och leta kärl'},
  {tool:'stas',ok:'Du lossar stasen medan du desinfekterar. Den får inte sitta åtdragen mer än en minut.',hint:'Stasen har suttit en stund. Vad gör du med den innan du desinfekterar?',set:s=>{s.stas=false},log:'Lossa stasen'},
  {tool:'sprit',ask:'Tryck på stickstället för att sprita det.',spot:(x,y,s)=>Math.hypot(x-s.site.x,y-s.site.y)<26?(s.wet=true,{ok:'Huden är spritad. Rör inte stickstället igen.'}):{msg:'Sprita stickstället du valde, den gröna ringen.'},hint:'Huden ska desinfekteras före sticket.',log:'Sprita stickstället'},
@@ -779,7 +1010,7 @@ function procInit(k){
   function pickTube(u){if(st.i>=P.steps.length)return;const step=P.steps[st.i];
     if(!step.tube){wrong(st.s.needle?'Det här är inte rätt steg för ett nytt rör.':'Inte än. Kanylen måste sitta i venen innan du kan ta rör.');return}
     if(!P.remiss.includes(u)){wrong(`Det ${TUBES[u].n.toLowerCase()}a röret (${TUBES[u].t}) står inte på remissen.`);return}
-    if(u!==step.tube){wrong(`Fel ordning. Ta rören i ordningen koagulation (ljusblå), serum, heparin (grön), EDTA (lila), glukos (grå).`);return}
+    if(u!==step.tube){wrong('Fel ordning. Titta i laboratoriets tabell över rörordning.');return}
     st.s.tube=u;st.s.fill=0;let f=0;const iv=setInterval(()=>{f+=6;st.s.fill=Math.min(58,f);render();if(f>=58)clearInterval(iv)},60);
     st.s.done.push(u);done(step)}
   svg.addEventListener('click',e=>{if(st.mode!=='spot')return;const p=svgPt(svg,e),step=P.steps[st.i],r=step.spot(p.x,p.y,st.s);
@@ -802,12 +1033,14 @@ const VPATS=[
 const AGRP=[{tubes:['bla'],an:['PK(INR)','APTT','D-dimer']},{tubes:['gul','rod'],an:['TSH','Kolesterol','Järn','B12']},{tubes:['gron','ljusgron'],an:['Kreatinin','Kalium','Natrium','CRP','ALAT']},{tubes:['lila'],an:['Blodstatus','HbA1c']},{tubes:['gra','rosa'],an:['Glukos']}];
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 function remiss(){const g=AGRP.map((x,i)=>i).sort(()=>Math.random()-.5).slice(0,3+Math.floor(Math.random()*2)).sort((a,b)=>a-b),tubes=[],an={};g.forEach(i=>{const t=pick(AGRP[i].tubes);tubes.push(t);an[t]=pick(AGRP[i].an)});return{tubes,an}}
-const IMG={hand:'hand',stas:'stas',sprit:'sprit',kanyl:'kanyl',komp:'komp',plaster:'plaster',used:'kanyl'};
-const ITEMS={hand:'Handsprit',stas:'Stas',sprit:'Spritkompress',wait:'Vänta tills huden torkat',kanyl:'Kanyl och hållare',komp:'Torr kompress',plaster:'Plåster',lans:'Lansett',used:'Använd kanyl',doc:'Dokumentera'};
+const IMG={hand:'hand',handskar:'handskar',stas:'stas',sprit:'sprit',kanyl:'kanyl',komp:'komp',plaster:'plaster',used:'kanyl'};
+const ITEMS={hand:'Handsprit',handskar:'Handskar och förkläde',stas:'Stas',sprit:'Spritkompress',wait:'Vänta tills huden torkat',kanyl:'Kanyl och hållare',komp:'Torr kompress',plaster:'Plåster',lans:'Lansett',used:'Använd kanyl',doc:'Dokumentera'};
 const barcode=s=>{let x=0,o='';const d=s.replace(/\D/g,'');for(let i=0;i<d.length*2;i++){const w=1+((+d[i%d.length]+i)%3);if(i%2===0)o+=`<rect x="${x}" y="0" width="${w}" height="18"/>`;x+=w+1}return`<svg class="bc" viewBox="0 0 ${x} 18" preserveAspectRatio="none">${o}</svg>`};
+/* Tabell att slå upp rörordningen i, som vid riktig provtagning. Eleven behöver inte kunna ordningen utantill. */
+function tubeTable(){return`<details class="rtab" open><summary>Tabell: rörordning</summary><p class="note2">Slå upp här, som du gör vid riktig provtagning. Ta rören uppifrån och ner.</p><table><thead><tr><th>Ordning</th><th>Kork</th><th>Exempel på analyser</th></tr></thead><tbody>${AGRP.map((g,i)=>`<tr><td>${i+1}</td><td>${g.tubes.map(t=>`<span class="tk" style="--tc:${TUBES[t].c}"><i></i>${TUBES[t].n}</span>`).join(' eller ')}<br><small>${TUBES[g.tubes[0]].t}</small></td><td>${g.an.join(', ')}</td></tr>`).join('')}</tbody></table><p class="note2">Exempel för övningen. På riktigt följer du alltid ditt laboratoriums tabell.</p></details>`}
 const VEN2_HTML=`<div class="wrap"><section class="anim v2" aria-label="Övning: venprov">
 <header><h2 style="margin:0">Öva: venprov steg för steg</h2><div class="seg" role="group" aria-label="Läge" style="margin:10px 0 0"><button id="vmO" aria-pressed="true">Övning</button><button id="vmT" aria-pressed="false">Test</button></div><p id="vModeTxt" style="font-weight:600;color:var(--ink)">Övning: du får ledtrådar och kan fortsätta efter fel.</p><p>Dra saker från brickan till rätt ställe på bilden, till dina händer eller till stickburken. Tryck på stasen för att lossa den. Du får en ledtråd om du gör fel två gånger.</p></header>
-<div class="vtop"><svg class="scene" id="vScene" viewBox="0 0 360 201" role="img" aria-label="Patientens arm"></svg><div class="drops"><div class="dz" data-drop="hands"><img src="img/handskar.jpg" alt="" draggable="false"><span>Dina händer</span></div><div class="dz" data-drop="burk"><img src="img/burk.jpg" alt="" draggable="false"><span>Stickburk</span></div></div>
+<div class="vtop"><svg class="scene" id="vScene" viewBox="0 0 360 201" role="img" aria-label="Patientens arm"></svg><div class="drops"><div class="dz" data-drop="hands"><span class="dzi">${ICON.hand}</span><span>Dina händer</span></div><div class="dz" data-drop="burk"><img src="img/burk.jpg" alt="" draggable="false"><span>Stickburk</span></div></div>
 <div class="readrow" style="margin-top:6px"><span class="ear" id="vN">1</span><div><small id="vStep"></small><div id="vQ" style="font-weight:700;font-size:18px"></div></div></div>
 <div class="msg" id="vMsg" aria-live="polite"></div></div>
 <div class="vpanel">
@@ -816,6 +1049,7 @@ const VEN2_HTML=`<div class="wrap"><section class="anim v2" aria-label="Övning:
 <div class="btns" style="justify-content:flex-start" id="vCmp" hidden><button class="btn" data-c="ok">Stämmer, fortsätt</button><button class="btn2" data-c="stop">Stämmer inte, avbryt</button></div></div>
 <h3 class="vh" id="vShH">Etiketter</h3><div class="sheet" id="vSheet"></div>
 <h3 class="vh">Rör</h3><div class="rack" id="vRack"></div>
+${tubeTable()}
 <h3 class="vh">Brickan</h3><p class="note2">Dra en sak till rätt ställe. Knapparna med streckad kant trycker du på.</p><div class="tray2" id="vTray"></div>
 
 <ol class="log" id="vLog"></ol>
@@ -827,7 +1061,8 @@ function ven2Init(){
   let st,P,timer=0,vmode='ovning';
   const steps=()=>{const T=P.tubes,tubeSteps=[];T.forEach((t,i)=>{tubeSteps.push({tube:t,ok:`Röret för ${P.an[t]} fylls. Vänd det försiktigt minst 5 gånger.`,log:`Rör: ${P.an[t]} (${TUBES[t].n.toLowerCase()})`});if(i===0)tubeSteps.push({tap:'stas',ok:'Blodet rinner. Du släpper stasen direkt.',hint:'Blodet rinner i röret. Stasen ska släppas så snart blodet kommer.',set:s=>{s.stas=false},log:'Släpp stasen när blodet rinner'})});
     return[
-    {drag:'hand',to:'hands',ok:'Händerna är desinfekterade. Handskar och plastförkläde på.',hint:'Börja med dina egna händer.',log:'Handdesinfektion, handskar och förkläde'},
+    {drag:'hand',to:'hands',ok:'Händerna är desinfekterade.',hint:'Börja med dina egna händer.',log:'Handdesinfektion'},
+    {drag:'handskar',to:'hands',ok:'Handskar och plastförkläde är på. Nu är du skyddad mot blod.',hint:'Du ska snart hantera blod. Vad skyddar dig?',log:'Handskar och plastförkläde'},
     {drag:'stas',to:'upperarm',ok:'Stasen sitter löst på överarmen. Venerna syns tydligare.',hint:'Stasa lätt för att lättare hitta ett kärl.',set:s=>{s.stas=true},log:'Stasa lätt'},
     {tap:'vein',ask:'Leta kärl: tryck på venen du vill sticka i.',hint:'Venerna i armvecket är oftast lättast att nå.',log:'Leta kärl i armvecket'},
     {tap:'stas',ok:'Du lossar stasen medan du desinfekterar. Den får inte sitta åtdragen mer än en minut.',hint:'Stasen har suttit en stund. Tryck på den.',set:s=>{s.stas=false},log:'Lossa stasen'},
@@ -857,7 +1092,7 @@ function ven2Init(){
     return`<div class="lab" data-lab="${t}"><div class="lh">${barcode(id)}<b>${id}</b><span>${CODE[t]}</span></div><div class="lb">${vbar(P.lab+t)}<div class="lv"><b>${pn(P.lab)}</b><span>${nm()}</span><span>${AB[P.an[t]]||P.an[t]}</span><small>${st.stamp}</small></div></div><div class="lf">KKF ${id.replace(/\D/g,'')}Abc</div></div>`}
   function renderSheet(){const all=P.tubes.every(k=>st.labeled[k]);$('vSheet').hidden=all;$('vShH').hidden=all;$('vSheet').innerHTML=P.tubes.map(t=>st.labeled[t]?`<div class="lab used"></div>`:labelHTML(t)).join('')}
   function renderRack(){$('vRack').innerHTML=Object.keys(TUBES).map(t=>{const L=st.labeled[t],used=st.s.done.includes(t);return`<div class="tube${used?' full':''}" data-drop="tube:${t}" data-tube="${t}"><div class="tim"><img src="img/ror-${t}.jpg" alt="" draggable="false">${used?'<span class="blood"></span>':''}${L?`<span class="tl"><b>${pn(P.lab).slice(3)}</b> ${nm()} ${AB[P.an[t]]||P.an[t]}</span>`:''}</div><small>${TUBES[t].n}</small></div>`}).join('')}
-  function renderTray(){const ks=['hand','stas','sprit','wait','kanyl','komp','plaster','lans',...(st.s.used?['used']:[]),'doc'];
+  function renderTray(){const ks=['hand','handskar','stas','sprit','wait','kanyl','komp','plaster','lans',...(st.s.used?['used']:[]),'doc'];
     $('vTray').innerHTML=ks.map(k=>{const im=IMG[k];return`<div class="it${k==='wait'||k==='doc'?' clk':''}${im?' pic':''}" data-it="${k}" tabindex="0" role="button">${im?`<img src="img/${im}.jpg" alt="" draggable="false">`:''}<span>${ITEMS[k]}</span></div>`}).join('')}
   function say(h,c){$('vMsg').innerHTML=h?`<p${c?` class="${c}"`:''}>${h}</p>`:''}
   function render(){svg.innerHTML=venScene(st.s);svg.closest('section').classList.toggle('nosticky',st.ph==='id'||st.ph==='lab');const n=st.S.length;
@@ -904,7 +1139,7 @@ function ven2Init(){
       if(zone!=='holder'){say('Dra röret till hållaren på kanylen.','bad');return}
       if(st.s.done.includes(key)){say('Det röret är redan fyllt.','bad');return}
       if(!P.tubes.includes(key)){wrong(`Det ${TUBES[key].a} röret (${TUBES[key].t}) står inte på remissen.`);return}
-      if(key!==step.tube){wrong('Fel ordning. Ta rören i ordningen koagulation (ljusblå), serum (gul eller röd), heparin (grön eller ljusgrön), EDTA (lila), glukos (grå eller rosa).');return}
+      if(key!==step.tube){wrong('Fel ordning. Titta i tabellen över rörordning, under rören.');return}
       st.s.tube=key;st.s.fill=0;let f=0;const iv=setInterval(()=>{f+=6;st.s.fill=Math.min(58,f);svg.innerHTML=venScene(st.s);if(f>=58)clearInterval(iv)},60);
       st.s.done.push(key);next(step);return}
     if(step.drag===key&&step.to===zone)return next(step);
@@ -1021,12 +1256,21 @@ function kadInit(){
 const W={kad:{html:()=>KAD_HTML,init:kadInit},bp:{html:()=>BP_HTML,init:bpInit},pulse:{html:()=>PULSE_HTML,init:pulseInit},cuff:{html:()=>CUFF_HTML,init:cuffInit},kap:{html:()=>PROC_HTML('kap'),init:()=>procInit('kap')},ven:{html:()=>PROC_HTML('ven'),init:()=>procInit('ven')},ven2:{html:()=>VEN2_HTML,init:ven2Init}};
 /* ---------- NEWS2-övning (utkast, värden enligt NEWS2 som Vårdhandboken hänvisar till) ---------- */
 ICON.news='<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M5 12h3l1.5-3 2 6 1.5-3h6"/><path d="M8 21h8"/></svg>';
+Object.assign(GLOSS,{'news':'National Early Warning Score. Ett poängsystem som visar om en patient håller på att bli sämre.','saturation':'Hur mycket syre som finns i blodet, i procent. Mäts med en saturationsmätare på fingret.','andningsfrekvens':'Hur många andetag patienten tar på en minut.','acvpu':'Ett sätt att bedöma hur vaken patienten är: A vaken, C ny förvirring, V reagerar på tilltal, P reagerar på smärta, U reagerar inte alls.','grimma':'En tunn slang med två små pipar i näsan. Patienten får syrgas genom den.'});
 SKILLS.splice(SKILLS.findIndex(s=>s.id==='puls')+1,0,{id:'news',t:'vit',icon:'news',name:'NEWS2, kontroll av vitalparametrar',short:'Mät alla vitalparametrar, räkna ut NEWS-poängen och se vad poängen betyder.',
-desc:'NEWS2 (National Early Warning Score) är ett sätt att tidigt upptäcka att en patient håller på att bli sämre. Man mäter sju parametrar vid samma tillfälle: andningsfrekvens, syremättnad, tillförd syrgas, systoliskt blodtryck, puls, medvetandegrad och temperatur. Varje värde ger 0 till 3 poäng. Summan visar hur stor risken är och hur snabbt någon behöver agera. Undersköterskan mäter ofta värdena och rapporterar till sjuksköterskan.',
-pts:['Mät alla parametrar vid samma tillfälle och dokumentera dem tillsammans.','Räkna andningsfrekvensen under en hel minut, helst utan att patienten märker det. Du kan till exempel hålla kvar fingrarna på pulsen medan du räknar.','Kontrollera att pulsoximeterns puls stämmer med pulsen du känner vid handleden. Nagellack, kalla händer och rörelser kan ge felvärden.','Medvetandegrad bedöms med ACVPU. Ny förvirring (C) ger lika många poäng som att patienten bara reagerar på tilltal eller smärta.','Tre poäng i en enda parameter är en varningssignal, även om summan är låg.','Är du orolig för patienten ska du säga till sjuksköterskan direkt, oavsett poäng.'],
-story:{who:'Gösta, 79 år',where:'Medicinavdelning, kvällspass',text:['Gösta är inlagd för lunginflammation och har syrgas via grimma. Vid förra kontrollen för fyra timmar sedan var NEWS 3.','Nu tycker du att han andas snabbare, och han svarar kort när du pratar med honom. Sjuksköterskan är upptagen hos en annan patient.']},
-qs:['Vilka värden mäter du, och i vilken ordning?','Göstas NEWS har stigit till 8. Hur rapporterar du till sjuksköterskan? Prova att formulera det enligt SBAR.','Varför kan du behöva säga till även när NEWS-poängen är låg?'],
-vhb:'https://www.vardhandboken.se/vard-och-behandling/akut-bedomning-och-skattning/bedomning-enligt-news/oversikt/',vhbName:'Bedömning enligt NEWS',anims:['news']});
+desc:'[[NEWS]] hjälper dig att tidigt se om en patient håller på att bli sämre. Du mäter sju saker vid samma tillfälle: [[andningsfrekvens]], [[saturation]], om patienten får syrgas, det [[systoliska]] blodtrycket, puls, hur vaken patienten är och temperatur. Varje värde ger 0 till 3 poäng. Summan visar hur stor risken är och hur snabbt någon behöver göra något. Ofta är det du som undersköterska som mäter och rapporterar till sjuksköterskan.',
+pts:['Mät **alla sju** parametrarna vid samma tillfälle och [[dokumentera]] dem tillsammans.','**Räkna andningen under en hel minut.** Gör det helst utan att patienten märker det. Du kan till exempel hålla kvar fingrarna på pulsen medan du räknar.','Kontrollera att saturationsmätarens puls stämmer med pulsen du känner vid handleden. Nagellack, kalla händer och rörelser kan ge fel värde.','Bedöm hur vaken patienten är med [[ACVPU]]. Ny förvirring (C) ger 3 poäng.','**3 poäng på en enda rad är en varning**, även om summan är låg.','Är du orolig för patienten, säg till sjuksköterskan direkt. Det gäller oavsett poäng.'],
+mist:['Du räknar andningen i 15 sekunder och gångrar med fyra.','Du säger till patienten att du ska räkna andetagen. Då andas patienten ofta annorlunda.','Du sätter saturationsmätaren på ett finger med nagellack och litar på värdet.','Du glömmer att räkna med syrgasen. Syrgas ger 2 poäng.','Du missar att en enda rad gav 3 poäng, eftersom summan var låg.'],
+story:{who:'Gösta, 79 år',where:'Medicinavdelning, kvällspass',text:['Gösta är inlagd för lunginflammation. Han får syrgas genom en [[grimma]]. För fyra timmar sedan var NEWS 3.','Nu andas han snabbare, tycker du. Han svarar kort när du pratar med honom. Sjuksköterskan är upptagen hos en annan patient.']},
+qs:['Vilka värden mäter du, och i vilken ordning?','Göstas NEWS har stigit till 8. Hur berättar du det för sjuksköterskan? Prova att använda [[SBAR]].','Varför kan du behöva säga till även när NEWS-poängen är låg?'],
+quiz:[
+ {q:'Hur länge räknar du andningen?',a:['En hel minut','15 sekunder och gångrar med fyra','Tills du har räknat tio andetag'],why:'Andningen kan vara ojämn. Därför räknar du en hel minut.'},
+ {q:'Patienten får 2 liter syrgas per minut. Hur många poäng ger det?',a:['2 poäng','0 poäng','3 poäng'],why:'Tillförd syrgas ger alltid 2 poäng i NEWS2.'},
+ {q:'Summan är 3, men pulsen ensam gav 3 poäng. Vad gör du?',a:['Säger till sjuksköterskan direkt','Väntar till nästa kontroll','Ingenting, summan är låg'],why:'3 poäng på en enda rad är en varning. Sjuksköterskan ska kontakta läkare.'},
+ {q:'Patienten är vaken men har blivit förvirrad sedan i går. Vilken bokstav i ACVPU?',a:['C','A','V'],why:'C betyder ny eller värre förvirring. Det ger 3 poäng.'}],
+check:['Informerar patienten och desinfekterar händerna.','Räknar andningen en hel minut utan att patienten märker det.','Mäter saturation och kontrollerar att mätarens puls stämmer med palperad puls.','Noterar om patienten får syrgas, och hur mycket.','Mäter blodtrycket med rätt manschett.','Räknar pulsen och bedömer rytmen.','Bedömer medvetandegrad med ACVPU.','Mäter temperaturen.','Räknar ut NEWS-poängen och rapporterar enligt SBAR.'],
+vhb:'https://www.vardhandboken.se/vard-och-behandling/akut-bedomning-och-skattning/bedomning-enligt-news/oversikt/',vhbName:'Bedömning enligt NEWS',
+vhbSteps:'https://www.vardhandboken.se/vard-och-behandling/akut-bedomning-och-skattning/bedomning-enligt-news/tillvagagangssatt/',anims:['news']});
 const NSC={rr:v=>v<=8?3:v<=11?1:v<=20?0:v<=24?2:3,spo2:v=>v<=91?3:v<=93?2:v<=95?1:0,o2:v=>v?2:0,sys:v=>v<=90?3:v<=100?2:v<=110?1:v<=219?0:3,
   hr:v=>v<=40?3:v<=50?1:v<=90?0:v<=110?1:v<=130?2:3,acvpu:v=>v==='A'?0:3,temp:v=>v<=35?3:v<=36?1:v<=38?0:v<=39?1:2};
 const NROWS=[{k:'rr',n:'Andningsfrekvens',u:'/min'},{k:'spo2',n:'Syremättnad (skala 1)',u:'%'},{k:'o2',n:'Tillförd syrgas'},{k:'sys',n:'Systoliskt blodtryck',u:'mmHg'},{k:'hr',n:'Puls',u:'/min'},{k:'acvpu',n:'Medvetandegrad (ACVPU)'},{k:'temp',n:'Temperatur',u:'°C'}];
@@ -1207,7 +1451,7 @@ function newsInit(){
       P:['Patienten har ögonen stängda och svarar inte.','Patienten reagerar inte på hög röst.','Patienten grimaserar och drar undan handen, men öppnar inte ögonen.'],
       U:['Patienten har ögonen stängda och svarar inte.','Patienten reagerar inte på hög röst.','Patienten reagerar inte alls på smärtstimuleringen. Larma direkt!']}[p.acvpu];
     $('nMsg').innerHTML='';
-    $('nSt').innerHTML=`<p><b>Bedöm medvetandegraden</b></p><p>Börja med att tilltala patienten. Gå vidare bara om patienten inte reagerar.</p><div class="row"><button class="opt" data-a="0">Tilltala med vanlig röst</button><button class="opt" data-a="1">Tilltala med hög röst</button><button class="opt" data-a="2">Tryck hårt på nagelbädden</button></div><div class="say" id="nSay" hidden></div>
+    $('nSt').innerHTML=`<p><b>Bedöm medvetandegraden</b></p><p>Börja med att tilltala patienten. Gå vidare bara om patienten inte reagerar.</p><div class="row"><button class="opt" data-a="0">Tilltala med vanlig röst</button><button class="opt" data-a="1">Tilltala med hög röst</button><button class="opt" data-a="2">Tryck hårt på nagelbädden</button></div><div class="nsay" id="nSay" hidden></div>
     ${p.acvpu==='C'?'<p style="font-size:14px;color:var(--mute)">Anhöriga har berättat att patienten brukar vara klar och orienterad.</p>':''}<p style="margin-top:10px"><b>Välj ACVPU</b></p><div class="acv">${Object.entries(ACVPU).map(([k,a])=>`<button data-c="${k}"><b>${k}, ${a[0]}</b><span>${a[1]}</span></button>`).join('')}</div>`;
     $('nSt').querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const i=+b.dataset.a;$('nSay').hidden=false;$('nSay').textContent=resp[i];if(i>=1&&(p.acvpu==='V'))st.eyes=1;draw();if(st.eyes)later(()=>{st.eyes=0;draw()},1500)});
     $('nSt').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{setV('acvpu',b.dataset.c);$('nSt').innerHTML=`<p>Sparat i protokollet: ${b.dataset.c}, ${ACVPU[b.dataset.c][0]}.</p>`})}
@@ -1238,11 +1482,15 @@ function newsInit(){
 W.news={html:NEWS_HTML,init:newsInit};
 function route(){
   stops.forEach(f=>f());stops=[];
-  const h=location.hash.slice(1);const s=SKILLS.find(x=>x.id===h);
-  if(s)skill(s);else home();
+  closeGloss();TTS.stop();
+  const h=decodeURIComponent(location.hash.slice(1)),cl=h.startsWith('checklista/'),s=SKILLS.find(x=>x.id===(cl?h.slice(11):h));
+  document.body.classList.toggle('clpage',!!(s&&cl));
+  if(s&&cl)checklist(s);else if(s)skill(s);else home();
   window.scrollTo(0,0);
 }
 addEventListener('hashchange',route);route();
+/* Fungerar utan nät: service worker sparar sidan och bilderna i webbläsaren. */
+if('serviceWorker' in navigator&&location.protocol.startsWith('http')){navigator.serviceWorker.register('sw.js').then(r=>{const ok=()=>{const o=document.getElementById('offl');if(o)o.textContent='Sidan är sparad och fungerar utan nät.'};if(navigator.serviceWorker.controller)ok();else navigator.serviceWorker.addEventListener('controllerchange',ok)}).catch(()=>{})}
 }
 </script>
 </body>
