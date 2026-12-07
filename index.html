@@ -270,6 +270,51 @@ footer{background:var(--bg)}
 .ksteps li{align-items:flex-start}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media(prefers-reduced-motion:reduce){.ecg path,.kad .stream{animation:none;stroke-dashoffset:0}}
+/* NEWS2-övning */
+.news{display:grid;gap:18px 32px;grid-template-columns:minmax(0,1fr);grid-column:1/-1}
+@media(min-width:860px){.news{grid-template-columns:minmax(0,360px) minmax(0,1fr);align-items:start}}
+.pscene{display:block;width:100%;max-width:360px;margin:0 auto;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.pscene.tap{cursor:crosshair;outline:3px dashed var(--coral);outline-offset:4px;border-radius:12px}
+.pscene text{font:600 11px Figtree,system-ui,sans-serif;fill:#3d4f58}
+.pscene .chest{transform-box:fill-box;transform-origin:50% 100%;transition:transform .9s ease-in-out}
+.pscene .chest.in{transform:scale(1.035,1.03)}
+.mon{margin:10px auto 0;max-width:360px;background:#0d1a1f;color:#e4eef2;border-radius:14px;padding:10px;display:grid;grid-template-columns:1fr 1fr;gap:8px;border:4px solid #3a4a52}
+.mon>div{background:#071013;border-radius:8px;padding:6px 10px;min-height:66px}
+.mon small{display:block;font-size:12px;font-weight:700;letter-spacing:.04em;opacity:.85}
+.mon b{display:block;font-size:26px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.mon .ms{color:#5fd7ff}.mon .mh{color:#6ef08b}.mon .mb{color:#f2f5f7}.mon .mt{color:#ffd35c}
+.mon button{font:inherit;font-size:13px;font-weight:700;border:0;border-radius:6px;padding:6px 10px;min-height:32px;background:#16838d;color:#fff;cursor:pointer}
+.mon [hidden]{display:none}
+.nst{margin-top:12px;padding:14px;border-radius:12px;background:var(--surf);border:1px solid var(--line)}
+.nst:empty{display:none}
+.nst p{margin:0 0 8px}
+.nst .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.nst input{width:6em;font:inherit;font-size:18px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.nst .say{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:8px 0}
+.acv{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:8px}
+.acv button,.nst .opt{font:inherit;text-align:left;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;min-height:44px}
+.acv button b{display:block}
+.acv button span{font-size:13px;color:var(--mute)}
+.tray button[aria-pressed=true]{border-color:var(--coral);box-shadow:0 0 0 3px color-mix(in srgb,var(--coral) 25%,transparent)}
+.prot{grid-column:1/-1;border-top:1px solid var(--line);padding-top:18px}
+.prot table{width:100%;border-collapse:collapse;font-size:15px}
+.prot th,.prot td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+.prot td.v{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pp{display:inline-flex;gap:4px}
+.pp button{font:inherit;font-weight:700;width:40px;height:40px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.pp button[aria-pressed=true]{background:var(--green);color:#fff;border-color:var(--green)}
+.tot{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin:14px 0}
+.tot input{width:5em;font:inherit;font-size:20px;font-weight:800;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.risk{display:grid;gap:6px;margin:8px 0 14px}
+.risk label{display:flex;gap:10px;align-items:center;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);cursor:pointer;min-height:44px}
+.risk input{width:20px;height:20px;accent-color:var(--green)}
+.ntab{overflow-x:auto;margin-top:10px}
+.ntab table{border-collapse:collapse;font-size:13px;min-width:620px}
+.ntab th,.ntab td{border:1px solid var(--line);padding:6px;text-align:center}
+.ntab td:first-child{text-align:left;font-weight:600}
+.ntab .p3{background:light-dark(#f6c9c2,#5a1f18)}.ntab .p2{background:light-dark(#fbd9b0,#5a3a12)}.ntab .p1{background:light-dark(#fdf0b5,#4a4212)}
+.prot details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.lvl{margin-top:12px;padding:12px 14px;border-radius:12px;border-left:6px solid var(--lc);background:var(--surf)}
 </style>
 </head>
 <body>
@@ -974,6 +1019,223 @@ function kadInit(){
   stops.push(()=>cancelAnimationFrame(raf));
 }
 const W={kad:{html:()=>KAD_HTML,init:kadInit},bp:{html:()=>BP_HTML,init:bpInit},pulse:{html:()=>PULSE_HTML,init:pulseInit},cuff:{html:()=>CUFF_HTML,init:cuffInit},kap:{html:()=>PROC_HTML('kap'),init:()=>procInit('kap')},ven:{html:()=>PROC_HTML('ven'),init:()=>procInit('ven')},ven2:{html:()=>VEN2_HTML,init:ven2Init}};
+/* ---------- NEWS2-övning (utkast, värden enligt NEWS2 som Vårdhandboken hänvisar till) ---------- */
+ICON.news='<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M5 12h3l1.5-3 2 6 1.5-3h6"/><path d="M8 21h8"/></svg>';
+SKILLS.splice(SKILLS.findIndex(s=>s.id==='puls')+1,0,{id:'news',t:'vit',icon:'news',name:'NEWS2, kontroll av vitalparametrar',short:'Mät alla vitalparametrar, räkna ut NEWS-poängen och se vad poängen betyder.',
+desc:'NEWS2 (National Early Warning Score) är ett sätt att tidigt upptäcka att en patient håller på att bli sämre. Man mäter sju parametrar vid samma tillfälle: andningsfrekvens, syremättnad, tillförd syrgas, systoliskt blodtryck, puls, medvetandegrad och temperatur. Varje värde ger 0 till 3 poäng. Summan visar hur stor risken är och hur snabbt någon behöver agera. Undersköterskan mäter ofta värdena och rapporterar till sjuksköterskan.',
+pts:['Mät alla parametrar vid samma tillfälle och dokumentera dem tillsammans.','Räkna andningsfrekvensen under en hel minut, helst utan att patienten märker det. Du kan till exempel hålla kvar fingrarna på pulsen medan du räknar.','Kontrollera att pulsoximeterns puls stämmer med pulsen du känner vid handleden. Nagellack, kalla händer och rörelser kan ge felvärden.','Medvetandegrad bedöms med ACVPU. Ny förvirring (C) ger lika många poäng som att patienten bara reagerar på tilltal eller smärta.','Tre poäng i en enda parameter är en varningssignal, även om summan är låg.','Är du orolig för patienten ska du säga till sjuksköterskan direkt, oavsett poäng.'],
+story:{who:'Gösta, 79 år',where:'Medicinavdelning, kvällspass',text:['Gösta är inlagd för lunginflammation och har syrgas via grimma. Vid förra kontrollen för fyra timmar sedan var NEWS 3.','Nu tycker du att han andas snabbare, och han svarar kort när du pratar med honom. Sjuksköterskan är upptagen hos en annan patient.']},
+qs:['Vilka värden mäter du, och i vilken ordning?','Göstas NEWS har stigit till 8. Hur rapporterar du till sjuksköterskan? Prova att formulera det enligt SBAR.','Varför kan du behöva säga till även när NEWS-poängen är låg?'],
+vhb:'https://www.vardhandboken.se/vard-och-behandling/akut-bedomning-och-skattning/bedomning-enligt-news/oversikt/',vhbName:'Bedömning enligt NEWS',anims:['news']});
+const NSC={rr:v=>v<=8?3:v<=11?1:v<=20?0:v<=24?2:3,spo2:v=>v<=91?3:v<=93?2:v<=95?1:0,o2:v=>v?2:0,sys:v=>v<=90?3:v<=100?2:v<=110?1:v<=219?0:3,
+  hr:v=>v<=40?3:v<=50?1:v<=90?0:v<=110?1:v<=130?2:3,acvpu:v=>v==='A'?0:3,temp:v=>v<=35?3:v<=36?1:v<=38?0:v<=39?1:2};
+const NROWS=[{k:'rr',n:'Andningsfrekvens',u:'/min'},{k:'spo2',n:'Syremättnad (skala 1)',u:'%'},{k:'o2',n:'Tillförd syrgas'},{k:'sys',n:'Systoliskt blodtryck',u:'mmHg'},{k:'hr',n:'Puls',u:'/min'},{k:'acvpu',n:'Medvetandegrad (ACVPU)'},{k:'temp',n:'Temperatur',u:'°C'}];
+const NTAB=[['Andningsfrekvens /min','≤8','','9–11','12–20','','21–24','≥25'],['Syremättnad skala 1, %','≤91','92–93','94–95','≥96','','',''],['Tillförd syrgas','','Ja','','Nej','','',''],
+  ['Systoliskt blodtryck, mmHg','≤90','91–100','101–110','111–219','','','≥220'],['Puls /min','≤40','','41–50','51–90','91–110','111–130','≥131'],['Medvetandegrad','','','','A','','','C, V, P eller U'],['Temperatur, °C','≤35,0','','35,1–36,0','36,1–38,0','38,1–39,0','≥39,1','']];
+const ACVPU={A:['Alert','Vaken, öppnar ögonen själv och svarar'],C:['Confusion','Ny eller förvärrad förvirring'],V:['Verbal','Reagerar först på tilltal'],P:['Pain','Reagerar bara på smärta'],U:['Unresponsive','Reagerar inte alls']};
+const NLVL={lag0:['Låg risk (0 poäng)','#3aa35a','Fortsätt med kontroller enligt ordination, minst var 12:e timme.'],
+  lag:['Låg risk (1–4 poäng)','#7fb24a','Rapportera till ansvarig sjuksköterska, som bedömer patienten och beslutar om tätare kontroller. Ny kontroll inom 4–6 timmar.'],
+  lagmed:['Låg till medelhög risk (3 poäng i en parameter)','#e0a100','Rapportera direkt till sjuksköterskan. Sjuksköterskan kontaktar ansvarig läkare för en brådskande bedömning, inom en timme. Kontroller minst varje timme.'],
+  med:['Medelhög risk (5–6 poäng)','#e07a1f','Rapportera direkt till sjuksköterskan, som omedelbart kontaktar ansvarig läkare för en brådskande bedömning. Kontroller minst varje timme.'],
+  hog:['Hög risk (7 poäng eller mer)','#c2361f','Larma sjuksköterskan direkt. Läkare tillkallas omedelbart. Man överväger kontinuerlig övervakning och kontakt med intensivvårdskunnig personal, till exempel MIG.']};
+const nLevel=(tot,any3)=>tot>=7?'hog':tot>=5?'med':any3?'lagmed':tot>0?'lag':'lag0';
+const NPATS=[
+{n:'Karin, 58 år',bg:'Opererades i knät i går. Ska upp och gå i dag. Hon har målat naglarna på höger hand.',rr:16,spo2:97,o2:0,sys:134,dia:82,hr:78,acvpu:'A',temp:37.4,nail:1,hair:'#6b4a2e'},
+{n:'Ahmed, 67 år',bg:'Hemsjukvård. Har nyss fått ett nytt blodtrycksläkemedel och känner sig lite yr.',rr:18,spo2:96,o2:0,sys:104,dia:62,hr:92,acvpu:'A',temp:36.6,hair:'#3a3a3a'},
+{n:'Olof, 74 år',bg:'Inlagd för yrsel. Tar betablockerare mot högt blodtryck.',rr:14,spo2:96,o2:0,sys:128,dia:74,hr:39,acvpu:'A',temp:36.8,hair:'#c9ccd0'},
+{n:'Elsa, 91 år',bg:'Särskilt boende. Brukar vara klar och pratglad enligt dottern, men är sedan i går trött och "konstig".',rr:20,spo2:95,o2:0,sys:118,dia:70,hr:102,irr:1,acvpu:'C',temp:38.4,hair:'#e3e3e3'},
+{n:'Sven, 81 år',bg:'Inlagd med lunginflammation. Har syrgas via grimma.',rr:26,spo2:92,o2:2,sys:98,dia:58,hr:116,acvpu:'A',temp:39.3,hair:'#b8bcc0'},
+{n:'Bertil, 78 år',bg:'Opererades för höftfraktur i går. Har fått morfin mot smärtan i natt.',rr:9,spo2:94,o2:0,sys:96,dia:56,hr:58,acvpu:'V',temp:35.8,hair:'#9aa0a6'},
+{n:'Slumpad patient',r:1}];
+function nRandom(){const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),sys=R(86,170);return{n:'Slumpad patient',bg:'Okänd patient. Mät och bedöm.',rr:pick([10,12,14,16,18,20,22,24,26]),spo2:R(89,99),o2:Math.random()<.25?pick([1,2,3]):0,sys,dia:Math.max(50,sys-R(30,60)),
+  hr:R(45,130),irr:Math.random()<.2?1:0,acvpu:Math.random()<.75?'A':pick(['C','V','P']),temp:Math.round((35.4+Math.random()*4.2)*10)/10,hair:pick(['#3a3a3a','#6b4a2e','#c9ccd0','#a5652d'])}}
+const NBP_I=PATS.length; /* plats för NEWS-patienten i blodtrycksövningen */
+const nTool={cuffA:['Automatisk blodtrycksmanschett','arm'],bpM:['Manschett och stetoskop','arm'],palp:['Palpera pulsen','wrist'],sat:['Saturationsmätare','hand'],temp:['Örontermometer','ear'],o2:['Titta på syrgasen','o2'],rr:['Räkna andningen'],talk:['Prata med patienten']};
+const NEWS_HTML=()=>`<div class="wrap"><section class="anim" aria-label="Övning: NEWS2">
+<header><h2 style="margin:0">Öva: hel NEWS-kontroll</h2><p>Mät alla sju parametrar på patienten, fyll i protokollet, räkna ut poängen och bedöm vad den betyder. Välj ett verktyg och tryck sedan på patienten där det ska användas.</p></header>
+<div class="news"><div>
+<div class="ctrl"><label for="nPat">Patient<select id="nPat">${NPATS.map((p,i)=>`<option value="${i}">${p.n}</option>`).join('')}</select></label></div>
+<div class="seg" role="group" aria-label="Mätsätt"><button id="nmA" aria-pressed="true">Automatisk mätning</button><button id="nmM" aria-pressed="false">Manuell mätning</button></div>
+<p id="nBg" style="margin:0 0 10px;color:var(--mute)"></p>
+<svg class="pscene" id="nSc" viewBox="0 0 320 360" role="img" aria-label="Patienten sitter i sängen"></svg>
+<div class="mon" id="nMon"></div>
+</div><div>
+<h3 style="font-size:17px;margin:0 0 8px">Verktyg</h3>
+<div class="tray" id="nTray" style="margin-top:0"></div>
+<div class="msg" id="nMsg" aria-live="polite"></div>
+<div class="nst" id="nSt"></div>
+<h3 style="font-size:17px;margin:18px 0 8px">Att mäta</h3>
+<ol class="ksteps" id="nTodo"></ol>
+</div>
+<div class="prot"><h3 style="font-size:19px;margin:0 0 6px">NEWS-protokoll</h3><p style="margin:0 0 10px;color:var(--mute)">Dina mätvärden fylls i här. Välj poäng för varje rad, räkna ihop och välj vad summan betyder.</p>
+<div style="overflow-x:auto"><table><thead><tr><th>Parameter</th><th>Värde</th><th>Poäng</th></tr></thead><tbody id="nRows"></tbody></table></div>
+<div class="tot"><label for="nTot" style="font-weight:700">Summa NEWS</label><input id="nTot" type="number" inputmode="numeric" min="0" max="20"></div>
+<b>Vad betyder poängen?</b><div class="risk" id="nRisk">${Object.entries(NLVL).map(([k,l])=>`<label><input type="radio" name="nRisk" value="${k}"><span>${l[0]}</span></label>`).join('')}</div>
+<div class="btns" style="justify-content:flex-start"><button class="btn" id="nChk">Kontrollera</button><button class="btn2" id="nNew">Börja om</button></div>
+<div class="msg" id="nRes" aria-live="polite"></div>
+<details><summary>Visa poängtabellen för NEWS2</summary><div class="ntab"><table><thead><tr><th>Parameter</th>${[3,2,1,0,1,2,3].map(p=>`<th class="p${p}">${p}</th>`).join('')}</tr></thead><tbody>${NTAB.map(r=>`<tr><td>${r[0]}</td>${r.slice(1).map((c,i)=>`<td class="p${[3,2,1,0,1,2,3][i]}">${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+<p style="font-size:14px;color:var(--mute)">Syremättnad skala 2 används bara när läkaren har ordinerat det, till exempel vid vissa lungsjukdomar. Den ingår inte i övningen. Läs mer i Vårdhandboken: <a href="https://www.vardhandboken.se/vard-och-behandling/akut-bedomning-och-skattning/bedomning-enligt-news/bedomningsskala/" target="_blank" rel="noopener">Bedömningsskala</a> och <a href="https://www.vardhandboken.se/vard-och-behandling/akut-bedomning-och-skattning/bedomning-enligt-news/atgarder-enligt-news/" target="_blank" rel="noopener">Åtgärder enligt NEWS</a>.</p></details>
+</div></div></section></div><div id="nBpBox"></div>`;
+function newsInit(){
+  const $=id=>document.getElementById(id),svg=$('nSc');
+  let p,st,mode='auto',tool=null,timers=[],raf=0,ac=null,bpStop=null;
+  const later=(f,ms)=>timers.push(setTimeout(f,ms));
+  const fmt=v=>String(v).replace('.',',');
+  const audio=()=>{if(!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(e){ac=null}}try{ac&&ac.resume()}catch(e){}};
+  const ARM={R:[98,205],L:[222,205]},HAND={R:[131,306],L:[189,306]},WRIST={R:[124,286],L:[196,286]},EAR={R:[124,88],L:[196,88]};
+  const near=(pt,o,r)=>Object.keys(o).find(s=>Math.hypot(pt.x-o[s][0],pt.y-o[s][1])<=r);
+  function clearBp(){if(bpStop){bpStop();const i=stops.indexOf(bpStop);if(i>=0)stops.splice(i,1);bpStop=null}$('nBpBox').innerHTML='';delete PATS[NBP_I]}
+  function reset(){timers.forEach(clearTimeout);timers=[];clearBp();
+    const sel=NPATS[+$('nPat').value];p=sel.r?nRandom():{...sel};
+    st={v:{},pts:{},dev:{},cnt:{},count:null,finger:null,breathT:0,beatT:0};tool=null;
+    $('nBg').textContent=p.bg;$('nMsg').innerHTML='';$('nSt').innerHTML='';$('nRes').innerHTML='';$('nTot').value='';
+    $('nRisk').querySelectorAll('input').forEach(i=>i.checked=false);
+    tray();draw();mon();todo();rows()}
+  function setMode(m){mode=m;$('nmA').setAttribute('aria-pressed',m==='auto');$('nmM').setAttribute('aria-pressed',m==='man');reset()}
+  function tray(){const ks=mode==='auto'?['cuffA','sat','temp','o2','rr','talk']:['bpM','palp','sat','temp','o2','rr','talk'];
+    $('nTray').innerHTML=ks.map(k=>`<button data-k="${k}" aria-pressed="${tool===k}">${nTool[k][0]}</button>`).join('');svg.classList.toggle('tap',!!(tool&&nTool[tool][1]))}
+  function say(h,c){$('nMsg').innerHTML=`<p${c?` class="${c}"`:''}>${h}</p>`}
+  function draw(){const S='fill="#e8b48c" stroke="#a8724e" stroke-width="2"',hair=p.hair||'#777',eyesOpen=!(p.acvpu==='V'||p.acvpu==='P'||p.acvpu==='U')||st.eyes;
+    const flow=p.o2,ball=96-Math.min(4,flow)*10;
+    const hand=(x,y,side)=>`<g><ellipse cx="${x}" cy="${y}" rx="15" ry="12" ${S}/>${[-9,-3,3,9].map(d=>`<ellipse cx="${x+d}" cy="${y+12}" rx="3.2" ry="5" ${S}/>`).join('')}${p.nail&&side==='R'?[-9,-3,3,9].map(d=>`<ellipse cx="${x+d}" cy="${y+15}" rx="2" ry="2" fill="#d3264a"/>`).join(''):''}</g>`;
+    let s=`<rect x="95" y="22" width="130" height="118" rx="30" fill="#f4f6f8" stroke="#cfd8de"/>
+    <g id="nFlow"><rect x="14" y="14" width="56" height="96" rx="8" fill="#eef3f6" stroke="#9fb2ba"/><text x="42" y="30" text-anchor="middle">O₂</text><rect x="35" y="38" width="14" height="62" rx="7" fill="#fff" stroke="#9fb2ba"/><circle cx="42" cy="${ball}" r="5" fill="#2f6db3"/><text x="42" y="124" text-anchor="middle">${flow} l/min</text></g>
+    <ellipse cx="160" cy="74" rx="43" ry="45" fill="${hair}"/>
+    <g class="chest" id="nChest"><path d="M108 150L96 228L126 294M212 150L224 228L194 294" fill="none" stroke="#a8724e" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M108 150L96 228L126 294M212 150L224 228L194 294" fill="none" stroke="#e8b48c" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M112 132Q160 124 208 132L216 160L212 300H108L104 160Z" fill="#cfe3f1" stroke="#8fb0c8" stroke-width="2"/>
+    <path d="M110 134L128 140L118 182L88 176Z M210 134L192 140L202 182L232 176Z" fill="#cfe3f1" stroke="#8fb0c8" stroke-width="2"/>
+    <path d="M148 132L160 150L172 132" fill="none" stroke="#8fb0c8" stroke-width="2"/></g>
+    <path d="M40 318Q160 296 280 318L292 360H28Z" fill="#e3ebf0" stroke="#b8c6cf" stroke-width="2"/>
+    ${hand(131,306,'R')}${hand(189,306,'L')}
+    <rect x="148" y="110" width="24" height="22" fill="#e8b48c"/>
+    <ellipse cx="124" cy="88" rx="6" ry="10" ${S}/><ellipse cx="196" cy="88" rx="6" ry="10" ${S}/>
+    <circle cx="160" cy="86" r="36" fill="#e8b48c" stroke="#a8724e" stroke-width="2"/>
+    <path d="M124 72Q130 44 160 44Q190 44 196 72Q178 56 160 58Q140 56 124 72Z" fill="${hair}"/>
+    ${eyesOpen?'<circle cx="147" cy="84" r="3.2" fill="#2b2b2b"/><circle cx="173" cy="84" r="3.2" fill="#2b2b2b"/>':'<path d="M142 85q5 3 10 0M168 85q5 3 10 0" fill="none" stroke="#2b2b2b" stroke-width="2"/>'}
+    <path d="M160 88L157 99H163" fill="none" stroke="#a8724e" stroke-width="1.5"/>
+    <path d="${p.acvpu==='A'?'M152 108Q160 112 168 108':'M152 109H168'}" fill="none" stroke="#8a4a3a" stroke-width="2"/>`;
+    if(flow)s+=`<path d="M152 101Q160 97 168 101M152 101Q134 106 125 96M168 101Q186 106 195 96M125 96Q118 122 150 130Q160 132 170 130Q202 122 195 96M150 130Q96 160 70 112" fill="none" stroke="#7cc4de" stroke-width="3"/>`;
+    const sd=(o,k)=>o[st.dev[k]];
+    if(st.dev.cuff){const[x,y]=sd(ARM,'cuff'),r=st.dev.cuff==='R'?8.7:-8.7;s+=`<g transform="rotate(${r} ${x} ${y})"><rect x="${x-20}" y="${y-18}" width="40" height="36" rx="5" fill="#3f5f9e"/><path d="M${x} ${y+18}l0 6" stroke="#26385e" stroke-width="4"/></g>`}
+    if(st.dev.sat){const[x,y]=sd(HAND,'sat');s+=`<rect x="${x-7}" y="${y+10}" width="14" height="16" rx="4" fill="#5a6670"/><circle cx="${x}" cy="${y+18}" r="2.5" fill="#ff3b3b"/>${mode==='auto'?`<path d="M${x} ${y+26}Q${x} 350 300 350" fill="none" stroke="#5a6670" stroke-width="2.5"/>`:''}`}
+    if(st.dev.therm){const[x,y]=sd(EAR,'therm'),dx=st.dev.therm==='R'?-1:1;s+=`<g transform="translate(${x} ${y}) rotate(${dx*-20})"><rect x="${dx>0?2:-46}" y="-8" width="44" height="16" rx="8" fill="#fff" stroke="#6b7c85" stroke-width="2"/></g>`}
+    if(st.finger){const[x,y]=WRIST[st.finger];s+=`<g id="nRip"></g><circle cx="${x}" cy="${y}" r="13" fill="var(--green)" fill-opacity=".35" stroke="var(--green)" stroke-width="2"/>`}
+    svg.innerHTML=s}
+  function mon(){const v=st.v,auto=mode==='auto';
+    const cell=(c,lbl,val,extra='')=>`<div><small class="${c}">${lbl}</small><b class="${c}">${val}</b>${extra}</div>`;
+    $('nMon').innerHTML=cell('ms','SpO₂ %',st.dev.sat==='busy'||st.satBusy?'…':v.spo2??'–')+(auto?cell('mh','Puls /min',st.satBusy?'…':st.dev.sat?v.hr??'–':'–'):'')+
+      (auto?cell('mb','BT mmHg',st.bpBusy?`<span style="font-size:18px">${st.bpBusy}</span>`:v.sys!=null?`${v.sys}/${v.dia}`:'–',st.dev.cuff&&!st.bpBusy?`<button id="nBpGo">${v.sys!=null?'Mät igen':'Starta BT'}</button>`:''):'')+
+      cell('mt','Temp °C',st.tBusy?'…':v.temp!=null?fmt(v.temp.toFixed(1)):'–');
+    $('nMon').setAttribute('aria-label',auto?'Övervakningsmonitor':'Mätvärden från saturationsmätare och termometer');
+    const b=$('nBpGo');if(b)b.onclick=autoBp}
+  function todo(){const lbl={rr:'Andningsfrekvens',spo2:'Syremättnad',o2:'Tillförd syrgas',sys:'Blodtryck',hr:'Puls',acvpu:'Medvetandegrad',temp:'Temperatur'};
+    $('nTodo').innerHTML=Object.keys(lbl).map(k=>`<li class="${st.v[k]!=null?'done':''}">${lbl[k]}</li>`).join('')}
+  function valTxt(k){const v=st.v[k];if(v==null)return'–';if(k==='o2')return v?`Ja, ${p.o2} l/min`:'Nej';if(k==='acvpu')return`${v} (${ACVPU[v][0]})`;if(k==='temp')return fmt(v.toFixed(1))+' °C';if(k==='sys')return`${v} mmHg`+(st.v.dia!=null?` (${v}/${st.v.dia})`:'');
+    return v+' '+NROWS.find(r=>r.k===k).u}
+  function rows(){$('nRows').innerHTML=NROWS.map(r=>`<tr><td>${r.n}</td><td class="v" id="nv-${r.k}">${valTxt(r.k)}</td><td><span class="pp" role="group" aria-label="Poäng för ${r.n}">${[0,1,2,3].map(n=>`<button data-k="${r.k}" data-n="${n}" aria-pressed="${st.pts[r.k]===n}">${n}</button>`).join('')}</span></td></tr>`).join('')}
+  function setV(k,v){st.v[k]=v;$('nv-'+k).textContent=valTxt(k);todo();mon()}
+  /* ---- andning och puls ---- */
+  function loop(now){const t=now/1000;
+    if(!st.breathT)st.breathT=t+.4;
+    if(t>=st.breathT){const iv=60/p.rr*(.9+Math.random()*.2);st.breathT=t+iv;const c=$('nChest');if(c){c.style.transitionDuration=Math.min(1.1,iv*.42)+'s';c.classList.add('in');setTimeout(()=>c.classList.remove('in'),Math.min(1100,iv*420))}
+      if(st.count&&st.count.k==='rr'&&t>=st.count.t0)st.count.n++}
+    if(st.finger){if(!st.beatT)st.beatT=t+.3;
+      if(t>=st.beatT){const b=60/p.hr;st.beatT=t+(p.irr?b*(.55+Math.random()*.9):b);beat();if(st.count&&st.count.k==='hr'&&t>=st.count.t0)st.count.n++}}
+    if(st.count){const el=t-st.count.t0,c=st.count;
+      if(el<0)$('nCd').textContent=`Börja räkna om ${Math.ceil(-el)}`;
+      else if(el<c.dur){$('nCd').textContent=`Räkna! ${Math.ceil(c.dur-el)} s kvar`;$('nBar').style.width=el/c.dur*100+'%'}
+      else{st.cnt[c.k]={n:c.n,dur:c.dur};st.count=null;askCount(c.k)}}
+    raf=requestAnimationFrame(loop)}
+  function beat(){thumpAc(ac,.45);try{navigator.vibrate&&navigator.vibrate(35)}catch(e){}const g=$('nRip');if(!g)return;const[x,y]=WRIST[st.finger];
+    const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('cx',x);c.setAttribute('cy',y);c.setAttribute('r',14);c.setAttribute('class','rip');g.appendChild(c);setTimeout(()=>c.remove(),700)}
+  function countUI(k){const rr=k==='rr';
+    $('nSt').innerHTML=`<p><b>${rr?'Räkna andetagen':'Räkna pulsslagen'}</b></p><p>${rr?'Titta på bröstkorgen. Varje gång bröstkorgen höjs är ett andetag. Patienten ska helst inte märka att du räknar, så håll gärna kvar fingrarna på pulsen under tiden.':'Pulsen slår under fingret, och du hör den om ljudet är på. Är rytmen jämn kan du räkna 30 sekunder och ta gånger två. Är den ojämn räknar du en hel minut.'}</p>
+    <div class="row"><select id="nDur" class="opt">${rr?'<option value="60">En hel minut (enligt Vårdhandboken)</option><option value="30">30 sekunder, kortare övning</option>':'<option value="30">30 sekunder och gånger två</option><option value="60">En hel minut</option>'}</select><button class="btn" id="nGo">Starta klockan</button></div>
+    <p id="nCd" style="font-weight:700;font-size:19px;margin:10px 0 0"></p><div class="bar"><i id="nBar"></i></div>`;
+    $('nGo').onclick=()=>{audio();st.count={k,dur:+$('nDur').value,n:0,t0:performance.now()/1000+3};$('nGo').disabled=true;$('nDur').disabled=true}}
+  function askCount(k){const rr=k==='rr',c=st.cnt[k];
+    $('nSt').innerHTML=`<p><b>Tiden är ute.</b> Du räknade i ${c.dur} sekunder.</p><form class="row" id="nAf"><label for="nCnt">${rr?'Andningsfrekvens':'Puls'} per minut</label><input id="nCnt" type="number" inputmode="numeric" min="0" max="250" required><button class="btn">Spara</button></form>`;
+    $('nCnt').focus({preventScroll:true});
+    $('nAf').onsubmit=e=>{e.preventDefault();const v=+$('nCnt').value;setV(k,v);
+      const truth=c.n*(60/c.dur),ok=Math.abs(v-truth)<=2;
+      $('nSt').innerHTML=`<p>${ok?'<b class="ok">Bra räknat!</b>':'<b>Inte riktigt.</b>'} Under ${c.dur} sekunder ${rr?'andades patienten':'slog pulsen'} ${c.n} gånger${c.dur===30?`, alltså ${truth} per minut`:''}. Du skrev ${v}. Värdet har förts in i protokollet.</p>${!rr&&p.irr&&c.dur===30?'<p>Pulsen var oregelbunden. Då ska man räkna en hel minut.</p>':''}${!rr&&p.irr&&c.dur===60?'<p>Bra att du räknade en hel minut, pulsen var oregelbunden. Rapportera det också.</p>':''}`;
+      if(!rr){st.finger=null;draw()}}}
+  /* ---- verktyg ---- */
+  function pickTool(k){audio();
+    if(k==='rr'){tool=null;tray();countUI('rr');say('Räkna andningen. Titta på bröstkorgen.');return}
+    if(k==='talk'){tool=null;tray();talk();return}
+    tool=tool===k?null:k;tray();
+    if(tool)say(k==='o2'?'Tryck på det du vill titta på.':`${nTool[k][0]}: tryck på patienten där det ska användas.`);else $('nMsg').innerHTML=''}
+  svg.addEventListener('click',e=>{if(!tool)return;const pt=svgPt(svg,e),k=tool,where=nTool[k][1];
+    if(where==='arm'){const s=near(pt,ARM,26);if(!s){say(near(pt,WRIST,20)||near(pt,HAND,24)?'Manschetten ska sitta på överarmen, inte på underarmen eller handleden.':'Tryck på överarmen, mellan ärmen och armbågen.','bad');return}
+      st.dev.cuff=s;tool=null;tray();draw();
+      if(k==='cuffA'){say('Manschetten sitter på överarmen. Kontrollera att storleken passar och att den sitter 2–3 cm ovanför armvecket. Tryck sedan på Starta BT på monitorn.','good');mon()}
+      else manualBp();return}
+    if(where==='wrist'){const s=near(pt,WRIST,18);if(!s){say('Känn efter pulsen på tumsidan av handleden, strax nedanför handflatan.','bad');return}
+      st.finger=s;st.beatT=0;tool=null;tray();draw();say('Du känner pulsen. Starta klockan och räkna.','good');countUI('hr');return}
+    if(where==='hand'){const s=near(pt,HAND,24);if(!s){say('Saturationsmätaren sätts på ett finger.','bad');return}
+      if(p.nail&&s==='R'){say('Mätaren får ingen säker signal. Fingret har nagellack, som kan ge felvärden. Prova den andra handen eller ta bort lacket.','bad');return}
+      st.dev.sat=s;st.satBusy=1;tool=null;tray();draw();mon();say('Mätaren letar efter en signal. Patienten ska sitta still.','good');
+      later(()=>{st.satBusy=0;st.v.spo2=p.spo2;if(mode==='auto')st.v.hr=p.hr;setV('spo2',p.spo2);if(mode==='auto')setV('hr',p.hr);
+        say(mode==='auto'?`Saturationen är ${p.spo2} % och pulsen ${p.hr}/min.${p.irr?' Kurvan på monitorn är ojämn. Känn också efter pulsen vid handleden, eftersom en oregelbunden puls kan ge fel värde på mätaren.':' Kontrollera gärna att mätarens puls stämmer med pulsen du känner.'}`:`Saturationen är ${p.spo2} %. Pulsen palperar du själv.`,'good')},2500);return}
+    if(where==='ear'){const s=near(pt,EAR,16);if(!s){say('Örontermometern sätts i örat.','bad');return}
+      st.dev.therm=s;st.tBusy=1;tool=null;tray();draw();mon();say('Dra örat lätt bakåt och uppåt så att hörselgången blir rak. Mäter…','good');
+      later(()=>{st.tBusy=0;st.dev.therm=null;draw();setV('temp',p.temp);say(`Temperaturen är ${fmt(p.temp.toFixed(1))} °C.`,'good')},2000);return}
+    if(where==='o2'){const onFlow=pt.x>=10&&pt.x<=74&&pt.y>=10&&pt.y<=130,onNose=Math.hypot(pt.x-160,pt.y-98)<18;
+      if(!onFlow&&!onNose){say('Titta på näsan och på syrgasflödesmätaren på väggen.','bad');return}
+      tool=null;tray();$('nMsg').innerHTML='';
+      $('nSt').innerHTML=`<p>${p.o2?`Patienten har en grimma i näsan. Flödesmätaren på väggen står på ${p.o2} liter per minut.`:'Patienten har ingen grimma eller mask. Flödesmätaren på väggen står på 0.'}</p><p><b>Får patienten syrgas?</b></p><div class="row"><button class="opt" data-o="1">Ja</button><button class="opt" data-o="0">Nej, rumsluft</button></div>`;
+      $('nSt').querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{setV('o2',+b.dataset.o);$('nSt').innerHTML=`<p>Sparat i protokollet: ${b.dataset.o==='1'?'tillförd syrgas':'ingen tillförd syrgas'}.</p>`});return}});
+  function autoBp(){if(st.bpBusy)return;let pr=0,up=true;const top=Math.min(250,p.sys+40);st.bpBusy='0';mon();say('Manschetten pumpas upp. Patienten ska sitta still och inte prata.','good');
+    const tick=()=>{pr=up?pr+18:pr-7;if(up&&pr>=top)up=false;if(!up&&pr<=p.dia-10){st.bpBusy=null;st.v.dia=p.dia;setV('sys',p.sys);
+        say(`Blodtrycket är ${p.sys}/${p.dia} mmHg.${p.irr?' Pulsen är oregelbunden, och då kan automatiska mätare ge osäkra värden. Kontrollera gärna manuellt.':''}`,'good');return}
+      st.bpBusy=String(Math.max(0,Math.round(pr)));mon();later(tick,90)};later(tick,300)}
+  function manualBp(){clearBp();PATS[NBP_I]={n:p.n,s:p.sys,d:p.dia,hr:p.hr};
+    const box=$('nBpBox');box.innerHTML=BP_HTML;const sel=$('bpPat');sel.insertAdjacentHTML('beforeend',`<option value="${NBP_I}">${p.n}</option>`);sel.value=NBP_I;sel.closest('label').hidden=true;
+    box.querySelector('header h2').textContent=`Mät blodtrycket på ${p.n.split(',')[0]}`;box.querySelector('header p').textContent='Öva själv: läs av utan siffror. Mät själv: pumpa och öppna skruven själv. Ha ljudet på. Skriv sedan in värdet i rutan i NEWS-övningen ovanför.';
+    const n=stops.length;bpInit();bpStop=stops[n];$('mShow').hidden=true;$('mPrac').click();
+    say('Manschetten sitter på överarmen och stetoskopet i armvecket. Mät blodtrycket i övningen nedanför.','good');
+    $('nSt').innerHTML=`<p><b>Manuell blodtrycksmätning</b></p><p><a href="#nBpBox" id="nBpLink">Gå till blodtrycksmätningen ↓</a></p><form class="row" id="nBpF"><label for="nSys">Ditt avlästa blodtryck</label><input id="nSys" type="number" inputmode="numeric" min="40" max="300" required aria-label="Systoliskt"> / <input id="nDia" type="number" inputmode="numeric" min="20" max="200" required aria-label="Diastoliskt"><button class="btn">Spara</button></form>`;
+    $('nBpLink').onclick=e=>{e.preventDefault();box.scrollIntoView({behavior:'smooth'})};
+    $('nBpF').onsubmit=e=>{e.preventDefault();st.v.dia=+$('nDia').value;setV('sys',+$('nSys').value);
+      const ok=Math.abs(st.v.sys-p.sys)<=4&&Math.abs(st.v.dia-p.dia)<=4;$('nSt').innerHTML=`<p>${ok?'<b class="ok">Bra avläst!</b>':'<b>Inte riktigt.</b>'} Rätt värde var ${p.sys}/${p.dia} mmHg. Du läste av ${st.v.sys}/${st.v.dia}. Värdet har förts in i protokollet.</p>`;
+      try{$('nSc').scrollIntoView({behavior:'smooth',block:'center'})}catch(x){}}}
+  function talk(){const resp={A:['"Hej! Jo tack, jag mår väl ganska bra. Det är tisdag i dag va?"','"Ja, jag hör dig."','Patienten säger aj och drar undan handen. Patienten var redan vaken, så det här behövdes inte.'],
+      C:['"Var är jag? Jag måste hem och hämta barnen på skolan…" Patienten tittar på dig men verkar förvirrad.','"Vad säger du? Jag ska gå hem nu."','Patienten säger aj och drar undan handen. Patienten svarade redan på tilltal, så det här behövdes inte.'],
+      V:['Patienten har ögonen stängda och svarar inte.','Patienten öppnar ögonen en kort stund och mumlar något som är svårt att förstå.','Patienten grimaserar och drar undan handen. Patienten reagerade redan på hög röst.'],
+      P:['Patienten har ögonen stängda och svarar inte.','Patienten reagerar inte på hög röst.','Patienten grimaserar och drar undan handen, men öppnar inte ögonen.'],
+      U:['Patienten har ögonen stängda och svarar inte.','Patienten reagerar inte på hög röst.','Patienten reagerar inte alls på smärtstimuleringen. Larma direkt!']}[p.acvpu];
+    $('nMsg').innerHTML='';
+    $('nSt').innerHTML=`<p><b>Bedöm medvetandegraden</b></p><p>Börja med att tilltala patienten. Gå vidare bara om patienten inte reagerar.</p><div class="row"><button class="opt" data-a="0">Tilltala med vanlig röst</button><button class="opt" data-a="1">Tilltala med hög röst</button><button class="opt" data-a="2">Tryck hårt på nagelbädden</button></div><div class="say" id="nSay" hidden></div>
+    ${p.acvpu==='C'?'<p style="font-size:14px;color:var(--mute)">Anhöriga har berättat att patienten brukar vara klar och orienterad.</p>':''}<p style="margin-top:10px"><b>Välj ACVPU</b></p><div class="acv">${Object.entries(ACVPU).map(([k,a])=>`<button data-c="${k}"><b>${k}, ${a[0]}</b><span>${a[1]}</span></button>`).join('')}</div>`;
+    $('nSt').querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const i=+b.dataset.a;$('nSay').hidden=false;$('nSay').textContent=resp[i];if(i>=1&&(p.acvpu==='V'))st.eyes=1;draw();if(st.eyes)later(()=>{st.eyes=0;draw()},1500)});
+    $('nSt').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{setV('acvpu',b.dataset.c);$('nSt').innerHTML=`<p>Sparat i protokollet: ${b.dataset.c}, ${ACVPU[b.dataset.c][0]}.</p>`})}
+  /* ---- protokoll ---- */
+  $('nRows').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.pts[b.dataset.k]=+b.dataset.n;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+  function check(){const miss=NROWS.filter(r=>st.v[r.k]==null).map(r=>r.n.toLowerCase());
+    if(miss.length){$('nRes').innerHTML=`<p class="bad">Du har inte mätt allt än. Kvar: ${miss.join(', ')}.</p>`;return}
+    const nop=NROWS.filter(r=>st.pts[r.k]==null);if(nop.length){$('nRes').innerHTML=`<p class="bad">Välj poäng på alla rader. Saknas: ${nop.map(r=>r.n.toLowerCase()).join(', ')}.</p>`;return}
+    const li=[];let tot=0,any3=false,ptsOk=0;
+    NROWS.forEach(r=>{const v=st.v[r.k],c=NSC[r.k](v),u=st.pts[r.k];tot+=c;if(c===3)any3=true;if(u===c)ptsOk++;
+      li.push([u===c,`${r.n}: ${valTxt(r.k)} ger ${c} poäng.${u===c?'':` Du valde ${u}.`}`])});
+    const own=NROWS.reduce((a,r)=>a+st.pts[r.k],0),ut=$('nTot').value===''?null:+$('nTot').value;
+    li.push([ut===tot,ut===tot?`Summan blir ${tot}. Rätt!`:ut===own&&own!==tot?`Du räknade rätt ihop dina poäng (${own}), men med rätt poäng på varje rad blir summan ${tot}.`:`Summan blir ${tot}. Du skrev ${ut??'ingenting'}.`]);
+    const lv=nLevel(tot,any3),ul=($('nRisk').querySelector('input:checked')||{}).value,L=NLVL[lv];
+    li.push([ul===lv,ul===lv?`Rätt bedömning: ${L[0].toLowerCase()}.`:`Det här är ${L[0].toLowerCase()}.${lv==='med'||lv==='hog'?' När summan är 5 eller mer gäller den, även om en enskild parameter har 3 poäng.':''}`]);
+    /* facit mot patientens verkliga värden */
+    const real={rr:p.rr,spo2:p.spo2,o2:p.o2>0?1:0,sys:p.sys,hr:p.hr,acvpu:p.acvpu,temp:p.temp},rt=NROWS.reduce((a,r)=>a+NSC[r.k](real[r.k]),0),r3=NROWS.some(r=>NSC[r.k](real[r.k])===3);
+    const diff=NROWS.filter(r=>NSC[r.k](real[r.k])!==NSC[r.k](st.v[r.k]));
+    $('nRes').innerHTML=`<ul class="pts fb">${li.map(([o,t])=>`<li class="${o?'':'no'}">${t}</li>`).join('')}</ul>
+    <div class="lvl" style="--lc:${L[1]}"><b>${L[0]}</b><p style="margin:6px 0 0">${L[2]}</p><p style="margin:6px 0 0">Som undersköterska rapporterar du till sjuksköterskan, gärna enligt SBAR. Är du orolig för patienten ska du alltid säga till, oavsett poäng.${tot>=5?' Har patienten en infektion: fråga dig om det kan vara sepsis.':''}</p><p style="margin:6px 0 0;font-size:14px;color:var(--mute)">Åtgärderna är ett utkast och följer den svenska NEWS2-trappan. Följ alltid din arbetsplats rutiner och <a href="https://www.vardhandboken.se/vard-och-behandling/akut-bedomning-och-skattning/bedomning-enligt-news/atgarder-enligt-news/" target="_blank" rel="noopener">Vårdhandboken</a>.</p></div>
+    ${diff.length?`<p style="margin-top:10px"><b>Obs!</b> Några av dina mätvärden gav andra poäng än patientens verkliga värden: ${diff.map(r=>`${r.n.toLowerCase()} (verkligt värde ${r.k==='o2'?(p.o2?'ja':'nej'):r.k==='temp'?fmt(p.temp.toFixed(1)):real[r.k]})`).join(', ')}. Med de verkliga värdena blir NEWS ${rt}, ${NLVL[nLevel(rt,r3)][0].toLowerCase()}.</p>`:`<p style="margin-top:10px">Dina mätvärden ger samma poäng som patientens verkliga värden. Bra mätt!</p>`}`}
+  $('nChk').onclick=check;$('nNew').onclick=reset;$('nPat').onchange=reset;
+  $('nmA').onclick=()=>setMode('auto');$('nmM').onclick=()=>setMode('man');
+  $('nTray').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pickTool(b.dataset.k)});
+  reset();raf=requestAnimationFrame(loop);
+  stops.push(()=>{cancelAnimationFrame(raf);timers.forEach(clearTimeout);delete PATS[NBP_I];try{ac&&ac.close()}catch(e){}});
+}
+W.news={html:NEWS_HTML,init:newsInit};
 function route(){
   stops.forEach(f=>f());stops=[];
   const h=location.hash.slice(1);const s=SKILLS.find(x=>x.id===h);
