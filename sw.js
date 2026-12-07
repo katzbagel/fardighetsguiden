@@ -1,6 +1,6 @@
 /* Färdighetsguiden: gör att sidan fungerar utan nät.
    Byt VERSION när filer ändras, så hämtas de nya filerna. */
-const VERSION='fg-v4';
+const VERSION='fg-v5';
 const FILES=[
   './',
   'index.html',

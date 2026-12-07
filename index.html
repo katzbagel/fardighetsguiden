@@ -3,116 +3,280 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<style>[hidden]{display:none!important}img{max-width:100%}</style>
 <title>Färdighetsguiden</title>
+<meta name="description" content="Gratis övningar i vårdens färdigheter för undersköterskeelever. Interaktiva övningar, patientberättelser och länkar till Vårdhandboken.">
 <meta name="theme-color" content="#0a6670">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..800&display=swap" rel="stylesheet">
 <style>
-/* VOICE everyday, learning tool for nursing students and teachers
-   IDEA a pocket handbook with coloured thumb-index tabs, one colour per theme
-   PICTURE the index itself: big theme tabs that filter the catalogue
-   COLOUR ground white, ink near-black green, scrubs green #0e5a45 dominant, mint support, coral accent; theme colours blue, red, amber
-   TYPE Figtree 800 display + Figtree text
-   LAYOUT laptop: green band with title+search left, tabs right; cards grid under. phone: title, tabs, search, list */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1613);--ink:light-dark(#10201a,#e6f1ec);--mute:light-dark(#4d5f58,#a5b8b0);--line:light-dark(#d9e5df,#24352e);--surf:light-dark(#f2f8f5,#13211c);--green:light-dark(#0e5a45,#0f4a3a);--mint:light-dark(#d6f0e4,#1b3a2f);--coral:light-dark(#e2552f,#ff7a55);--t1:#2563c9;--t2:#c2361f;--t3:#9a6500}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* Färdighetsguiden: stilmall
+   Ton: lugn och klinisk. Ljus sida, mörk petrol som märkesfärg och sparsamt med färg.
+   Temafärgerna (blå, röd, ockra, lila) används bara som små markeringar, som flikar i en handbok.
+   Läsbarhet: brödtext 17 px, radavstånd 1,6, högst cirka 70 tecken per rad och ingen text i versaler.
+   Alla färger ligger i variabler här nedanför. Mörkt läge följer enhetens inställning. */
+[hidden]{display:none!important}
+img{max-width:100%}
+:root{color-scheme:light dark;
+  --page:#f3f6f7;--bg:#fff;--surf:#f5f8f9;--ink:#11242c;--ink2:#34474f;--mute:#5a6b73;--line:#dce4e8;--line2:#c3d0d6;
+  --green:#0a6670;--green-h:#08565e;--green-ink:#0a5f68;--mint:#e1f1f1;--coral:#c4502f;
+  --warn-bg:#fff6e8;--warn-line:#efcb8e;--warn-ink:#7a4a00;
+  --bad-bg:#fdf1ea;--bad-ink:#9a2f17;--amber:#d9a441;--err:#c2361f;--err-bg:#fde3dc;
+  --sheet-bg:#e6eaee;--used-line:#b9c2ca;--cur:#8cc9b0;--p1:#fdf0b5;--p2:#fbd9b0;--p3:#f6c9c2;
+  --t1:#2f6db3;--t2:#b8443a;--t3:#93600e;--t4:#7246a6;
+  --sh:0 1px 2px rgba(16,36,44,.05),0 4px 16px rgba(16,36,44,.05);
+  --sh2:0 2px 4px rgba(16,36,44,.06),0 14px 30px rgba(16,36,44,.1);
+  --ic-ok:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%230a6670' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --ic-no:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 7l10 10M17 7L7 17' fill='none' stroke='%23c2361f' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E");
+  --ic-okw:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+@media screen and (prefers-color-scheme:dark){:root{
+  --page:#0b1215;--bg:#121c20;--surf:#17242a;--ink:#e6eff2;--ink2:#c3d1d7;--mute:#9fb1b9;--line:#26353c;--line2:#3a4c54;
+  --green:#137a83;--green-h:#178a94;--green-ink:#80d2d8;--mint:#163237;--coral:#ff8a6a;
+  --warn-bg:#2a2112;--warn-line:#5a4520;--warn-ink:#f0c066;
+  --bad-bg:#35211a;--bad-ink:#ffa28a;--amber:#c98f2a;--err:#ff8a6a;--err-bg:#3a1a12;
+  --sheet-bg:#1c2a25;--used-line:#3a4a44;--cur:#2f7a60;--p1:#4a4212;--p2:#5a3a12;--p3:#5a1f18;
+  --t1:#7fb0ec;--t2:#f0907f;--t3:#e2ab4f;--t4:#bb98e8;
+  --sh:0 1px 2px rgba(0,0,0,.3);--sh2:0 8px 24px rgba(0,0,0,.45);
+  --ic-ok:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%2380d2d8' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --ic-no:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 7l10 10M17 7L7 17' fill='none' stroke='%23ff8a6a' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E")}}
+
+/* ---------- Grund ---------- */
 *{box-sizing:border-box;min-width:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;margin:0;overflow-x:clip}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{background:var(--page);color:var(--ink);font:16px/1.55 Figtree,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;margin:0;overflow-x:clip}
 .band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1100px;margin:0 auto}
-h1,h2,h3{line-height:1.08;letter-spacing:-.02em;margin:0}
-h1{font-weight:800;font-size:clamp(34px,6vw,52px)}
-h2{font-weight:800;font-size:24px;margin-bottom:12px}
+h1,h2,h3,h4{line-height:1.15;margin:0;text-wrap:balance}
+h1{font-weight:800;font-size:clamp(30px,5.4vw,48px);letter-spacing:-.02em}
+h2{font-weight:700;font-size:22px;letter-spacing:-.01em;margin-bottom:12px}
+h3,h4{font-weight:700}
+p,li,dd{text-wrap:pretty}
 a{color:inherit}
-.hero{background:var(--green);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + clamp(28px,5vw,56px))}
-.hero .wrap{display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
-@media(min-width:760px){.hero .wrap{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:end}}
-.lead{font-size:18px;max-width:34em;margin:12px 0 20px;color:#d8efe5}
-.search{display:flex;gap:8px;background:#fff;border-radius:12px;padding:6px 6px 6px 14px;align-items:center}
-.search input{flex:1;border:0;font:inherit;font-size:16px;padding:10px 0;background:transparent;color:#10201a;outline:none}
+:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+[tabindex="-1"]:focus{outline:none}
+.skip{position:absolute;left:12px;top:-80px;z-index:4000;background:var(--bg);color:var(--ink);padding:10px 16px;border-radius:10px;font-weight:700;box-shadow:var(--sh2)}
+.skip:focus{top:calc(12px + env(safe-area-inset-top,0px))}
+.sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* ---------- Knappar ---------- */
+.btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.btn,.btn2{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:700;font-size:16px;line-height:1.25;min-height:46px;padding:10px 18px;border-radius:10px;cursor:pointer;text-decoration:none;text-align:center}
+.btn{background:var(--green);color:#fff;border:1px solid transparent;box-shadow:0 1px 3px rgba(10,102,112,.25)}
+.btn:hover{background:var(--green-h)}
+.btn2{background:var(--bg);color:var(--ink);border:1px solid var(--line2)}
+.btn2:hover{border-color:var(--green)}
+.btn:disabled,.btn2:disabled{opacity:.45;cursor:default}
+.btn2.sm{min-height:40px;padding:6px 14px;font-size:15px}
+.badge{display:inline-block;font-size:13px;font-weight:700;line-height:1.4;padding:2px 10px;border-radius:99px;background:var(--warn-bg);color:var(--warn-ink);border:1px solid var(--warn-line);white-space:nowrap}
+
+/* ---------- Startsidan ---------- */
+.hero,.shead{position:relative;overflow:hidden;color:#fff;background:linear-gradient(140deg,#074a52 0%,#0a6670 58%,#0e7882 100%);margin-top:calc(-1*env(safe-area-inset-top,0px))}
+.hero::before,.shead::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:22px 22px;pointer-events:none}
+.hero .wrap,.shead .wrap{position:relative}
+.hero{padding-top:calc(env(safe-area-inset-top,0px) + clamp(28px,5vw,60px));padding-bottom:clamp(36px,6vw,72px)}
+.hero .wrap{display:grid;gap:24px 48px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:820px){.hero .wrap{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:end}}
+.ecg{position:absolute;left:0;right:0;bottom:6px;width:100%;height:64px;pointer-events:none;opacity:.3}
+@media(max-width:819px){.ecg{display:none}}
+.ecg path{fill:none;stroke:#bff3ec;stroke-width:2;stroke-linejoin:round;stroke-dasharray:1400;stroke-dashoffset:1400;animation:ecg 3.2s ease-out .3s forwards}
+@keyframes ecg{to{stroke-dashoffset:0}}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:600;color:#cdeee9;margin-bottom:10px}
+.eyebrow i{width:8px;height:8px;border-radius:50%;background:#5ee0c9;box-shadow:0 0 0 4px rgba(94,224,201,.2)}
+.lead{font-size:clamp(17px,2vw,19px);line-height:1.5;max-width:32em;margin:12px 0 22px;color:#e2f3f0}
+.search{display:flex;gap:10px;background:#fff;border-radius:12px;padding:4px 8px 4px 14px;align-items:center;box-shadow:0 8px 24px rgba(0,0,0,.15)}
+.search:focus-within{box-shadow:0 0 0 3px rgba(255,255,255,.6),0 8px 24px rgba(0,0,0,.15)}
 .search svg{flex:none}
-.tabs{display:grid;gap:10px}
-.tab{display:flex;align-items:center;gap:14px;border:0;border-radius:14px 4px 4px 14px;padding:14px 16px;font:inherit;font-weight:600;font-size:17px;text-align:left;cursor:pointer;color:#fff;min-height:56px;transition:transform .15s}
-.tab:hover{transform:translateX(-4px)}
-.tab[aria-pressed=true]{outline:3px solid #fff;outline-offset:2px}
-.tab b{margin-left:auto;font-weight:800;font-size:22px}
-.tab small{display:block;font-weight:400;font-size:14px;opacity:.9}
-.draftnote{display:flex;gap:10px;align-items:flex-start;background:light-dark(#fff4e5,#2b2210);border:1px solid light-dark(#f0c98a,#5a4520);border-radius:10px;padding:12px 14px;font-size:15px;margin-bottom:24px}
-.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
-.card{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:start;padding:18px;border:1px solid var(--line);border-radius:14px;text-decoration:none;background:var(--bg);transition:border-color .15s,transform .15s}
-.card:hover,.card:focus-visible{border-color:var(--green);transform:translateY(-2px)}
-.card h3{font-size:20px;margin-bottom:4px}
-.card p{margin:0;color:var(--mute);font-size:15px}
-.ic{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:#fff}
-.chip{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:99px;margin-bottom:6px}
-.badge{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;background:light-dark(#fff4e5,#2b2210);color:light-dark(#8a5200,#f0b43c);border:1px solid light-dark(#f0c98a,#5a4520)}
-.empty{padding:32px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:14px}
+.search input{flex:1;border:0;font:inherit;font-size:17px;padding:12px 0;background:transparent;color:#11242c;outline:none}
+.search input::placeholder{color:#5f7078}
+.tabs{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.tab{display:flex;align-items:center;gap:10px;border:1px solid rgba(255,255,255,.2);border-left:5px solid var(--tc);border-radius:12px;padding:10px 10px 10px 12px;font:inherit;font-weight:600;font-size:16px;line-height:1.25;text-align:left;cursor:pointer;color:#fff;min-height:52px;background:rgba(255,255,255,.08);transition:background .15s}
+.tab:hover{background:rgba(255,255,255,.16)}
+.tab[aria-pressed=true]{background:#fff;color:#11242c}
+.tab>span{min-width:0;hyphens:manual;overflow-wrap:break-word}
+.tab .tnl,.tab small{display:none}
+.tab b{flex:none;margin-left:auto;font-size:14px;min-width:28px;height:28px;padding:0 8px;border-radius:99px;display:grid;place-items:center;background:rgba(255,255,255,.16)}
+@media(max-width:819px){.tab{font-size:15px;gap:8px;padding:10px 8px 10px 10px}.tab b{font-size:13px;min-width:24px;height:24px;padding:0 6px}}
+.tab[aria-pressed=true] b{background:var(--tc);color:#fff}
+@media(min-width:820px){.tabs{grid-template-columns:minmax(0,1fr);gap:10px}.tab{padding:13px 14px 13px 16px;font-size:17px;min-height:64px}.tab .tnl{display:inline}.tab .tns{display:none}.tab small{display:block;font-weight:400;font-size:14px;opacity:.85;margin-top:2px}.tab[aria-pressed=true] small{opacity:.75}}
+.draftnote{display:flex;gap:10px;align-items:flex-start;background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.5;margin-bottom:28px}
+.draftnote .badge,.warn .badge{flex:none}
 .top{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-bottom:16px}
-.back{display:inline-flex;align-items:center;gap:6px;color:#fff;text-decoration:none;font-weight:600;min-height:44px}
-.shead{color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 16px)}
-.shead .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end}
-.shead .big{width:clamp(72px,14vw,120px);height:clamp(72px,14vw,120px);border-radius:50%;background:rgba(255,255,255,.16);display:grid;place-items:center}
-.shead .big svg{width:60%;height:60%}
-.shead p{color:rgba(255,255,255,.9);font-size:18px;margin:10px 0 0;max-width:36em}
-.vhb{display:inline-flex;align-items:center;gap:8px;background:#fff;color:#10201a;text-decoration:none;font-weight:700;padding:12px 18px;border-radius:10px;margin-top:20px;min-height:44px}
-.cols{display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
-@media(min-width:860px){.cols{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}
-.sec{margin-bottom:32px}
-.pts{list-style:none;padding:0;margin:0;display:grid;gap:10px}
-.pts li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px}
-.pts li::before{content:"";width:22px;height:22px;border-radius:50%;margin-top:2px;background:var(--mint) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%230e5a45' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
-.story{background:var(--surf);border-radius:16px;padding:22px;position:relative}
-.story .who{display:flex;gap:12px;align-items:center;margin-bottom:12px}
-.story .av{width:44px;height:44px;border-radius:50%;background:var(--mint);display:grid;place-items:center;font-weight:800;color:var(--green)}
-.story p{margin:0 0 10px;font-size:17px}
+.top h2{margin:0}
+.grp{margin-bottom:28px}
+.grph{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;font-size:18px;margin:0 0 12px}
+.grph i{width:12px;height:12px;border-radius:4px;background:var(--tc);flex:none;align-self:center}
+.grph small{font-weight:600;font-size:14px;color:var(--mute)}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.card{display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;align-items:start;padding:18px 18px 16px;border:1px solid var(--line);border-radius:16px;text-decoration:none;background:var(--bg);box-shadow:var(--sh);transition:border-color .15s,box-shadow .15s,transform .15s}
+.card:hover{border-color:var(--line2);box-shadow:var(--sh2);transform:translateY(-2px)}
+.card .ic{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:var(--surf);background:color-mix(in srgb,var(--tc) 12%,var(--bg));color:var(--tc)}
+.card h3,.card h4{font-size:19px;line-height:1.25;margin:0 0 4px}
+.card p{margin:0;color:var(--ink2);font-size:16px;line-height:1.5}
+.card .foot{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin-top:12px;font-size:14px;font-weight:600;color:var(--ink2)}
+.card .go{margin-left:auto;color:var(--green-ink);display:inline-flex;align-items:center;gap:4px}
+.tag{display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border-radius:99px;background:var(--mint);color:var(--green-ink);font-size:13px;font-weight:700}
+.tchip2{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--ink2)}
+.tchip2 i{width:9px;height:9px;border-radius:3px;background:var(--tc)}
+.empty{padding:28px;text-align:center;color:var(--ink2);border:1px dashed var(--line2);border-radius:14px;background:var(--bg);line-height:1.5}
+.howto{margin-top:8px;padding-top:28px;border-top:1px solid var(--line)}
+.howto>p{color:var(--ink2);margin:-4px 0 16px;max-width:60ch;line-height:1.5}
+.hsteps{list-style:none;margin:0;padding:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.hsteps li{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:var(--sh)}
+.hsteps .hi{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:var(--mint);color:var(--green-ink);margin-bottom:10px}
+.hsteps b{display:block;font-size:17px;margin-bottom:4px}
+.hsteps span:last-child{display:block;color:var(--ink2);font-size:15.5px;line-height:1.5}
+
+/* ---------- Sidhuvud för en färdighet ---------- */
+.shead{padding-top:calc(env(safe-area-inset-top,0px) + 12px);padding-bottom:clamp(24px,4vw,40px)}
+.shead .row{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:end}
+@media(min-width:760px){.shead .row{grid-template-columns:minmax(0,1fr) auto}}
+.back{display:inline-flex;align-items:center;gap:6px;color:#fff;text-decoration:none;font-weight:600;min-height:44px;margin:0 0 8px -4px;padding:0 4px;border-radius:8px}
+.back:hover{text-decoration:underline}
+.smeta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.tchip{display:inline-flex;align-items:center;gap:8px;padding:3px 12px 3px 9px;border-radius:99px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.24);font-size:14px;font-weight:600;line-height:1.4}
+.tchip i{width:9px;height:9px;border-radius:50%;background:var(--tc);box-shadow:0 0 0 2px #fff}
+.shead .sub{color:#e2f3f0;font-size:clamp(17px,2vw,19px);line-height:1.5;margin:10px 0 0;max-width:36em}
+.shead .big{display:none}
+@media(min-width:900px){.shead .big{display:grid;width:104px;height:104px;border-radius:24px;place-items:center;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2)}.shead .big svg{width:56px;height:56px}}
+.hbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.hbtns .vhb{grid-column:1/-1}
+@media(min-width:600px){.hbtns{display:flex;flex-wrap:wrap;align-items:stretch}}
+.vhb{display:inline-flex;align-items:center;justify-content:space-between;gap:14px;background:#fff;color:#11242c;text-decoration:none;padding:8px 16px;border-radius:10px;min-height:48px;box-shadow:0 6px 18px rgba(0,0,0,.15);line-height:1.25}
+.vhb b{display:block;font-size:16px}
+.vhb small{display:block;font-size:14px;color:#4b5d65;font-weight:500}
+.vhb svg{flex:none}
+.vhb:hover{background:#eef7f7}
+
+/* ---------- Innehåll i en färdighet ---------- */
+.toc{display:flex;gap:8px;align-items:center;margin:0 0 20px;padding:2px 32px 6px 2px;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 32px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 32px),transparent)}
+.toc::-webkit-scrollbar{display:none}
+.toc>span{flex:none;font-weight:700;font-size:15px;color:var(--ink2);margin-right:2px}
+.toc a{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 14px;border-radius:99px;border:1px solid var(--line2);background:var(--bg);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
+.toc a:hover{border-color:var(--green);color:var(--green-ink)}
+.toc a.ex{background:var(--green);border-color:var(--green);color:#fff}
+.toc a.ex:hover{background:var(--green-h);color:#fff}
+@media(min-width:700px){.toc{flex-wrap:wrap;overflow:visible;padding-right:2px;-webkit-mask-image:none;mask-image:none}}
+.exw,.sec{scroll-margin-top:12px}
+.page{display:grid;gap:0 28px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:980px){.page.two{grid-template-columns:minmax(0,1fr) minmax(0,330px);align-items:start}}
+.sec{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,28px);box-shadow:var(--sh);margin-bottom:20px}
+.sec h2{font-size:21px;display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.sec h2::before{content:"";width:4px;height:22px;border-radius:2px;background:var(--green);flex:none}
+.prose p{font-size:17px;line-height:1.65;margin:0 0 12px;max-width:68ch}
+.prose p:last-child,.prose ul:last-child{margin-bottom:0}
+.dots{margin:0 0 12px;padding-left:24px;font-size:17px;line-height:1.6}
+.dots li{margin-bottom:2px;padding-left:2px}
+.dots li::marker{color:var(--green)}
+.tip,.note{margin:16px 0 0;font-size:15px;line-height:1.55;color:var(--ink2);max-width:68ch}
+.tip .term{cursor:default}
+.pts{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.pts li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;font-size:17px;line-height:1.55}
+.pts li::before{content:"";width:22px;height:22px;border-radius:50%;margin-top:2px;background:var(--mint) var(--ic-ok) center/14px no-repeat}
+.pts li.no::before{background:var(--err-bg) var(--ic-no) center/12px no-repeat}
+.pts.fb li{font-size:16px;line-height:1.5}
+.fb{margin-top:16px}
+.mistakes{border-left:4px solid var(--err)}
+.mistakes h2::before{background:var(--err)}
+.story{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:22px}
+.story .who{display:flex;gap:12px;align-items:center;margin-bottom:12px;line-height:1.35}
+.story .who small{display:block;color:var(--ink2);font-size:15px}
+.story .av,.pat .av{width:44px;height:44px;border-radius:50%;background:var(--mint);display:grid;place-items:center;font-weight:800;color:var(--green-ink);flex:none}
+.story p{margin:0 0 10px;font-size:17px;line-height:1.65}
+.story p:last-child{margin:0}
+.qh{font-size:18px;margin:0 0 12px}
 .qs{counter-reset:q;display:grid;gap:14px;padding:0;margin:0;list-style:none}
-.qs li{counter-increment:q;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
-.qs li>div{display:grid;grid-template-columns:30px minmax(0,1fr);gap:8px;font-weight:600}
-.qs li>div::before{content:counter(q);width:26px;height:26px;border-radius:50%;background:var(--coral);color:#fff;display:grid;place-items:center;font-size:14px}
-.qs textarea{width:100%;margin-top:10px;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:70px;resize:vertical}
-.saved{font-size:13px;color:var(--mute);margin-top:4px}
+.qs li{counter-increment:q;border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--bg)}
+.qs li>div{display:grid;grid-template-columns:30px minmax(0,1fr);gap:8px;font-weight:600;font-size:17px;line-height:1.5}
+.qs li>div::before{content:counter(q);width:26px;height:26px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-size:14px;font-weight:700;margin-top:1px}
+.qs textarea{width:100%;margin-top:10px;font:inherit;font-size:16px;line-height:1.5;padding:10px 12px;border:1px solid var(--line2);border-radius:8px;background:var(--bg);color:var(--ink);min-height:76px;resize:vertical}
+.saved{font-size:14px;color:var(--ink2);margin:10px 0 0}
+.intro{margin:0 0 14px;color:var(--ink2);font-size:16px}
+.words{margin:0;display:grid;gap:12px}
+.words div{display:grid;gap:2px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.words div:last-child{border:0;padding:0}
+.words dt{font-weight:700;font-size:17px}
+.words dd{margin:0;color:var(--ink2);font-size:16px;line-height:1.5}
+.qz{list-style:none;padding:0;margin:0;display:grid;gap:14px;counter-reset:z}
+.qz li{border:1px solid var(--line);border-radius:12px;padding:14px 16px;counter-increment:z}
+.qq{margin:0 0 10px;font-weight:700;font-size:17px;line-height:1.45}
+.qq::before{content:counter(z) ". "}
+.qa{display:grid;gap:8px}
+.qa .btn2{justify-content:flex-start;text-align:left;font-weight:600;line-height:1.35}
+.qa .btn2:disabled{opacity:.6}
+.qa .btn2.right{opacity:1;border:2px solid var(--green);background:var(--mint)}
+.qa .btn2.wrong{opacity:1;border:2px solid var(--err);background:var(--err-bg)}
+.qwhy{margin:10px 0 0;line-height:1.5}
+.qwhy .ok,.qzres b{color:var(--green-ink)}
+.qwhy .bad{color:var(--bad-ink)}
+.qzres{min-height:1.4em;margin:14px 0 10px;line-height:1.5}
 .nav2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
-.nav2 a{border:1px solid var(--line);border-radius:12px;padding:14px;text-decoration:none;min-height:44px}
-.nav2 a small{display:block;color:var(--mute)}
+.nav2 a{display:block;border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;min-height:44px;background:var(--bg);box-shadow:var(--sh);font-weight:700;line-height:1.3}
+.nav2 a:hover{border-color:var(--green)}
+.nav2 a small{display:block;color:var(--ink2);font-weight:600;font-size:14px;margin-bottom:2px}
 .nav2 a:last-child{text-align:right}
-footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
-@media(max-width:600px){.lead{font-size:16px}.shead p{font-size:16px}}
-.anim{display:grid;gap:20px 32px;grid-template-columns:minmax(0,1fr);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,3vw,28px);margin-bottom:36px;background:var(--surf)}
+footer{color:var(--ink2);font-size:15px;line-height:1.55;border-top:1px solid var(--line);background:var(--bg)}
+footer p{margin:0 0 6px;max-width:72ch}
+footer p:last-child{margin:0}
+
+/* ---------- Ordförklaringar, uppläsning och meddelanden ---------- */
+.term{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:help;text-decoration:underline dotted var(--green);text-decoration-thickness:2px;text-underline-offset:3px;border-radius:3px}
+.term:hover,.term[aria-expanded=true]{background:var(--mint)}
+.gpop{position:absolute;z-index:2000;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-left:4px solid var(--green);border-radius:12px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.18);font-size:16px;line-height:1.5}
+.gpop p{margin:4px 0 8px}
+.say{display:inline-flex;align-items:center;gap:6px;margin-left:auto;font:inherit;font-size:14px;font-weight:600;letter-spacing:0;padding:6px 12px;min-height:40px;border-radius:99px;border:1px solid var(--line2);background:var(--bg);color:var(--ink);cursor:pointer}
+.say:hover{border-color:var(--green)}
+.say[aria-pressed=true]{background:var(--green);color:#fff;border-color:var(--green)}
+.say.sm{margin:0}
+.hb{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 16px;border-radius:10px;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.1);color:#fff;font:inherit;font-weight:700;font-size:16px;line-height:1.25;text-decoration:none;cursor:pointer;margin:0;text-align:center}
+.hb:hover{background:rgba(255,255,255,.2)}
+.hb.say[aria-pressed=true]{background:#fff;color:#11242c}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:3000;max-width:min(480px,calc(100vw - 32px));background:#11242c;color:#fff;padding:12px 16px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.3);font-size:15px;line-height:1.5}
+.warn{display:flex;gap:10px;align-items:flex-start;margin-top:12px;padding:10px 12px;border-radius:10px;background:var(--warn-bg);border:1px solid var(--warn-line);font-size:14px;line-height:1.5}
+
+/* ---------- Övningar: gemensamt ---------- */
+.anim{display:grid;gap:20px 32px;grid-template-columns:minmax(0,1fr);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,3vw,28px);margin-bottom:28px;background:var(--bg);box-shadow:var(--sh)}
 .anim>header{grid-column:1/-1}
-.anim>header p{margin:6px 0 0;color:var(--mute)}
+.anim>header h2{font-size:22px}
+.anim>header p{margin:8px 0 0;color:var(--ink2);max-width:66ch;line-height:1.55}
+.anim>header p.task{color:var(--ink);font-weight:600;font-size:17px}
 @media(min-width:760px){.anim{grid-template-columns:minmax(0,340px) minmax(0,1fr);align-items:start}}
+.kicker{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:700;color:var(--green-ink);margin:0 0 6px}
+.kicker svg{width:18px;height:18px;flex:none}
+.howlist{margin:10px 0 0;padding-left:22px;color:var(--ink2);line-height:1.55;max-width:66ch}
+.howlist li{margin-bottom:3px}
 .dial{display:block;width:100%;max-width:340px;margin:0 auto;aspect-ratio:1}
 .dial text{font:600 13px Figtree,system-ui,sans-serif;fill:var(--ink)}
-.now{text-align:center;color:var(--mute);font-size:15px;margin:6px 0 12px;min-height:1.5em;font-variant-numeric:tabular-nums}
-.btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-.btn,.btn2{font:inherit;font-weight:700;font-size:16px;min-height:46px;padding:10px 18px;border-radius:10px;cursor:pointer}
-.btn{background:var(--green);color:#fff;border:0}
-.btn2{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
-.btn:disabled,.btn2:disabled{opacity:.4;cursor:default}
+.now{text-align:center;color:var(--ink2);font-size:15px;margin:6px 0 12px;min-height:1.5em;font-variant-numeric:tabular-nums}
 .prac{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 .prac .btn{background:var(--coral)}
-.prac[hidden]{display:none}
 .ctrl{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:14px}
-.ctrl label{display:grid;gap:4px;font-size:14px;font-weight:600;flex:1 1 160px}
-.ctrl select{font:inherit;font-size:16px;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px}
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:14px}
-.seg button{font:inherit;font-weight:600;border:0;padding:10px 16px;min-height:44px;background:var(--bg);color:var(--ink);cursor:pointer}
+.ctrl label{display:grid;gap:4px;font-size:15px;font-weight:600;flex:1 1 160px}
+.ctrl select{font:inherit;font-size:16px;padding:10px;border:1px solid var(--line2);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px}
+.seg{display:inline-flex;max-width:100%;border:1px solid var(--line);border-radius:12px;background:var(--surf);padding:3px;gap:3px;margin-bottom:14px}
+.seg button{flex:1 1 auto;min-width:0;font:inherit;font-weight:600;font-size:16px;line-height:1.25;border:0;padding:10px 16px;min-height:44px;border-radius:9px;background:transparent;color:var(--ink);cursor:pointer}
+@media(max-width:480px){.seg button{padding:10px 12px}}
+.seg button:hover{background:var(--bg)}
 .seg button[aria-pressed=true]{background:var(--green);color:#fff}
-.steps{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:8px}
-.steps li{padding:8px 12px;border-radius:8px;color:var(--mute);border:1px solid transparent}
-.steps li.on{color:var(--ink);background:var(--bg);border-color:var(--green);font-weight:600}
+.modetxt{margin:-4px 0 14px;color:var(--ink2);font-size:15px;line-height:1.5;max-width:60ch}
+.bptop{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:0 24px;align-items:flex-start}
+.bptop>div:first-child{flex:1 1 300px}
+.bptop .ctrl{flex:1 1 300px}
+.steps{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:6px}
+.steps li{padding:8px 12px;border-radius:8px;color:var(--ink2);border:1px solid transparent;line-height:1.45}
+.steps li.on{color:var(--ink);background:var(--mint);border-color:var(--green);font-weight:600}
 .readrow{display:flex;gap:16px;align-items:center}
-.ear{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:1px solid var(--line);color:var(--mute);flex:none;transition:background .08s,color .08s}
+.ear{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:1px solid var(--line2);color:var(--ink2);flex:none;transition:background .08s,color .08s}
 .ear.hit{background:var(--coral);color:#fff;border-color:var(--coral)}
 .read{font-size:clamp(34px,6vw,44px);font-weight:800;letter-spacing:-.02em;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
-.readrow small{color:var(--mute);font-size:14px}
-.msg{margin:14px 0 0;min-height:1.5em}
-.msg b.ok{color:var(--green)}
+.readrow small{color:var(--ink2);font-size:14px}
+.msg{margin:14px 0 0;min-height:1.5em;line-height:1.5}
+.msg b.ok{color:var(--green-ink)}
+.msg p.good{color:var(--ink)}
+.msg p.bad{color:var(--bad-ink)}
 .hand{display:block;width:100%;max-width:300px;margin:0 auto;touch-action:none;user-select:none;-webkit-user-select:none}
 .arm{display:block;width:100%;max-width:560px;margin:0 auto;touch-action:none;user-select:none;-webkit-user-select:none}
 .rip{fill:none;stroke:var(--coral);stroke-width:4;transform-box:fill-box;transform-origin:center;animation:rip .7s ease-out forwards}
@@ -121,46 +285,45 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
 .bar i{display:block;height:100%;width:0;background:var(--green)}
 .ans{margin-top:14px;display:grid;gap:6px;font-weight:600}
 .ans div{display:flex;gap:10px}
-.ans input{width:7em;font:inherit;font-size:18px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
-.ans[hidden]{display:none}
-.fb{margin-top:16px}
-.pts li.no::before{background:light-dark(#fde3dc,#3a1a12) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 7l10 10M17 7L7 17' fill='none' stroke='%23c2361f' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") center/12px no-repeat}
+.ans input{width:7em;font:inherit;font-size:18px;padding:8px 12px;border:1px solid var(--line2);border-radius:8px;background:var(--bg);color:var(--ink)}
 .bulb{width:96px;height:96px;border-radius:50% 50% 46% 46%;border:0;background:#2b3440;color:#fff;font:inherit;font-weight:700;font-size:16px;cursor:pointer;flex:none;touch-action:manipulation;transition:transform .08s}
 .bulb.sq{transform:scale(.88,.8)}
 .self{display:flex;gap:18px;align-items:center;margin-bottom:6px}
-.self[hidden]{display:none}
 .valve{flex:1;display:grid;gap:4px;font-size:15px}
 .valve input{width:100%;height:44px;accent-color:var(--green)}
-.vlbl{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
+.vlbl{display:flex;justify-content:space-between;font-size:13px;color:var(--ink2)}
 .cuffs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.cuffbtn{display:grid;gap:2px;padding:12px 8px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;cursor:pointer;min-height:64px;text-align:center}
-.cuffbtn b{color:var(--cc)}
-.cuffbtn span{font-size:14px;color:var(--mute);white-space:nowrap}
-.cuffbtn.sel{border-color:var(--cc)}
+.cuffbtn{display:grid;gap:2px;justify-items:center;padding:10px 4px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;cursor:pointer;min-height:64px;text-align:center;line-height:1.25}
+.cuffbtn::before{content:"";width:56%;height:6px;border-radius:3px;background:var(--cc);margin-bottom:4px}
+.cuffbtn b{font-size:16px}
+.cuffbtn span{font-size:14px;color:var(--ink2);white-space:nowrap}
+.cuffbtn.sel{border-color:var(--green);box-shadow:0 0 0 3px var(--mint)}
 .cuffbtn:disabled{cursor:default;opacity:.55}
 .cuffbtn.sel:disabled{opacity:1}
+@media(max-width:420px){.cuffbtn b{font-size:15px}}
 .scene{display:block;width:100%;max-width:340px;margin:0 auto;user-select:none;-webkit-user-select:none}
 .scene.tap{cursor:crosshair;outline:3px dashed var(--coral);outline-offset:4px;border-radius:12px}
 .remiss{margin:12px auto 0;max-width:340px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:15px}
 .tray{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.tray button{font:inherit;font-size:15px;font-weight:600;padding:10px 14px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.tray button{font:inherit;font-size:15px;font-weight:600;padding:10px 14px;min-height:44px;border-radius:10px;border:1px solid var(--line2);background:var(--bg);color:var(--ink);cursor:pointer}
 .tray button:hover{border-color:var(--green)}
+.tray button[aria-pressed=true]{border-color:var(--coral);box-shadow:0 0 0 3px var(--err-bg)}
 .tubes button{display:inline-flex;align-items:center;gap:8px}
 .tubes i{width:12px;height:24px;border-radius:3px 3px 6px 6px;background:var(--tc);border:1px solid #555}
-.msg p.good{color:var(--ink)}
-.msg p.bad{color:light-dark(#9c2a14,#ff9c84)}
-.log{margin:16px 0 0;padding-left:22px;color:var(--mute);font-size:15px}
+.log{margin:16px 0 0;padding-left:22px;color:var(--ink2);font-size:15px}
 .log li{margin-bottom:2px}
+
+/* ---------- Venprov ---------- */
 .anim.v2{grid-template-columns:minmax(0,1fr)}
 @media(min-width:900px){.anim.v2{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start}.anim.v2 .vtop{top:16px}}
-.vtop{position:sticky;top:env(safe-area-inset-top,0px);z-index:3;background:var(--surf);padding-block:6px}
-.v2 .scene{max-width:560px;border-radius:10px}
+.vtop{position:sticky;top:env(safe-area-inset-top,0px);z-index:3;background:var(--bg);padding-block:6px}
+.v2.nosticky .vtop{position:static}
+.v2 .scene{display:block;width:100%;max-width:560px;border-radius:10px}
 .pat{display:flex;gap:12px;align-items:center;margin-bottom:10px}
-.pat .av{width:44px;height:44px;border-radius:50%;background:var(--mint);display:grid;place-items:center;font-weight:800;color:var(--green);flex:none}
 .bubble{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:16px}
 .vh{font-size:16px;margin:18px 0 8px}
-.sheet[hidden],.vh[hidden]{display:none}
-.sheet{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px;background:light-dark(#e6eaee,#1c2a25);padding:10px;border-radius:8px}
+.sheet{display:flex;overflow-x:auto;gap:10px;scroll-snap-type:x proximity;background:var(--sheet-bg);padding:10px;border-radius:8px}
+.sheet .lab{flex:0 0 118px;scroll-snap-align:start}
 .lab{background:#fff;color:#111;border-radius:4px;padding:5px 6px 4px;font:12px/1.2 Arial,Helvetica,sans-serif;display:grid;grid-template-rows:auto 1fr auto;gap:3px;height:184px;box-shadow:0 1px 2px rgba(0,0,0,.3);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
 .lab .lh{display:grid;gap:1px;text-align:right}
 .lab .lh .bc{width:100%;height:12px;fill:#111}
@@ -172,36 +335,31 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
 .lab .lv b{font-size:12.5px;font-weight:700;letter-spacing:.02em}
 .lab .lv small{font-size:9px;margin-top:auto}
 .lab .lf{font-size:8px;border-top:1px solid #111;padding-top:1px;white-space:nowrap;overflow:hidden}
-.lab.used{background:transparent;border:1px dashed light-dark(#b9c2ca,#3a4a44);box-shadow:none;cursor:default}
-.rack{display:flex;gap:6px;flex-wrap:wrap}
+.lab.used{background:transparent;border:1px dashed var(--used-line);box-shadow:none;cursor:default}
+.rack{display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:6px}
 .tube{display:grid;justify-items:center;gap:2px;width:58px;padding:4px 0;border-radius:8px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
 .tube .tl{position:absolute;left:2px;right:0;top:4px;bottom:10px;background:#fff;color:#111;font:6.5px/1.1 Arial,sans-serif;padding:1px;writing-mode:vertical-rl;transform:rotate(180deg);overflow:hidden;white-space:nowrap}
 .tube .tl b{font-size:7.5px}
-.tube small{font-size:12px;color:var(--mute)}
-.tray2{display:flex;flex-wrap:wrap;gap:8px}
-.it{padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:600;font-size:15px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;min-height:44px;display:flex;align-items:center}
-.it.clk{cursor:pointer;border-style:dashed}
-.drops{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
-.dz{border:2px dashed var(--line);border-radius:12px;padding:8px;text-align:center;font-weight:600;color:var(--mute)}
-.ghost{position:fixed;z-index:1000;pointer-events:none;opacity:.92;transform:scale(1.05);box-shadow:0 6px 16px rgba(0,0,0,.25);margin:0}
-#vId[hidden],#vAsk[hidden],#vCmp[hidden]{display:none}
-.it.pic{flex-direction:column;justify-content:flex-start;gap:4px;width:96px;padding:6px;background:#fff;color:#111;font-size:13px;text-align:center;line-height:1.2}
-.it.pic img{width:80px;height:80px;object-fit:contain;pointer-events:none}
-.dz{display:flex;align-items:center;justify-content:center;gap:8px;background:#fff;color:#333;min-height:48px}
-.dz img{width:40px;height:40px;object-fit:contain;pointer-events:none}
-.note2{margin:-4px 0 8px;font-size:14px;color:var(--mute)}
+.tube small{font-size:12px;color:var(--ink2)}
 .tube .tim{position:relative;height:138px;width:51px;background:#fff;border-radius:8px;padding:4px 5px;box-sizing:border-box}
 .tube .tim img{height:130px;width:auto;display:block;pointer-events:none}
 .tube .tim .tl{left:24%;right:26%;top:29%;bottom:26%;font-size:6px}
 .tube .tim .blood{position:absolute;left:27%;right:29%;top:76%;bottom:7%;background:#9b1118;border-radius:0 0 40% 40%/0 0 60% 60%;opacity:.9}
-.rack{display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:6px}
-.v2.nosticky .vtop{position:static}
-.sheet{display:flex!important;overflow-x:auto;gap:10px;scroll-snap-type:x proximity}
-.sheet[hidden]{display:none!important}
-/* Venprov: ett steg i taget */
+.tray2{display:flex;flex-wrap:wrap;gap:8px}
+.it{padding:10px 14px;border-radius:10px;border:1px solid var(--line2);background:var(--bg);color:var(--ink);font-weight:600;font-size:15px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;min-height:44px;display:flex;align-items:center}
+.it.clk{cursor:pointer;border-style:dashed}
+.it.pic{flex-direction:column;justify-content:flex-start;gap:4px;width:96px;padding:6px;background:#fff;color:#111;font-size:13px;text-align:center;line-height:1.2}
+.it.pic img{width:80px;height:80px;object-fit:contain;pointer-events:none}
+.drops{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+.dz{display:flex;align-items:center;justify-content:center;gap:8px;border:2px dashed var(--line2);border-radius:12px;padding:8px;text-align:center;font-weight:600;background:#fff;color:#333;min-height:48px}
+.dz img{width:40px;height:40px;object-fit:contain;pointer-events:none}
+.dzi{display:grid;place-items:center;width:40px;height:40px;color:#0a6670}
+.dzi svg{width:30px;height:30px}
+.ghost{position:fixed;z-index:1000;pointer-events:none;opacity:.92;transform:scale(1.05);box-shadow:0 6px 16px rgba(0,0,0,.25);margin:0}
+.note2{margin:-4px 0 8px;font-size:14px;color:var(--ink2)}
 .vmodes{margin:14px 0 0;flex-wrap:wrap}
 .vmodes button{padding:10px 14px}
-.vmt{font-size:15px;color:var(--mute);margin:8px 0 0!important}
+.vmt{font-size:15px;color:var(--ink2);margin:8px 0 0!important}
 .vtl{display:flex;gap:5px;margin:0 0 10px}
 .vg{flex:1 1 0;min-width:0;display:grid;gap:5px}
 .vgn{font-size:clamp(11px,3vw,12.5px);font-weight:700;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:3px;letter-spacing:.01em}
@@ -210,37 +368,35 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
 .vds{display:flex;gap:2px}
 .vds i{flex:1;height:5px;border-radius:3px;background:var(--line);transition:background .35s}
 .vds i.d{background:var(--green)}
-.vds i.c{background:light-dark(#8cc9b0,#2f7a60);animation:vpulse 1.8s ease-in-out infinite}
-.vds i.f.d{background:light-dark(#d9a441,#c98f2a)}
+.vds i.c{background:var(--cur);animation:vpulse 1.8s ease-in-out infinite}
+.vds i.f.d{background:var(--amber)}
 @keyframes vpulse{50%{opacity:.45}}
 .vcard{margin-top:10px;background:var(--bg);border:1px solid var(--line);border-left:4px solid var(--green);border-radius:12px;padding:12px 14px}
-.vcard small{display:block;color:var(--mute);font-size:13px;font-weight:600;letter-spacing:.02em}
+.vcard small{display:block;color:var(--ink2);font-size:13px;font-weight:600;letter-spacing:.02em}
 .vq{font-weight:700;font-size:19px;line-height:1.35;margin-top:2px}
 .vcard.in{animation:vin .35s ease-out}
 @keyframes vin{from{opacity:0;transform:translateY(6px)}}
 .vhint{margin:8px 0 0;font-size:15px}
-.vhelp{margin-top:8px;font:inherit;font-size:15px;font-weight:600;color:var(--green);background:none;border:1px solid var(--line);border-radius:999px;padding:6px 14px;min-height:36px;cursor:pointer}
+.vhelp{margin-top:8px;font:inherit;font-size:15px;font-weight:600;color:var(--green-ink);background:none;border:1px solid var(--line2);border-radius:999px;padding:6px 14px;min-height:40px;cursor:pointer}
 .v2 .msg{margin-top:8px;min-height:0}
 .v2 .msg p{margin:0;display:flex;gap:8px;align-items:flex-start;padding:10px 12px;border-radius:10px;font-size:15.5px;animation:vin .25s ease-out}
 .v2 .msg p svg{flex:none;margin-top:2px;color:var(--green)}
 .v2 .msg p.good{background:var(--mint)}
-.v2 .msg p.bad{background:light-dark(#fdf0e6,#3a2418);color:var(--ink);border-left:3px solid light-dark(#d9a441,#c98f2a)}
-.v2 .scene{display:block;width:100%}
+.v2 .msg p.bad{background:var(--bad-bg);color:var(--ink);border-left:3px solid var(--amber)}
 .cuez{fill:none;stroke:#fff;stroke-width:3;stroke-dasharray:7 5;animation:vcue 1.6s ease-in-out infinite;filter:drop-shadow(0 0 2px rgba(0,0,0,.7))}
 @keyframes vcue{50%{opacity:.35}}
 .v2 .cue{outline:3px solid var(--green);outline-offset:2px;animation:vcue2 1.6s ease-in-out infinite}
 @keyframes vcue2{50%{outline-color:transparent}}
 .v2 .sel{outline:3px solid var(--coral);outline-offset:2px}
-#vMat[hidden],#vId[hidden],#vShW[hidden],#vRackW[hidden],#vTabW[hidden],#vTrayW[hidden],#vSum[hidden],#vNewW[hidden],.vhint[hidden],.vhelp[hidden]{display:none}
 .vsh{margin:0 0 12px}
 .vsum{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:4px}
 .vsum li{display:flex;gap:10px;align-items:flex-start;padding:6px 8px;border-radius:8px;font-size:15px}
-.vsum li small{display:block;color:var(--mute);font-size:14px;margin-top:2px}
+.vsum li small{display:block;color:var(--ink2);font-size:14px;margin-top:2px}
 .vsi{width:22px;height:22px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:800;font-size:13px;background:var(--line)}
 .vsum li.d .vsi{background:var(--mint);color:var(--green)}
 .vsum li.d .vsi svg{width:14px;height:14px}
-.vsum li.f{background:light-dark(#fdf0e6,#3a2418)}
-.vsum li.f .vsi{background:light-dark(#d9a441,#c98f2a);color:#fff}
+.vsum li.f{background:var(--bad-bg)}
+.vsum li.f .vsi{background:var(--amber);color:#fff}
 .vsum li.n{color:var(--mute)}
 .vscw{position:relative}
 .stimer{position:absolute;top:8px;right:8px;display:grid;grid-template-columns:auto auto;align-items:baseline;gap:0 8px;background:rgba(255,255,255,.94);color:#10201a;border-radius:10px;padding:6px 10px 7px;box-shadow:0 1px 4px rgba(0,0,0,.25);min-width:118px;font-variant-numeric:tabular-nums}
@@ -258,87 +414,41 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
 .pk img{width:72px;height:72px;object-fit:contain;pointer-events:none}
 .pk.tx{justify-content:center;min-height:104px}
 .pk.pt img{width:auto;height:84px}
-.pk.on{border-color:var(--green);background:light-dark(#eef8f3,#eef8f3)}
+.pk.on{border-color:var(--green);background:#eef8f3}
 .pk.on::after{content:"✓";position:absolute;top:4px;right:6px;width:20px;height:20px;border-radius:50%;background:var(--green);color:#fff;font-size:12px;display:grid;place-items:center}
+.rtab{margin-top:14px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg)}
+.rtab summary{font-weight:700;cursor:pointer;min-height:32px}
+.rtab table{width:100%;border-collapse:collapse;font-size:14px}
+.rtab th,.rtab td{text-align:left;padding:6px 6px;border-top:1px solid var(--line);vertical-align:top}
+.rtab th{font-size:13px;color:var(--ink2)}
+.rtab small{color:var(--ink2)}
+.tk{display:inline-flex;align-items:center;gap:5px;font-weight:600;white-space:nowrap}
+.tk i{width:10px;height:18px;border-radius:2px 2px 5px 5px;background:var(--tc);border:1px solid #555}
 @media(max-width:420px){.vgn svg{display:none}.v2 .dz{min-height:40px;padding:4px 8px;font-size:15px}.v2 .dz img,.v2 .dz .dzi svg{width:28px;height:28px}.vq{font-size:17.5px}}
-@media(prefers-reduced-motion:reduce){.vcard.in,.v2 .msg p,.cuez,.v2 .cue,.vds i.c{animation:none}}
-.sheet .lab{flex:0 0 118px;scroll-snap-align:start}
-/* ---- Designlyft v2: klinisk, ljus, kort-baserad ---- */
-:root{--page:light-dark(#f2f6f8,#0b1215);--bg:light-dark(#ffffff,#121c20);--ink:light-dark(#0f222b,#e4eef2);--mute:light-dark(#566872,#9fb2ba);--line:light-dark(#dce5ea,#24333a);--surf:light-dark(#f4f8fa,#17242a);--green:light-dark(#0a6670,#16838d);--mint:light-dark(#dcf0f0,#173238);--coral:light-dark(#d9573a,#ff7f5f);--t1:#2f6db3;--t2:#c2453b;--t3:#b07614;--sh:0 1px 2px rgba(15,34,43,.05),0 6px 20px rgba(15,34,43,.06)}
-body{background:var(--page)}
-.hero,.shead{position:relative;overflow:hidden}
-.hero{background:linear-gradient(135deg,#08525b 0%,#0a6670 55%,#0f7c84 100%)}
-.hero::before,.shead::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:22px 22px;pointer-events:none}
-.ecg{position:absolute;left:0;right:0;bottom:8px;width:100%;height:70px;pointer-events:none;opacity:.35}
-.ecg path{fill:none;stroke:#bff3ec;stroke-width:2;stroke-linejoin:round;stroke-dasharray:1400;stroke-dashoffset:1400;animation:ecg 3.2s ease-out .3s forwards}
-@keyframes ecg{to{stroke-dashoffset:0}}
-.hero .wrap,.shead .wrap{position:relative}
-.hero{padding-bottom:clamp(56px,8vw,88px)}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#bfe9e4;margin-bottom:10px}
-.eyebrow i{width:8px;height:8px;border-radius:50%;background:#5ee0c9;box-shadow:0 0 0 4px rgba(94,224,201,.2)}
-.search{box-shadow:0 8px 24px rgba(0,0,0,.15)}
-.tab{background:rgba(255,255,255,.1)!important;border:1px solid rgba(255,255,255,.18);border-left:5px solid var(--tc);border-radius:12px;backdrop-filter:blur(4px);transition:background .15s,transform .15s}
-.tab:hover{background:rgba(255,255,255,.18)!important;transform:translateX(-3px)}
-.tab[aria-pressed=true]{background:#fff!important;color:#0f222b;outline:0}
-.tab[aria-pressed=true] small{opacity:.7}
-.tab b{font-size:15px;min-width:32px;height:32px;border-radius:99px;display:grid;place-items:center;background:rgba(255,255,255,.16)}
-.tab[aria-pressed=true] b{background:var(--tc);color:#fff}
-.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin:calc(-1*clamp(40px,6vw,64px)) 0 28px;position:relative}
-.feat{display:flex;gap:12px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--sh)}
-.feat .fi{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:var(--mint);color:var(--green);flex:none}
-.feat b{display:block;font-size:16px}.feat span{font-size:14px;color:var(--mute)}
-.draftnote{background:light-dark(#fff8ec,#241d10);border-radius:12px}
-.card{background:var(--bg);box-shadow:var(--sh);border-radius:16px;grid-template-columns:48px minmax(0,1fr);padding:20px;position:relative}
-.card:hover,.card:focus-visible{border-color:color-mix(in srgb,var(--tc) 55%,transparent);transform:translateY(-3px);box-shadow:0 2px 4px rgba(15,34,43,.06),0 14px 30px rgba(15,34,43,.1)}
-.card .ic{width:48px;height:48px;border-radius:12px;background:color-mix(in srgb,var(--tc) 13%,var(--bg))!important;color:var(--tc)}
-.card h3{font-size:19px}
-.card .foot{display:flex;gap:8px;align-items:center;margin-top:12px;font-size:13px;font-weight:600;color:var(--mute)}
-.card .foot .ex{color:var(--green);background:var(--mint);padding:2px 9px;border-radius:99px}
-.card .foot .go{margin-left:auto;color:var(--tc)}
-.shead{background:linear-gradient(135deg,color-mix(in srgb,var(--tc) 82%,#000) 0%,var(--tc) 100%)!important;padding-bottom:clamp(28px,4vw,44px)}
-.shead .big{border-radius:24px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22)}
-.vhb{box-shadow:0 6px 18px rgba(0,0,0,.15)}
-.cols>div>.sec{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,26px);box-shadow:var(--sh);margin-bottom:20px}
-.sec h2{font-size:20px;display:flex;align-items:center;gap:10px}
-.sec h2::before{content:"";width:4px;height:20px;border-radius:2px;background:var(--tc,var(--green))}
-.anim{background:var(--bg);box-shadow:var(--sh);border-radius:18px}
-.anim>header h2{font-size:22px}
-.vtop{background:var(--bg)}
-.story{background:var(--surf);border:1px solid var(--line)}
-.btn{background:var(--green);box-shadow:0 2px 6px rgba(10,102,112,.25)}
-.btn:hover{filter:brightness(1.08)}
-.btn2:hover{border-color:var(--green)}
-.seg{background:var(--surf);padding:3px;border-radius:12px;gap:3px}
-.seg button{border-radius:9px;background:transparent}
-.nav2 a{background:var(--bg);box-shadow:var(--sh)}
-footer{background:var(--bg)}
-/* KAD-påse */
-.kad{display:grid;gap:18px 32px;grid-template-columns:minmax(0,1fr)}
+
+/* ---------- KAD-påse ---------- */
+.kad{display:grid;gap:18px 32px;grid-template-columns:minmax(0,1fr);grid-column:1/-1}
 @media(min-width:760px){.kad{grid-template-columns:minmax(0,300px) minmax(0,1fr);align-items:start}}
 .bag{display:block;width:100%;max-width:300px;margin:0 auto}
 .bag text{font:600 11px Figtree,system-ui,sans-serif;fill:#3d4f58}
-.swg{font-size:14px;font-weight:700;margin:14px 0 6px;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+.swg{font-size:15px;font-weight:700;margin:16px 0 8px;color:var(--ink2)}
 .sws{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}
 .sw{display:grid;gap:4px;justify-items:start;padding:8px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit;font-size:13px;text-align:left;cursor:pointer;min-height:44px;line-height:1.2}
 .sw i{width:100%;height:22px;border-radius:6px;background:var(--sc);border:1px solid rgba(0,0,0,.12)}
 .sw b{font-size:14px}
-.sw[aria-pressed=true]{border-color:var(--green);box-shadow:0 0 0 3px color-mix(in srgb,var(--green) 20%,transparent)}
-.obs{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--surf);border:1px solid var(--line);min-height:3em}
-.warn{display:flex;gap:10px;align-items:flex-start;margin-top:12px;padding:10px 12px;border-radius:10px;background:light-dark(#fff4e5,#2b2210);border:1px solid light-dark(#f0c98a,#5a4520);font-size:14px}
-.ksteps{list-style:none;padding:0;margin:0 0 12px;display:grid;gap:6px}
-.ksteps li{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:10px;border:1px solid var(--line);color:var(--mute);font-size:15px}
-.ksteps li.done{color:var(--ink);border-color:color-mix(in srgb,var(--green) 40%,transparent);background:var(--mint)}
-.ksteps li.done::before{content:"✓";font-weight:800;color:var(--green)}
-.kread{font-size:15px;text-align:center;color:var(--mute);margin:6px 0 10px;font-variant-numeric:tabular-nums;min-height:1.4em}
+.sw[aria-pressed=true]{border-color:var(--green);box-shadow:0 0 0 3px var(--mint)}
+.obs{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--surf);border:1px solid var(--line);min-height:3em;line-height:1.5}
+.ksteps{list-style:none;padding:0;margin:0 0 12px;display:grid;gap:4px}
+.ksteps li{display:flex;gap:10px;align-items:flex-start;padding:7px 10px;border-radius:10px;color:var(--ink2);font-size:15px;line-height:1.4}
+.ksteps li::before{content:"";flex:none;width:20px;height:20px;margin-top:0;border-radius:50%;border:2px solid var(--line2)}
+.ksteps li.done{color:var(--ink);background:var(--mint)}
+.ksteps li.done::before{border-color:var(--green);background:var(--green) var(--ic-okw) center/13px no-repeat}
+.kread{font-size:15px;text-align:center;color:var(--ink2);margin:6px 0 10px;font-variant-numeric:tabular-nums;min-height:1.4em}
 .gq{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin-top:8px}
 .kad .stream{stroke-dasharray:6 6;animation:flow .4s linear infinite}
 @keyframes flow{to{stroke-dashoffset:-12}}
-.draftnote .badge,.warn .badge{flex:none}
-.kad{grid-column:1/-1}
-.ksteps li{align-items:flex-start}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-@media(prefers-reduced-motion:reduce){.ecg path,.kad .stream{animation:none;stroke-dashoffset:0}}
-/* NEWS2-övning */
+
+/* ---------- NEWS2 ---------- */
 .news{display:grid;gap:18px 32px;grid-template-columns:minmax(0,1fr);grid-column:1/-1}
 @media(min-width:860px){.news{grid-template-columns:minmax(0,360px) minmax(0,1fr);align-items:start}}
 .pscene{display:block;width:100%;max-width:360px;margin:0 auto;user-select:none;-webkit-user-select:none;touch-action:manipulation}
@@ -352,94 +462,51 @@ footer{background:var(--bg)}
 .mon b{display:block;font-size:26px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
 .mon .ms{color:#5fd7ff}.mon .mh{color:#6ef08b}.mon .mb{color:#f2f5f7}.mon .mt{color:#ffd35c}
 .mon button{font:inherit;font-size:13px;font-weight:700;border:0;border-radius:6px;padding:6px 10px;min-height:32px;background:#16838d;color:#fff;cursor:pointer}
-.mon [hidden]{display:none}
-.nst{margin-top:12px;padding:14px;border-radius:12px;background:var(--surf);border:1px solid var(--line)}
+.nst{margin-top:12px;padding:14px;border-radius:12px;background:var(--surf);border:1px solid var(--line);line-height:1.5}
 .nst:empty{display:none}
 .nst p{margin:0 0 8px}
 .nst .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.nst input{width:6em;font:inherit;font-size:18px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.nst input{width:6em;font:inherit;font-size:18px;padding:8px 10px;border:1px solid var(--line2);border-radius:8px;background:var(--bg);color:var(--ink)}
 .nst .nsay{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:8px 0}
 .acv{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:8px}
-.acv button,.nst .opt{font:inherit;text-align:left;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;min-height:44px}
+.acv button,.nst .opt{font:inherit;text-align:left;padding:8px 12px;border-radius:10px;border:1px solid var(--line2);background:var(--bg);color:var(--ink);cursor:pointer;min-height:44px}
 .acv button b{display:block}
-.acv button span{font-size:13px;color:var(--mute)}
-.tray button[aria-pressed=true]{border-color:var(--coral);box-shadow:0 0 0 3px color-mix(in srgb,var(--coral) 25%,transparent)}
+.acv button span{font-size:13px;color:var(--ink2)}
+.nh{font-size:17px;margin:0 0 8px}
 .prot{grid-column:1/-1;border-top:1px solid var(--line);padding-top:18px}
 .prot table{width:100%;border-collapse:collapse;font-size:15px}
 .prot th,.prot td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
 .prot td.v{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
 .pp{display:inline-flex;gap:4px}
-.pp button{font:inherit;font-weight:700;width:40px;height:40px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.pp button{font:inherit;font-weight:700;width:40px;height:40px;border-radius:8px;border:1px solid var(--line2);background:var(--bg);color:var(--ink);cursor:pointer}
 .pp button[aria-pressed=true]{background:var(--green);color:#fff;border-color:var(--green)}
+@media(max-width:560px){.prot table,.prot tbody{display:block}.prot thead{display:none}.prot tbody tr{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 12px;padding:10px 0;border-bottom:1px solid var(--line)}.prot tbody td{border:0;padding:0}.prot td.v{justify-self:end}.prot tbody td:last-child{grid-column:1/-1}.pp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%}.pp button{width:auto;height:44px}}
 .tot{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin:14px 0}
-.tot input{width:5em;font:inherit;font-size:20px;font-weight:800;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.tot input{width:5em;font:inherit;font-size:20px;font-weight:800;padding:6px 10px;border:1px solid var(--line2);border-radius:8px;background:var(--bg);color:var(--ink)}
 .risk{display:grid;gap:6px;margin:8px 0 14px}
 .risk label{display:flex;gap:10px;align-items:center;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);cursor:pointer;min-height:44px}
-.risk input{width:20px;height:20px;accent-color:var(--green)}
+.risk input{flex:none;width:20px;height:20px;margin:0;accent-color:var(--green)}
 .ntab{overflow-x:auto;margin-top:10px}
 .ntab table{border-collapse:collapse;font-size:13px;min-width:620px}
 .ntab th,.ntab td{border:1px solid var(--line);padding:6px;text-align:center}
 .ntab td:first-child{text-align:left;font-weight:600}
-.ntab .p3{background:light-dark(#f6c9c2,#5a1f18)}.ntab .p2{background:light-dark(#fbd9b0,#5a3a12)}.ntab .p1{background:light-dark(#fdf0b5,#4a4212)}
-.prot details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.ntab .p3{background:var(--p3)}.ntab .p2{background:var(--p2)}.ntab .p1{background:var(--p1)}
+.prot details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;gap:8px;list-style:none}
+.prot details summary::-webkit-details-marker{display:none}
+.prot details summary::before{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .15s;margin:0 4px 0 2px}
+.prot details[open] summary::before{transform:rotate(45deg)}
 .lvl{margin-top:12px;padding:12px 14px;border-radius:12px;border-left:6px solid var(--lc);background:var(--surf)}
-/* ---- Lättläst och pedagogik ---- */
-.term{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:help;text-decoration:underline dotted color-mix(in srgb,var(--tc,var(--green)) 85%,var(--ink));text-decoration-thickness:2px;text-underline-offset:3px;border-radius:3px}
-.term:hover,.term[aria-expanded=true]{background:color-mix(in srgb,var(--tc,var(--green)) 14%,transparent)}
-.term:focus-visible{outline:2px solid var(--green);outline-offset:2px}
-.gpop{position:absolute;z-index:2000;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-left:4px solid var(--green);border-radius:12px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.18);font-size:16px}
-.gpop p{margin:4px 0 8px}
-.say{display:inline-flex;align-items:center;gap:6px;margin-left:auto;font:inherit;font-size:14px;font-weight:600;letter-spacing:0;padding:6px 12px;min-height:36px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
-.say:hover{border-color:var(--green)}
-.say[aria-pressed=true]{background:var(--green);color:#fff;border-color:var(--green)}
-.say.sm{margin:0}
-.hbtns{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:20px}
-.hbtns .vhb{margin-top:0}
-.hb{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 16px;border-radius:10px;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.12);color:#fff;font:inherit;font-weight:700;font-size:16px;text-decoration:none;cursor:pointer;margin:0}
-.hb:hover{background:rgba(255,255,255,.22)}
-.hb.say[aria-pressed=true]{background:#fff;color:#0f222b}
-.tip{margin:12px 0 0;font-size:14px;color:var(--mute)}
-.tip .term{cursor:default}
-.mistakes{border-left:4px solid light-dark(#e2552f,#ff8a6a)!important}
-.mistakes h2::before{background:light-dark(#c2361f,#ff8a6a)!important}
-.words{margin:0;display:grid;gap:10px}
-.words div{display:grid;gap:2px;padding-bottom:10px;border-bottom:1px solid var(--line)}
-.words div:last-child{border:0;padding:0}
-.words dt{font-weight:700}
-.words dd{margin:0;color:var(--mute)}
-.qz{list-style:none;padding:0;margin:0;display:grid;gap:14px;counter-reset:z}
-.qz li{border:1px solid var(--line);border-radius:12px;padding:14px 16px;counter-increment:z}
-.qq{margin:0 0 10px;font-weight:700}
-.qq::before{content:counter(z) ". "}
-.qa{display:grid;gap:8px}
-.qa .btn2{text-align:left;font-weight:600}
-.qa .btn2:disabled{opacity:.6}
-.qa .btn2.right{opacity:1;border:2px solid var(--green);background:var(--mint)}
-.qa .btn2.wrong{opacity:1;border:2px solid light-dark(#c2361f,#ff8a6a);background:light-dark(#fde3dc,#3a1a12)}
-.qwhy{margin:10px 0 0}
-.qwhy .ok,.qzres b{color:var(--green)}
-.qwhy .bad{color:light-dark(#9c2a14,#ff9c84)}
-.qzres{min-height:1.4em}
-.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:3000;max-width:min(480px,calc(100vw - 32px));background:#0f222b;color:#fff;padding:12px 16px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.3);font-size:15px}
-.dzi{display:grid;place-items:center;width:40px;height:40px;color:#0a6670}
-.dzi svg{width:30px;height:30px}
-.rtab{margin-top:14px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg)}
-.rtab summary{font-weight:700;cursor:pointer;min-height:32px}
-.rtab table{width:100%;border-collapse:collapse;font-size:14px}
-.rtab th,.rtab td{text-align:left;padding:6px 6px;border-top:1px solid var(--line);vertical-align:top}
-.rtab th{font-size:13px;color:var(--mute)}
-.rtab small{color:var(--mute)}
-.tk{display:inline-flex;align-items:center;gap:5px;font-weight:600;white-space:nowrap}
-.tk i{width:10px;height:18px;border-radius:2px 2px 5px 5px;background:var(--tc);border:1px solid #555}
-/* Checklista för handledare */
+
+/* ---------- Checklista för handledare ---------- */
+.paper{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,4vw,40px);box-shadow:var(--sh)}
 .cl h1{font-size:clamp(28px,4vw,40px);margin-bottom:8px}
-.clk{margin:0 0 6px;font-size:14px;color:var(--mute);font-weight:600}
-.cli{margin:0 0 18px;max-width:40em}
+.clk{margin:0 0 6px;font-size:14px;color:var(--ink2);font-weight:600}
+.cli{margin:0 0 18px;max-width:40em;line-height:1.5}
 .clf{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px 24px;margin-bottom:18px}
-.clf label{display:grid;gap:2px;font-size:13px;font-weight:600;color:var(--mute)}
+.clf label{display:grid;gap:2px;font-size:13px;font-weight:600;color:var(--ink2)}
 .clf label span{display:block;border-bottom:1px solid var(--ink);height:28px}
-.clt{width:100%;border-collapse:collapse;background:var(--bg);font-size:15px}
-.clt th,.clt td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.clt{width:100%;border-collapse:collapse;background:var(--bg);font-size:15px;line-height:1.45}
+.clt th,.clt td{border:1px solid var(--line2);padding:8px 10px;text-align:left;vertical-align:top}
 .clt th{background:var(--surf);font-size:13px}
 .clt td:first-child,.clt th:first-child{width:2.5em;text-align:center}
 .clt td:nth-child(3),.clt td:nth-child(4){width:4.8em;text-align:center}
@@ -449,49 +516,79 @@ footer{background:var(--bg)}
 .clo{display:grid;gap:0;margin:20px 0}
 .clo span{display:block;border-bottom:1px solid var(--ink);height:30px}
 .sig{margin-top:10px}
-.src{font-size:13px;color:var(--mute);margin-top:18px;max-width:60em}
+.src{font-size:13px;color:var(--ink2);margin-top:18px;max-width:60em}
 body.clpage footer{display:none}
+@media screen and (max-width:640px){.clt th:last-child,.clt td.cm{display:none}}
+
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.ecg path,.kad .stream{animation:none;stroke-dashoffset:0}.vcard.in,.v2 .msg p,.cuez,.v2 .cue,.vds i.c{animation:none}}
 @media print{
   @page{margin:14mm}
   :root{color-scheme:light}
   body{background:#fff!important;color:#000;font-size:12pt}
-  .noprint,footer,.gpop,.toast{display:none!important}
+  .noprint,footer,.gpop,.toast,.skip{display:none!important}
   .cl{padding:0!important}
-  .clt{font-size:11pt}
+  .paper{border:0;box-shadow:none;padding:0;border-radius:0;background:#fff}
+  .clt{font-size:11pt;background:#fff}
   .clt th,.clt td{border-color:#888;padding:6px 8px}
+  .clt th{background:#f2f2f2}
   .clt tr{break-inside:avoid}
+  .clf label,.clk,.src{color:#000}
   .clf label span,.clo span{border-color:#000}
   .src a{color:#000}
+  .cl h1{font-size:22pt;margin-bottom:4pt}
+  .cli{margin-bottom:10pt}
+  .clf{grid-template-columns:repeat(4,minmax(0,1fr));gap:8pt 16pt;margin-bottom:12pt}
+  .clt{font-size:10.5pt;line-height:1.35}
+  .clt td.cm{width:24%}
+  .clt th,.clt td{padding:4px 6px}
+  .clt th{white-space:nowrap}
+  .clf.sig{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .src{font-size:9pt;margin-top:10pt}
+  .pts li::before{content:"\2713";background:none!important;border:1px solid #888;font-size:12px;line-height:20px;text-align:center}
+  .pts li.no::before{content:"\00d7"}
+  .clt input{width:14px;height:14px;margin:0}
+  .clo{margin:12pt 0}
+  .clo span{height:24px}
+  .hero,.shead{background:none!important;color:#000!important;margin:0!important;padding:0 0 10pt!important}
+  .hero::before,.shead::before,.ecg,.shead .big,.hbtns,.toc,.say,.exw,.nav2,.tabs,.search{display:none!important}
+  .shead *{color:#000!important}
+  .shead .tchip{background:none!important;border-color:#888!important}
+  .sec,.card{box-shadow:none!important;border-color:#bbb!important;break-inside:avoid}
+  .term{color:inherit!important}
 }
 </style>
 </head>
 <body>
-
+<a class="skip" href="#" data-goto="main">Hoppa till innehållet</a>
 <div id="app"></div>
-<footer class="band"><div class="wrap">Färdighetsguiden, prototyp (arbetsnamn). Allt innehåll är utkast som ska granskas av lärare. Följ alltid aktuella rutiner i Vårdhandboken och på arbetsplatsen. <span id="offl"></span></div></footer>
+<footer class="band"><div class="wrap"><p><b>Färdighetsguiden</b> är en prototyp (arbetsnamn). Allt innehåll är utkast som ska granskas av lärare.</p><p>Följ alltid aktuella rutiner i Vårdhandboken och på din arbetsplats. <span id="offl"></span></p></div></footer>
 
 <script>
 {
 const ICON={
 hand:'<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V12"/><path d="M11 11V4a1.5 1.5 0 0 1 3 0v7"/><path d="M14 11V5.5a1.5 1.5 0 0 1 3 0V13"/><path d="M17 9.5a1.5 1.5 0 0 1 3 0V15a7 7 0 0 1-7 7h-1a7 7 0 0 1-5.6-2.8L3.6 15a1.6 1.6 0 0 1 2.5-2L8 15"/></svg>',
-cuff:'<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="15" cy="9" r="6"/><path d="M15 9l3-3"/><path d="M11.5 14.5L7 19"/><circle cx="5.5" cy="20" r="2"/></svg>',
+cuff:'<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="9" r="6.5"/><path d="M10 9l2.8-2.8"/><path d="M10 4.4v1.2M5.4 9h1.2M14.6 9h-1.2"/><path d="M10 15.5v1.5a3 3 0 0 0 3 3h3"/><ellipse cx="19" cy="20" rx="2.6" ry="2.1"/></svg>',
 pulse:'<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h4l2-5 4 11 3-8 2 2h5"/></svg>',
 drop:'<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/></svg>',
 tube:'<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2h6"/><path d="M10 2v16a2 2 0 0 0 4 0V2"/><path d="M10 12h4"/></svg>',
 cath:'<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v6c0 3 4 3 4 6v1"/><rect x="7" y="15" width="10" height="7" rx="2"/><path d="M9 18h6"/></svg>'
 };
+/* Liten rubrik ovanför varje övning. */
+const KICK='<span class="kicker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.6v6.8l5.4-3.4z" fill="currentColor"/></svg>Övning</span>';
+/* short = kort namn som visas på mobil. */
 const THEMES=[
-{id:'hyg',name:'Vårdhygien',sub:'Smittspridning och hygienrutiner',c:'var(--t1)'},
-{id:'vit',name:'Undersökning och vitalparametrar',sub:'Mäta, bedöma och rapportera',c:'var(--t2)'},
-{id:'kat',name:'Katetrar och eliminering',sub:'Urin, tarm och dränage',c:'var(--t3)'},
-{id:'prov',name:'Provtagning',sub:'Blodprov och mätningar',c:'#7a3fb0'}
+{id:'hyg',name:'Vårdhygien',short:'Vårdhygien',sub:'Smittspridning och hygienrutiner',c:'var(--t1)'},
+{id:'vit',name:'Undersökning och vitalparametrar',short:'Vital&shy;parametrar',sub:'Mäta, bedöma och rapportera',c:'var(--t2)'},
+{id:'kat',name:'Katetrar och eliminering',short:'Katetrar',sub:'Urin, tarm och dränage',c:'var(--t3)'},
+{id:'prov',name:'Provtagning',short:'Provtagning',sub:'Blodprov och mätningar',c:'var(--t4)'}
 ];
 /* Texterna är skrivna på lättläst svenska. [[ord]] eller [[visat ord|nyckel]] blir ett förklarat ord (se GLOSS). **text** blir fetstil och används bara för det allra viktigaste.
+   I desc blir en tom rad ett nytt stycke, och rader som börjar med "- " blir en punktlista.
    mist = vanliga misstag. quiz = kunskapskoll, svaret som står först är rätt (alternativen blandas när de visas). check = handledarens checklista, byggd på Vårdhandbokens tillvägagångssätt men skriven med egna ord. */
 const SKILLS=[
 {id:'handhygien',t:'hyg',icon:'hand',name:'Handhygien',short:'Rena händer är det viktigaste sättet att stoppa smitta i vården.',
-desc:'Handhygien är en del av [[basala hygienrutiner]]. Rutinerna gäller alla som arbetar i vård och omsorg, varje gång du möter en patient. Smitta sprids oftast med händerna. Som undersköterska har du nära kontakt med många patienter under ett arbetspass. Därför spelar dina händer stor roll.',
-pts:['**Desinfektera händerna** före och efter att du rör en patient. Gör det också före rena moment och när du har tagit av handskarna.','Tvätta med tvål och vatten när händerna är synligt smutsiga och när patienten har magsjuka. Desinfektera sedan händerna.','Ta 2–4 ml handsprit. Gnid tills händerna är helt torra. Det tar ungefär 30 sekunder.','Glöm inte fingertoppar, tummar och handleder.','Bär inga ringar, klockor eller armband. Ha korta naglar utan nagellack och utan lösnaglar.'],
+desc:'Handhygien är en del av [[basala hygienrutiner]]. Rutinerna gäller alla som arbetar i vård och omsorg, varje gång du möter en patient.\n\nSmitta sprids oftast med händerna. Som undersköterska har du nära kontakt med många patienter under ett arbetspass. Därför spelar dina händer stor roll.',
+pts:['**Desinfektera händerna** före och efter att du rör en patient. Gör det också före [[rena moment]] och när du har tagit av handskarna.','Tvätta med tvål och vatten när händerna är synligt smutsiga eller när patienten har magsjuka. Desinfektera sedan händerna.','Ta 2–4 ml handsprit. Gnid tills händerna är helt torra. Det tar ungefär 30 sekunder.','Glöm inte fingertoppar, tummar och handleder.','Bär inga ringar, klockor eller armband. Ha korta naglar utan nagellack och utan lösnaglar.'],
 mist:['Du tar för lite handsprit, eller torkar av händerna innan de är torra.','Du glömmer tummarna och fingertopparna.','Du tror att handskar ersätter handsprit. Desinfektera alltid händerna när du har tagit av handskarna.','Du har kvar samma handskar när du går från smutsigt till rent arbete, eller till nästa patient.'],
 story:{who:'Ingrid, 84 år',where:'Medicinavdelning, morgonpass',text:['Du hjälper Ingrid att tvätta sig på morgonen. Mitt i arbetet ringer mannen i sängen bredvid. Han vill ha hjälp att komma upp. Han är ostadig och verkar ha bråttom.','Du har fortfarande handskarna på dig. Din kollega är upptagen i ett annat rum.']},
 qs:['Vad gör du de närmaste tio sekunderna? I vilken ordning gör du det?','Hur kan smitta spridas i den här situationen? Vem kan bli smittad?','Stress kan göra att man slarvar med hygienen. Varför? Vad kan arbetslaget göra åt det?'],
@@ -503,8 +600,8 @@ check:['Bär inga ringar, klockor eller armband. Har korta naglar utan lack.','V
 vhb:'https://www.vardhandboken.se/vardhygien-infektioner-och-smittspridning/vardhygien/basala-hygienrutiner/handhygien/',vhbName:'Handhygien',
 vhbSteps:'https://www.vardhandboken.se/vardhygien-infektioner-och-smittspridning/vardhygien/basala-hygienrutiner/handhygien/'},
 {id:'blodtryck',t:'vit',icon:'cuff',name:'Blodtrycksmätning, manuell',short:'Mät blodtrycket med manschett och stetoskop och bedöm värdet.',
-desc:'Blodtrycket visar hur hårt blodet trycker mot kärlens väggar. Det säger något om hur hjärtat och kärlen arbetar. Ibland är det säkrare att mäta för hand än med en automatisk mätare, till exempel när pulsen är oregelbunden. För att få ett rätt värde behöver du förbereda dig, ha rätt utrustning och arbeta lugnt.',
-pts:['Låt patienten vila några minuter innan, sittande eller liggande. Ingen ska prata under mätningen.','Första gången mäter du i båda armarna.','**Välj [[manschett]] efter hur tjock armen är.** En för liten manschett ger för högt värde.','Armen ska ha stöd och vila i hjärthöjd.','Känn pulsen i handleden ([[radialis]]). Pumpa upp tills pulsen försvinner, och sedan ungefär 30 mmHg till.','Lägg [[stetoskop]]et på armartären i armvecket ([[brachialis]]), nedanför manschetten. **Aldrig under manschetten.**','Släpp ut luften långsamt, 2–3 mmHg per sekund. När ljuden börjar läser du av det [[systoliska]] värdet. När ljuden försvinner läser du av det [[diastoliska]] värdet.','[[Dokumentera]] värdet, vilken arm du mätte i och om patienten satt eller låg. Säg till sjuksköterskan om värdet [[avviker]].'],
+desc:'Blodtrycket visar hur hårt blodet trycker mot kärlens väggar. Det säger något om hur hjärtat och kärlen arbetar.\n\nIbland är det säkrare att mäta för hand än med en automatisk mätare, till exempel när pulsen är oregelbunden. För att få rätt värde behöver du förbereda dig, ha rätt utrustning och arbeta lugnt.',
+pts:['Låt patienten sitta eller ligga och vila i några minuter innan du mäter. Ingen ska prata under mätningen.','Första gången mäter du i båda armarna.','**Välj [[manschett]] efter hur tjock armen är.** En för liten manschett ger för högt värde.','Armen ska ha stöd och vila i hjärthöjd.','Känn pulsen i handleden ([[radialis]]). Pumpa upp tills pulsen försvinner, och sedan ungefär 30 mmHg till.','Lägg [[stetoskop]]et på armartären i armvecket ([[brachialis]]), nedanför manschetten. **Aldrig under manschetten.**','Släpp ut luften långsamt, 2–3 mmHg per sekund. När ljuden börjar läser du av det [[systoliska]] värdet. När ljuden försvinner läser du av det [[diastoliska]] värdet.','[[Dokumentera]] värdet, vilken arm du mätte i och om patienten satt eller låg. Säg till sjuksköterskan om värdet [[avviker]].'],
 mist:['Manschetten är för liten eller för stor för armen.','Stetoskopet trycks in under manschetten.','Du släpper ut luften för snabbt och missar rätt värde.','Patienten pratar, eller har nyss gått i trappor.','Armen hänger ner i stället för att vila i hjärthöjd.'],
 story:{who:'Ahmed, 67 år',where:'Hemsjukvård, eftermiddagsbesök',text:['Ahmed har nyss fått ett nytt läkemedel mot högt blodtryck. När du kommer har han just gått uppför trapporna med matkassar. Han är andfådd.','Han vill att du mäter snabbt, för han ska strax gå iväg. Förra veckan var trycket 150/95.']},
 qs:['Vad behöver du tänka på innan du mäter? Hur förklarar du det för Ahmed?','Värdet blir 105/60. Vad kan det bero på, när han har ett nytt läkemedel? Vem kontaktar du?','Vilka misstag kan ge ett felaktigt värde?'],
@@ -531,7 +628,7 @@ check:['Informerar patienten och desinfekterar händerna.','Känner med pek-, l�
 vhb:'https://www.vardhandboken.se/undersokning-och-provtagning/pulspalpation-pulsmatning/oversikt/',vhbName:'Pulspalpation, pulsmätning',
 vhbSteps:'https://www.vardhandboken.se/undersokning-och-provtagning/pulspalpation-pulsmatning/tillvagagangssatt/',anims:['pulse']},
 {id:'kad',t:'kat',icon:'cath',name:'KAD-skötsel',short:'Sköt en urinkateter så att patienten inte får infektion eller skador.',
-desc:'[[KAD]] är en kateter som sitter kvar i urinblåsan. Den ökar risken för [[urinvägsinfektion]] och för skador på urinröret. Bra skötsel handlar om tre saker: god hygien, ett [[slutet system]] som fungerar och att du observerar patienten. Det är ofta undersköterskan som sköter katetern varje dag.',
+desc:'[[KAD]] är en kateter som sitter kvar i urinblåsan. Den ökar risken för [[urinvägsinfektion]] och för skador på urinröret. Det är ofta undersköterskan som sköter katetern varje dag.\n\nBra skötsel handlar om tre saker:\n- god hygien\n- ett [[slutet system]] som fungerar\n- att du observerar patienten.',
 pts:['Följ [[basala hygienrutiner]]. Använd handskar när du hanterar katetern och påsen.','**Håll systemet slutet.** Koppla inte isär katetern och påsen i onödan.','Påsen ska hänga under blåsans nivå. Den får inte ligga på golvet.','Se till att slangen inte är vikt. Fäst katetern så att den inte drar.','Gör [[nedre toalett]] varje dag med mild tvål och vatten.','Titta på urinens mängd, färg och lukt. Var uppmärksam på tecken på infektion, som feber, smärta eller att patienten blir förvirrad.'],
 mist:['Påsen hänger högre än blåsan, så att urinen rinner tillbaka.','Tömningskranen nuddar mätkannan eller golvet.','Slangen är vikt eller ligger i kläm under patienten.','Du kopplar isär katetern och påsen utan att det behövs.','Du glömmer att skriva upp mängd, färg och klockslag.'],
 story:{who:'Bertil, 78 år',where:'Ortopedavdelning, nattpass',text:['Bertil opererades för en höftfraktur i går. Han har KAD. Klockan tre på natten är han orolig. Han plockar med täcket och vill gå hem.','Du tittar i påsen. Det har kommit väldigt lite urin sedan i kväll.']},
@@ -545,8 +642,8 @@ check:['Desinfekterar händerna och tar på handskar och förkläde.','Kontrolle
 vhb:'https://www.vardhandboken.se/katetrar-sonder-och-dran/kateterisering-av-urinblasa/oversikt/',vhbName:'Kateterisering av urinblåsa',
 vhbSteps:'https://www.vardhandboken.se/katetrar-sonder-och-dran/kateterisering-av-urinblasa/kad-kvinna/',anims:['kad']},
 {id:'kapillar',t:'prov',icon:'drop',name:'Kapillärt blodsocker',short:'Ta ett blodprov i fingret och mät blodsockret.',
-desc:'[[Kapillär]] provtagning betyder att du tar blod med ett litet stick i fingret. Undersköterskan mäter ofta blodsocker hos patienter med diabetes. Du mäter också när någon kan ha för lågt eller för högt blodsocker. Värdet blir säkrare, och sticket gör mindre ont, om du väljer rätt ställe, har ren hud och tar hand om droppen på rätt sätt.',
-pts:['Patienten tvättar händerna med tvål och vatten. Socker på huden kan ge för högt värde. En varm hand blöder lättare.','Desinfektera dina händer och **ta på handskar**.','Desinfektera fingret och låt huden lufttorka.','Stick i lång- eller ringfingret, vid sidan av [[fingerblomman]]. Undvik tummen, pekfingret och lillfingret.','Gör i ordning mätaren och teststickan innan du sticker.','Torka bort den första droppen om din arbetsplats rutin säger det. Tryck försiktigt. **Mjölka inte fingret.**','Lägg [[lansett]]en direkt i burken för stickande avfall.'],
+desc:'[[Kapillär]] provtagning betyder att du tar blod med ett litet stick i fingret. Undersköterskan mäter ofta blodsocker hos patienter med diabetes. Du mäter också när någon kan ha för lågt eller för högt blodsocker.\n\nVärdet blir säkrare, och sticket gör mindre ont, om du väljer rätt ställe, har ren hud och tar hand om droppen på rätt sätt.',
+pts:['Patienten tvättar händerna med tvål och vatten. Socker på huden kan ge för högt värde. En varm hand blöder lättare.','Desinfektera dina händer och **ta på handskar**.','Desinfektera fingret och låt huden lufttorka.','Gör i ordning mätaren och teststickan innan du sticker.','Stick i lång- eller ringfingret, vid sidan av [[fingerblomman]]. Undvik tummen, pekfingret och lillfingret.','Torka bort den första droppen om rutinen på din arbetsplats säger det. Tryck försiktigt. **Mjölka inte fingret.**','Lägg [[lansett]]en direkt i burken för stickande avfall.'],
 mist:['Patienten har socker på fingrarna, och värdet blir för högt.','Du sticker medan fingret fortfarande är blött av sprit.','Du mjölkar fingret hårt, så att blodet blandas med [[vävnadsvätska]].','Du sticker mitt på fingerblomman, där det gör mest ont.','Lansetten blir liggande framme i stället för att hamna i burken.'],
 story:{who:'Gunnar, 72 år',where:'Korttidsboende, före lunch',text:['Gunnar har diabetes och tar insulin. Han är blek och svettig. Han svarar konstigt när du pratar med honom.','Han säger att han inte orkade äta frukost i dag.']},
 qs:['Vad tror du är fel? Varför är det bråttom att mäta?','Vad gör du om värdet är 3,1 [[mmol/l]]?','Gunnar har ätit en kaka och inte tvättat händerna. Varför kan det ge fel värde?'],
@@ -559,7 +656,7 @@ check:['Kontrollerar patientens identitet och informerar.','Patienten tvättar h
 vhb:'https://www.vardhandboken.se/undersokning-och-provtagning/blodprov/blodprov-kapillar-provtagning/oversikt/',vhbName:'Blodprov, kapillär provtagning',
 vhbSteps:'https://www.vardhandboken.se/undersokning-och-provtagning/blodprov/blodprov-kapillar-provtagning/tillvagagangssatt/',anims:['kap']},
 {id:'venprov',t:'prov',icon:'tube',name:'Venprov med vakuumrör',short:'Ta blodprov från en ven i armvecket med stas, kanyl och rör.',
-desc:'[[Venös]] provtagning betyder att du tar blod från en ven. Undersköterskor gör det ofta på vårdcentraler, mottagningar och avdelningar. Ett säkert prov kräver att du förbereder dig väl och att [[stas]]en sitter kort tid. Rören ska tas i rätt ordning, så att [[tillsats]]en i ett rör inte påverkar nästa rör. Ordningen står i laboratoriets tabell, så du behöver inte kunna den utantill.',
+desc:'[[Venös]] provtagning betyder att du tar blod från en ven. Undersköterskor gör det ofta på vårdcentraler, mottagningar och avdelningar.\n\nEtt säkert prov kräver att du förbereder dig väl och att [[stas]]en sitter kort tid. Rören ska tas i rätt ordning, så att [[tillsats]]en i ett rör inte påverkar nästa rör. Ordningen står i laboratoriets tabell, så du behöver inte kunna den utantill.',
 pts:['**Kontrollera vem patienten är.** Be patienten säga sitt namn och personnummer. Jämför med [[remiss]]en och etiketterna.','Desinfektera händerna och **ta på handskar** och plastförkläde.','Stasen får sitta åtdragen **högst en minut**. Släpp den så snart blodet rinner in i röret.','Desinfektera huden och låt den lufttorka i minst 30 sekunder.','Stick med [[kanyl]]ens öppning uppåt.','Ta rören i den ordning som står i laboratoriets tabell. Vänd varje rör försiktigt minst 5 gånger direkt.','Dra ut röret först och sedan kanylen. Aktivera [[stickskydd]]et direkt.','Lägg kanylen i burken för stickande avfall.'],
 mist:['Du frågar ”Är du Karin?” i stället för att be patienten säga namn och personnummer.','Stasen sitter för länge. Det kan ge fel provsvar.','Du sticker innan spriten har torkat. Det svider.','Du trycker på stickstället innan kanylen är ute. Det gör ont och kan skada venen.','Du glömmer att vända rören, så att blodet [[koagulerar]].','Du lägger kanylen på brickan i stället för direkt i burken.'],
 story:{who:'Leila, 34 år',where:'Vårdcentral, morgon',text:['Leila ska lämna prover inför en operation. Hon berättar att hon svimmade förra gången hon tog blodprov. Hon säger också att hennes vener är svåra att hitta.','Väntrummet är fullt, och du har 10 minuter på dig.']},
@@ -577,6 +674,7 @@ vhbSteps:'https://www.vardhandboken.se/undersokning-och-provtagning/blodprov/blo
 /* Ordförklaringar. Nyckeln skrivs med små bokstäver. Visas när eleven trycker på ett understruket ord. */
 const GLOSS={
 'basala hygienrutiner':'Regler för hygien som alla i vården följer, varje dag och med alla patienter. Till exempel handsprit, handskar och förkläde.',
+'rena moment':'Arbete där det är extra viktigt att inga bakterier kommer in i kroppen. Till exempel när du sköter en kateter eller ett sår.',
 'manschett':'Den uppblåsbara delen som du sätter runt överarmen när du mäter blodtryck.',
 'radialis':'Artären på tumsidan av handleden. Där känner man oftast pulsen.',
 'brachialis':'Armartären i armvecket, på lillfingersidan. Där lägger du stetoskopet.',
@@ -617,16 +715,26 @@ const TERM_RE=/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g;
 /* Gör om [[ord]] till ett ord man kan trycka på, och **text** till fetstil. */
 function md(t){return t.replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(TERM_RE,(m,a,k)=>{k=(k||a).toLowerCase();return GLOSS[k]?`<button type="button" class="term" data-g="${k}" aria-expanded="false">${a}</button>`:a})}
 const plain=t=>t.replace(TERM_RE,'$1').replace(/\*\*/g,'');
+/* Gör om en längre text till stycken och punktlistor. En tom rad blir ett nytt stycke. Rader som börjar med "- " blir en punktlista. */
+function blocks(t){let o='',p=[],ul=[];
+  const P=()=>{if(p.length)o+=`<p>${md(p.join(' '))}</p>`;p=[]},U=()=>{if(ul.length)o+=`<ul class="dots">${ul.map(x=>`<li>${md(x)}</li>`).join('')}</ul>`;ul=[]};
+  t.split('\n').forEach(l=>{if(/^- /.test(l)){P();ul.push(l.slice(2))}else if(!l.trim()){P();U()}else{U();p.push(l)}});P();U();return o}
+/* Rubriken för ett förklarat ord: förkortningar med versaler, enheter som de är, annars stor första bokstav. */
+const ABBR=['kad','sbar','news','acvpu'];
+const gtitle=k=>ABBR.includes(k)?k.toUpperCase():k==='mmol/l'?k:k[0].toUpperCase()+k.slice(1);
 function termsIn(s){const all=[s.desc,...s.pts,...(s.mist||[]),...s.story.text,...s.qs].join(' '),ks=[];let m;TERM_RE.lastIndex=0;while((m=TERM_RE.exec(all))){const k=(m[2]||m[1]).toLowerCase();if(GLOSS[k]&&!ks.includes(k))ks.push(k)}return ks}
 const gpop=document.createElement('div');gpop.className='gpop';gpop.id='gpop';gpop.setAttribute('role','dialog');gpop.hidden=true;document.body.appendChild(gpop);
 let gOpen=null;
 function closeGloss(){gpop.hidden=true;if(gOpen)gOpen.setAttribute('aria-expanded','false');gOpen=null}
 function openGloss(b){closeGloss();const k=b.dataset.g;gOpen=b;b.setAttribute('aria-expanded','true');
-  gpop.innerHTML=`<b>${k==='kad'||k==='sbar'?k.toUpperCase():k[0].toUpperCase()+k.slice(1)}</b><p>${GLOSS[k]}</p>${TTS.ok?'<button type="button" class="say sm" data-read="pop"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Lyssna</span></button>':''}`;
+  gpop.innerHTML=`<b>${gtitle(k)}</b><p>${GLOSS[k]}</p>${TTS.ok?'<button type="button" class="say sm" data-read="pop"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Lyssna</span></button>':''}`;
   gpop.hidden=false;const r=b.getBoundingClientRect(),w=Math.min(320,innerWidth-24);gpop.style.width=w+'px';
   gpop.style.left=Math.max(12,Math.min(r.left+scrollX,scrollX+innerWidth-w-12))+'px';gpop.style.top=(r.bottom+scrollY+8)+'px'}
 document.addEventListener('click',e=>{const t=e.target.closest('.term');if(t){e.preventDefault();gOpen===t?closeGloss():openGloss(t);return}
-  const sb=e.target.closest('.say');if(sb){TTS.play(sb,sb.dataset.read==='pop'?readText(gpop):sb.dataset.read==='all'?readText(document.querySelector('.cols')):readText(sb.closest('section')));return}
+  /* Länkar inom sidan. Adressens # används för att byta sida, så här skrollar vi i stället. */
+  const g=e.target.closest('[data-goto]');if(g){e.preventDefault();const el=document.getElementById(g.dataset.goto);
+    if(el){el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});const h=el.querySelector('h1,h2');if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}}return}
+  const sb=e.target.closest('.say');if(sb){TTS.play(sb,sb.dataset.read==='pop'?readText(gpop):sb.dataset.read==='all'?readText(document.querySelector('.page')):readText(sb.closest('section')));return}
   if(!e.target.closest('#gpop'))closeGloss()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeGloss()});
 addEventListener('resize',closeGloss);
@@ -645,60 +753,82 @@ const TTS={ok:'speechSynthesis' in window&&'SpeechSynthesisUtterance' in window,
 if(TTS.ok)speechSynthesis.getVoices();
 function alertBox(t){const d=document.createElement('div');d.className='toast';d.setAttribute('role','status');d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),7000)}
 
+const EXT='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>';
+const ARROW='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+const HICON={
+read:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H19v15H5.5A1.5 1.5 0 0 0 4 19.5z"/><path d="M4 19.5A1.5 1.5 0 0 0 5.5 21H19v-3"/><path d="M8 7h7M8 10.5h5"/></svg>',
+play:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.6v6.8l5.4-3.4z" fill="currentColor"/></svg>',
+talk:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.5 7.2L4 20.5l1.3-4.3A8 8 0 1 1 20 12z"/><path d="M9 10.5h6M9 13.5h4"/></svg>',
+check:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.8h6V4"/><path d="M9 12.5l2 2 4-4.5"/></svg>'};
 function home(){
+  const nEx=SKILLS.filter(s=>s.anims).length;
   app.innerHTML=`<header class="band hero"><svg class="ecg" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 45H260l12-8 12 8h40l10 6 14-46 16 62 12-24h60l14-10 16 10H600l12-8 12 8h40l10 6 14-46 16 62 12-24h60l14-10 16 10H1200"/></svg><div class="wrap">
   <div><span class="eyebrow"><i></i>Övningsbank för undersköterskor</span><h1>Färdighetsguiden</h1>
   <p class="lead">Öva på färdigheter som undersköterskor behöver. Här finns övningar, patientberättelser att fundera på och länkar till Vårdhandboken.</p>
-  <label class="search" for="q">${SEARCH}<input id="q" type="search" placeholder="Sök färdighet, till exempel blodtryck" autocomplete="off"></label></div>
-  <nav class="tabs" aria-label="Teman">${THEMES.map(t=>`<button class="tab" data-t="${t.id}" aria-pressed="${filter===t.id}" style="--tc:${t.c}"><span>${t.name}<small>${t.sub}</small></span><b>${SKILLS.filter(s=>s.t===t.id).length}</b></button>`).join('')}</nav>
+  <label class="search" for="q">${SEARCH}<input id="q" type="search" placeholder="Sök, till exempel blodtryck" autocomplete="off" aria-label="Sök färdighet"></label></div>
+  <nav class="tabs" aria-label="Välj tema">${THEMES.map(t=>`<button type="button" class="tab" data-t="${t.id}" aria-pressed="${filter===t.id}" style="--tc:${t.c}"><span><span class="tnl">${t.name}</span><span class="tns">${t.short}</span><small>${t.sub}</small></span><b>${SKILLS.filter(s=>s.t===t.id).length}</b></button>`).join('')}</nav>
   </div></header>
-  <main class="band"><div class="wrap">
-  <div class="feats">
-   <div class="feat"><span class="fi">${ICON.pulse}</span><span><b>${SKILLS.filter(s=>s.anims).length} interaktiva övningar</b><span>Mät, dra och bedöm själv</span></span></div>
-   <div class="feat"><span class="fi">${ICON.hand}</span><span><b>Patientberättelser</b><span>Reflektera kring verkliga situationer</span></span></div>
-   <div class="feat"><span class="fi">${ICON.tube}</span><span><b>Länkar till Vårdhandboken</b><span>Följ alltid aktuella rutiner</span></span></div>
-  </div>
-  <div class="draftnote"><span class="badge">Utkast</span><span>Prototyp med sex exempelfärdigheter. Texterna är skrivna som underlag och behöver granskas av en lärare innan de används i undervisningen.</span></div>
-  <div class="top"><h2 id="lh" style="margin:0"></h2><button id="clr" class="chip" style="border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;min-height:36px" hidden>Visa alla</button></div>
-  <div class="grid" id="list"></div></div></main>`;
+  <main id="main" class="band"><div class="wrap">
+  <div class="draftnote"><span class="badge">Utkast</span><span>Det här är en prototyp med ${SKILLS.length} färdigheter. Texterna är utkast. En lärare behöver granska dem innan de används i undervisningen.</span></div>
+  <div class="top"><h2 id="lh"></h2><button type="button" id="clr" class="btn2 sm" hidden>Visa alla</button></div>
+  <p class="sr" id="lst" aria-live="polite"></p>
+  <div id="list"></div>
+  <section class="howto" aria-labelledby="hth"><h2 id="hth">Så använder du guiden</h2><p>Varje färdighet har samma delar. Du kan göra dem i den ordning du vill.</p>
+  <ol class="hsteps">
+   <li><span class="hi">${HICON.read}</span><b>Läs</b><span>Läs om färdigheten och vad du ska tänka på. Tryck på ett understruket ord för att se vad det betyder. Tryck på Lyssna om du vill höra texten.</span></li>
+   <li><span class="hi">${HICON.play}</span><b>Öva</b><span>${nEx} av färdigheterna har en övning. Där gör du momenten själv. Blir något fel får du veta varför.</span></li>
+   <li><span class="hi">${HICON.talk}</span><b>Fundera</b><span>Läs patientberättelsen och svara på frågorna. Testa sedan dig själv i kunskapskollen.</span></li>
+   <li><span class="hi">${HICON.check}</span><b>Visa din handledare</b><span>Skriv ut checklistan. Din handledare bockar av när du gör momentet på APL.</span></li>
+  </ol></section></div></main>`;
   const q=document.getElementById('q');q.value=query;
   q.addEventListener('input',()=>{query=q.value;list()});
   app.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{filter=filter===b.dataset.t?null:b.dataset.t;app.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-pressed',x.dataset.t===filter));list()});
   document.getElementById('clr').onclick=()=>{filter=null;query='';q.value='';app.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-pressed','false'));list()};
   list();
 }
+/* Utan sökning och filter visas färdigheterna i grupper efter tema, som kapitel i en bok. */
 function list(){
-  const n=s=>s.toLowerCase();
-  const r=SKILLS.filter(s=>(!filter||s.t===filter)&&(!query||n(s.name+' '+s.short+' '+th(s.t).name).includes(n(query.trim()))));
-  document.getElementById('lh').textContent=filter?th(filter).name:(query?'Sökresultat':'Alla färdigheter');
-  document.getElementById('clr').hidden=!(filter||query);
-  document.getElementById('list').innerHTML=r.length?r.map(s=>{const t=th(s.t);return`<a class="card" href="#${s.id}" style="--tc:${t.c}"><span class="ic">${ICON[s.icon]}</span><span><span class="chip" style="background:color-mix(in srgb,${t.c} 14%,transparent);color:color-mix(in srgb,${t.c} 65%,var(--ink))">${t.name}</span><h3>${s.name}</h3><p>${s.short}</p><span class="foot">${s.anims?'<span class="ex">Interaktiv övning</span>':'<span>Text och reflektion</span>'}<span class="go">Öppna →</span></span></span></a>`}).join(''):`<div class="empty">Ingen färdighet matchar sökningen.</div>`;
+  const n=s=>s.toLowerCase(),qq=n(query.trim());
+  const r=SKILLS.filter(s=>(!filter||s.t===filter)&&(!qq||n(s.name+' '+s.short+' '+th(s.t).name).includes(qq)));
+  document.getElementById('lh').textContent=filter?th(filter).name:qq?'Sökresultat':'Alla färdigheter';
+  document.getElementById('clr').hidden=!(filter||qq);
+  document.getElementById('lst').textContent=r.length===1?'1 färdighet visas.':r.length+' färdigheter visas.';
+  const card=(s,h,chip)=>{const t=th(s.t);return`<a class="card" href="#${s.id}" style="--tc:${t.c}"><span class="ic" aria-hidden="true">${ICON[s.icon]}</span><span><${h}>${s.name}</${h}><p>${s.short}</p><span class="foot">${chip?`<span class="tchip2"><i></i>${t.name}</span>`:''}${s.anims?'<span class="tag">Interaktiv övning</span>':'<span>Text och frågor</span>'}<span class="go">Öppna ${ARROW}</span></span></span></a>`};
+  const el=document.getElementById('list');
+  if(!r.length){el.innerHTML='<div class="empty">Ingen färdighet matchar sökningen. Prova ett annat ord, till exempel <b>puls</b> eller <b>prov</b>.</div>';return}
+  if(filter||qq){el.innerHTML=`<div class="grid">${r.map(s=>card(s,'h3',!filter)).join('')}</div>`;return}
+  el.innerHTML=THEMES.map(t=>{const ss=r.filter(s=>s.t===t.id);return ss.length?`<section class="grp" style="--tc:${t.c}"><h3 class="grph"><i></i>${t.name}<small>${ss.length===1?'1 färdighet':ss.length+' färdigheter'}</small></h3><div class="grid">${ss.map(s=>card(s,'h4')).join('')}</div></section>`:''}).join('');
 }
 function skill(s){
-  const t=th(s.t),i=SKILLS.indexOf(s),prev=SKILLS[(i-1+SKILLS.length)%SKILLS.length],next=SKILLS[(i+1)%SKILLS.length],terms=termsIn(s);
+  const t=th(s.t),i=SKILLS.indexOf(s),prev=SKILLS[(i-1+SKILLS.length)%SKILLS.length],next=SKILLS[(i+1)%SKILLS.length],terms=termsIn(s),A=s.anims||[];
   const shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
   const quizHTML=()=>(s.quiz||[]).map((q,k)=>`<li data-k="${k}"><p class="qq">${q.q}</p><div class="qa">${shuf(q.a.map((a,j)=>({a,j}))).map(o=>`<button type="button" class="btn2" data-ok="${o.j===0}">${o.a}</button>`).join('')}</div><p class="qwhy" aria-live="polite" hidden></p></li>`).join('');
+  /* Innehållsförteckning överst. Länkarna skrollar till rätt del av sidan. */
+  const toc=[A.length&&['ex-0',A.length>1?`Övningar (${A.length})`:'Övning','ex'],['s-om','Om färdigheten'],['s-tank','Att tänka på'],s.mist&&['s-mist','Vanliga misstag'],['s-pat','Patientberättelse'],s.quiz&&['s-quiz','Kunskapskoll'],terms.length&&['s-ord','Ord att kunna']].filter(Boolean);
+  const kick=(h,k)=>A.length>1?h.replace(KICK,KICK.replace('Övning</span>',`Övning ${k+1} av ${A.length}</span>`)):h;
   app.innerHTML=`<header class="band shead" style="--tc:${t.c}"><div class="wrap">
   <a class="back" href="#">‹ Alla färdigheter</a>
-  <div class="row"><div><span class="badge">Utkast, ej granskat</span><p style="margin:12px 0 6px;font-size:15px">${t.name}</p><h1>${s.name}</h1><p>${s.short}</p>
-  <div class="hbtns"><a class="vhb" href="${s.vhb}" target="_blank" rel="noopener">Läs i Vårdhandboken: ${s.vhbName} ↗</a>${s.check?`<a class="hb" href="#checklista/${s.id}">Checklista för handledare</a>`:''}${TTS.ok?`<button type="button" class="hb say" data-read="all" aria-pressed="false">${SPK}<span>Lyssna</span></button>`:''}</div></div>
-  <div class="big">${ICON[s.icon].replace('width="28" height="28"','')}</div></div></div></header>
-  <main class="band" style="--tc:${t.c}">${(s.anims||[]).map(a=>W[a].html()).join('')}<div class="wrap cols">
-  <div>
-   <section class="sec"><h2>Om färdigheten ${SAY()}</h2><p style="margin:0">${md(s.desc)}</p>
+  <div class="row"><div>
+   <div class="smeta"><span class="tchip"><i></i>${t.name}</span><span class="badge">Utkast, ej granskat</span></div>
+   <h1>${s.name}</h1><p class="sub">${s.short}</p>
+   <div class="hbtns"><a class="vhb" href="${s.vhb}" target="_blank" rel="noopener"><span><b>Läs i Vårdhandboken</b><small>${s.vhbName}</small></span>${EXT}<span class="sr">(öppnas i en ny flik)</span></a>${s.check?`<a class="hb" href="#checklista/${s.id}">Checklista för handledare</a>`:''}${TTS.ok?`<button type="button" class="hb say" data-read="all" aria-pressed="false">${SPK}<span>Lyssna</span></button>`:''}</div></div>
+   <div class="big" aria-hidden="true">${ICON[s.icon].replace('width="28" height="28"','')}</div></div></div></header>
+  <main id="main" class="band" style="--tc:${t.c}"><div class="wrap"><nav class="toc" aria-label="Innehåll på sidan"><span>På sidan:</span>${toc.map(([id,l,c])=>`<a href="#${s.id}" data-goto="${id}"${c?` class="${c}"`:''}>${l}</a>`).join('')}</nav></div>
+  ${A.map((a,k)=>`<div class="exw" id="ex-${k}">${kick(W[a].html(),k)}</div>`).join('')}
+  <div class="wrap page${terms.length?' two':''}"><div>
+   <section class="sec" id="s-om"><h2>Om färdigheten ${SAY()}</h2><div class="prose">${blocks(s.desc)}</div>
    ${terms.length?`<p class="tip noread">Tips: tryck på ett <span class="term" aria-hidden="true">understruket ord</span> för att se vad det betyder.</p>`:''}</section>
-   <section class="sec"><h2>Att tänka på ${SAY()}</h2><ul class="pts">${s.pts.map(p=>`<li><span>${md(p)}</span></li>`).join('')}</ul>
-   <p class="noread" style="color:var(--mute);font-size:15px;margin-top:14px">Det här är en sammanfattning för att lära sig. Hela arbetssättet och de senaste rutinerna finns i Vårdhandboken och på din arbetsplats.</p></section>
-   ${s.mist?`<section class="sec mistakes"><h2>Vanliga misstag ${SAY()}</h2><ul class="pts">${s.mist.map(p=>`<li class="no"><span>${md(p)}</span></li>`).join('')}</ul></section>`:''}
-   ${terms.length?`<section class="sec"><h2>Ord att kunna ${SAY()}</h2><dl class="words">${terms.map(k=>`<div><dt>${k==='kad'||k==='sbar'?k.toUpperCase():k[0].toUpperCase()+k.slice(1)}</dt><dd>${GLOSS[k]}</dd></div>`).join('')}</dl></section>`:''}
-  </div>
-  <div>
-   <section class="sec"><h2>Patientberättelse ${SAY()}</h2><div class="story"><div class="who"><span class="av">${s.story.who[0]}</span><span><b>${s.story.who}</b><br><span style="color:var(--mute);font-size:15px">${s.story.where}</span></span></div>${s.story.text.map(p=>`<p>${md(p)}</p>`).join('')}</div></section>
-   <section class="sec"><h2>Reflektera ${SAY()}</h2><ol class="qs">${s.qs.map((q,k)=>`<li><div>${md(q)}</div><textarea id="n-${s.id}-${k}" aria-label="Dina tankar" placeholder="Skriv dina tankar här"></textarea></li>`).join('')}</ol>
+   <section class="sec" id="s-tank"><h2>Att tänka på ${SAY()}</h2><ul class="pts">${s.pts.map(p=>`<li><span>${md(p)}</span></li>`).join('')}</ul>
+   <p class="note noread">Det här är en sammanfattning för att lära sig. Hela arbetssättet och de senaste rutinerna finns i <a href="${s.vhbSteps||s.vhb}" target="_blank" rel="noopener">Vårdhandboken</a> och på din arbetsplats.</p></section>
+   ${s.mist?`<section class="sec mistakes" id="s-mist"><h2>Vanliga misstag ${SAY()}</h2><ul class="pts">${s.mist.map(p=>`<li class="no"><span>${md(p)}</span></li>`).join('')}</ul></section>`:''}
+   <section class="sec" id="s-pat"><h2>Patientberättelse ${SAY()}</h2><div class="story"><div class="who"><span class="av" aria-hidden="true">${s.story.who[0]}</span><span><b>${s.story.who}</b><small>${s.story.where}</small></span></div>${s.story.text.map(p=>`<p>${md(p)}</p>`).join('')}</div>
+   <h3 class="qh">Fundera på</h3><ol class="qs">${s.qs.map((q,k)=>`<li><div>${md(q)}</div><textarea id="n-${s.id}-${k}" aria-label="Dina tankar om fråga ${k+1}" placeholder="Skriv dina tankar här"></textarea></li>`).join('')}</ol>
    <p class="saved" id="sv">Dina anteckningar sparas bara i den här webbläsaren.</p></section>
-   ${s.quiz?`<section class="sec quiz"><h2>Kunskapskoll ${SAY()}</h2><p class="noread" style="margin:0 0 12px;color:var(--mute)">Välj ett svar. Du får en förklaring direkt.</p><ol class="qz" id="qz">${quizHTML()}</ol><p class="qzres" id="qzRes" aria-live="polite"></p><div class="btns" style="justify-content:flex-start"><button type="button" class="btn2" id="qzAgain">Gör om</button></div></section>`:''}
-  </div></div>
-  <div class="wrap"><nav class="nav2"><a href="#${prev.id}"><small>‹ Föregående</small>${prev.name}</a><a href="#${next.id}"><small>Nästa ›</small>${next.name}</a></nav></div></main>`;
+   ${s.quiz?`<section class="sec quiz" id="s-quiz"><h2>Kunskapskoll ${SAY()}</h2><p class="intro noread">Välj ett svar. Du får en förklaring direkt.</p><ol class="qz" id="qz">${quizHTML()}</ol><p class="qzres" id="qzRes" aria-live="polite"></p><div class="btns" style="justify-content:flex-start"><button type="button" class="btn2" id="qzAgain">Gör om</button></div></section>`:''}
+  </div>
+  ${terms.length?`<aside><section class="sec" id="s-ord"><h2>Ord att kunna ${SAY()}</h2><dl class="words">${terms.map(k=>`<div><dt>${gtitle(k)}</dt><dd>${GLOSS[k]}</dd></div>`).join('')}</dl></section></aside>`:''}
+  </div>
+  <div class="wrap"><nav class="nav2" aria-label="Fler färdigheter"><a href="#${prev.id}"><small>‹ Föregående</small>${prev.name}</a><a href="#${next.id}"><small>Nästa ›</small>${next.name}</a></nav></div></main>`;
   app.querySelectorAll('textarea').forEach(a=>{const k='fg-'+a.id;a.value=store.get(k);a.addEventListener('input',()=>{const ok=store.set(k,a.value);document.getElementById('sv').textContent=ok?'Sparat i den här webbläsaren.':'Anteckningar kan inte sparas här.'})});
   const qz=document.getElementById('qz');
   if(qz){const bind=()=>{let n=0,right=0;document.getElementById('qzRes').textContent='';
@@ -707,13 +837,14 @@ function skill(s){
       const w=li.querySelector('.qwhy');w.hidden=false;w.innerHTML=`${ok?'<b class="ok">Rätt!</b>':`<b class="bad">Inte riktigt.</b> Rätt svar: ${q.a[0]}.`} ${q.why}`;
       n++;if(ok)right++;if(n===s.quiz.length)document.getElementById('qzRes').innerHTML=`Du hade <b>${right} av ${n}</b> rätt.${right===n?' Bra jobbat!':' Läs igenom förklaringarna och prova igen.'}`}))};
     bind();document.getElementById('qzAgain').onclick=()=>{qz.innerHTML=quizHTML();bind()}}
-  (s.anims||[]).forEach(a=>W[a].init());
+  A.forEach(a=>W[a].init());
 }
 /* Utskrivbar checklista för handledaren. Momenten bygger på Vårdhandbokens tillvägagångssätt men är skrivna med egna ord. */
 function checklist(s){
   const t=th(s.t),d=new Date().toLocaleDateString('sv-SE');
-  app.innerHTML=`<main class="band cl" style="--tc:${t.c}"><div class="wrap">
-  <div class="btns noprint" style="justify-content:flex-start;margin-bottom:20px"><a class="btn2" href="#${s.id}" style="text-decoration:none;display:inline-flex;align-items:center">‹ Tillbaka</a><button type="button" class="btn" id="clPrint">Skriv ut</button></div>
+  app.innerHTML=`<main id="main" class="band cl" style="--tc:${t.c}"><div class="wrap">
+  <div class="btns noprint" style="justify-content:flex-start;margin-bottom:16px"><a class="btn2" href="#${s.id}">‹ Tillbaka</a><button type="button" class="btn" id="clPrint">Skriv ut</button></div>
+  <div class="paper">
   <p class="clk">Färdighetsguiden · ${t.name}</p>
   <h1>Checklista: ${s.name}</h1>
   <p class="cli">För handledare under APL. Bocka i det eleven gör. Skriv en kommentar när något behöver övas mer.</p>
@@ -723,13 +854,18 @@ function checklist(s){
   <div class="clo"><b>Helhetsbedömning och övrigt</b><span></span><span></span><span></span></div>
   <div class="clf sig"><label>Signatur handledare<span></span></label><label>Signatur elev<span></span></label></div>
   <p class="src">Momenten bygger på Vårdhandbokens tillvägagångssätt, skrivna med egna ord. Läs hela texten där: <a href="${s.vhbSteps||s.vhb}" target="_blank" rel="noopener">${(s.vhbSteps||s.vhb).replace('https://','')}</a>. Kontrollera alltid den senaste versionen och följ arbetsplatsens rutiner. Utkast, ej granskat av lärare. Utskriven ${d}.</p>
-  </div></main>`;
+  </div></div></main>`;
   document.getElementById('clPrint').onclick=()=>print();
 }
 const STETH='<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3v5a4 4 0 0 0 8 0V3"/><path d="M9 12v3a5 5 0 0 0 10 0v-2"/><circle cx="19" cy="11" r="2"/></svg>';
 const PATS=[{n:'Ahmed, 67 år',s:128,d:82,hr:76},{n:'Patient med högt tryck',s:162,d:98,hr:84},{n:'Patient med lågt tryck',s:104,d:62,hr:66},{n:'Slumpad patient',r:1}];
+const BPMODES={show:'Visa: titta på en hel mätning. Mätaren markerar var ljuden börjar och var de försvinner.',prac:'Öva själv: mätningen går av sig själv. Tryck på Första ljudet när du hör det första slaget. Tryck på Ljuden är borta när det blir tyst.',self:'Mät själv: pumpa upp manschetten och öppna skruven själv. Tryck på knapparna när du hör ljuden.'};
 const BP_HTML=`<div class="wrap"><section class="anim" aria-label="Blodtrycksmätning">
-<header><h2 style="margin:0">Lyssna och läs av</h2><p>Visa: titta på en hel mätning. Öva själv: läs av utan siffror. Mät själv: pumpa upp manschetten och öppna skruven själv. Ha ljudet på. Stetoskopet blinkar vid varje pulsslag som hörs.</p></header>
+<header>${KICK}<h2 style="margin:0">Lyssna och läs av blodtrycket</h2><p>Välj läge och patient. Ha ljudet på. Stetoskopet blinkar vid varje pulsslag som hörs.</p></header>
+<div class="bptop"><div><div class="seg" role="group" aria-label="Läge"><button type="button" id="mShow" aria-pressed="true">Visa</button><button type="button" id="mPrac" aria-pressed="false">Öva själv</button><button type="button" id="mSelf" aria-pressed="false">Mät själv</button></div>
+<p class="modetxt" id="bpModeTxt" aria-live="polite"></p></div>
+<div class="ctrl"><label for="bpPat">Patient<select id="bpPat">${PATS.map((p,i)=>`<option value="${i}">${p.n}</option>`).join('')}</select></label>
+<label for="bpSpd" id="bpSpdL">Takt<select id="bpSpd"><option value="1">Verklig takt</option><option value="2">Dubbel takt</option></select></label></div></div>
 <div><svg class="dial" id="dial" viewBox="0 0 300 300" role="img" aria-label="Manometer som visar trycket i manschetten"></svg>
 <p class="now" id="bpNow"></p>
 <div class="self" id="bpSelf" hidden><button class="bulb" id="bpPump" aria-label="Pumpa upp manschetten">Pumpa</button>
@@ -738,9 +874,6 @@ const BP_HTML=`<div class="wrap"><section class="anim" aria-label="Blodtrycksmä
 <div class="btns"><button class="btn" id="bpGo">Starta mätning</button><button class="btn2" id="bpReset">Börja om</button></div>
 <div class="prac" id="bpPrac" hidden><button class="btn" id="bpS" disabled>Första ljudet</button><button class="btn" id="bpD" disabled>Ljuden är borta</button></div></div>
 <div>
-<div class="ctrl"><label for="bpPat">Patient<select id="bpPat">${PATS.map((p,i)=>`<option value="${i}">${p.n}</option>`).join('')}</select></label>
-<label for="bpSpd" id="bpSpdL">Takt<select id="bpSpd"><option value="1">Verklig takt</option><option value="2">Dubbel takt</option></select></label></div>
-<div class="seg" role="group" aria-label="Läge"><button id="mShow" aria-pressed="true">Visa</button><button id="mPrac" aria-pressed="false">Öva själv</button><button id="mSelf" aria-pressed="false">Mät själv</button></div>
 <ol class="steps" id="bpSteps">
 <li>1. Stäng skruven och pumpa upp manschetten till ungefär 30 mmHg över trycket där pulsen vid handleden försvinner.</li>
 <li>2. Öppna skruven lite och släpp ut luften långsamt, ungefär 2–3 mmHg per sekund.</li>
@@ -837,7 +970,7 @@ function bpInit(){
   function go(){audio();
     if(st.ph==='done'||st.ph==='idle'){if(st.ph==='done')reset();st.ph='pump'}
     st.run=!st.run;$('bpGo').textContent=st.run?'Pausa':'Fortsätt';if(st.run){last=performance.now();raf=requestAnimationFrame(tick)}else{cancelAnimationFrame(raf);draw()}}
-  function setMode(m){mode=m;['Show','Prac','Self'].forEach(k=>$('m'+k).setAttribute('aria-pressed',m===k.toLowerCase()));reset()}
+  function setMode(m){mode=m;['Show','Prac','Self'].forEach(k=>$('m'+k).setAttribute('aria-pressed',m===k.toLowerCase()));$('bpModeTxt').textContent=BPMODES[m];reset()}
   $('bpGo').onclick=go;$('bpReset').onclick=reset;$('bpPat').onchange=reset;
   $('mShow').onclick=()=>setMode('show');$('mPrac').onclick=()=>setMode('prac');$('mSelf').onclick=()=>setMode('self');
   $('bpPump').addEventListener('pointerdown',e=>{e.preventDefault();pump()});
@@ -846,7 +979,7 @@ function bpInit(){
   $('bpS').onclick=()=>{st.uS=ev(st.p);mark(st.uS,'var(--coral)','Din systoliska');draw()};
   $('bpD').onclick=()=>{st.uD=ev(st.p);mark(st.uD,'var(--coral)','Din diastoliska');draw()};
   stops.push(()=>{cancelAnimationFrame(raf);try{ac&&ac.close()}catch(e){}});
-  reset();
+  $('bpModeTxt').textContent=BPMODES[mode];reset();
 }
 let stops=[];
 const svgPt=(svg,e)=>{const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())};
@@ -855,7 +988,7 @@ const SKIN='fill="#e8b48c" stroke="#a8724e" stroke-width="2"';
 
 /* ---------- Pulsövning ---------- */
 const PULSE_HTML=`<div class="wrap"><section class="anim" aria-label="Övning: hitta och räkna pulsen">
-<header><h2 style="margin:0">Öva: hitta pulsen och räkna</h2><p>Håll fingret på handleden där du tror att pulsen finns. På rätt ställe börjar pulsen slå, och om telefonen klarar det vibrerar den också. Håll kvar fingret och räkna slagen.</p></header>
+<header>${KICK}<h2 style="margin:0">Hitta pulsen och räkna</h2><p>Lägg fingret på handleden där du tror att pulsen finns, och håll kvar det. På rätt ställe börjar pulsen slå. Vissa telefoner vibrerar också. Räkna slagen.</p></header>
 <div><svg class="hand" id="pHand" viewBox="0 0 300 420" role="img" aria-label="Höger hand och underarm med handflatan uppåt">
 <path d="M78 420L96 236Q150 224 204 236L222 420Z" ${SKIN}/>
 <g ${SKIN}><rect x="92" y="34" width="27" height="110" rx="13.5"/><rect x="122" y="14" width="28" height="130" rx="14"/><rect x="153" y="20" width="28" height="124" rx="14"/><rect x="184" y="46" width="25" height="100" rx="12.5"/>
@@ -873,7 +1006,7 @@ const PULSE_HTML=`<div class="wrap"><section class="anim" aria-label="Övning: h
 <p class="msg" id="pMsg" aria-live="polite">Lägg fingret på bilden.</p>
 <form id="pForm" class="ans" hidden><label for="pAns">Hur många slag räknade du?</label><div><input id="pAns" type="number" inputmode="numeric" min="0" max="200" required><button class="btn">Kontrollera</button></div></form>
 <div class="btns" style="justify-content:flex-start;margin-top:14px"><button class="btn2" id="pNew">Ny patient</button></div>
-<p style="color:var(--mute);font-size:14px;margin:14px 0 0">Tips: känn med två eller tre fingrar, inte med tummen. Tummen har en egen puls som kan förväxlas med patientens.</p>
+<p class="note">Tips: känn med två eller tre fingrar, inte med tummen. Tummen har en egen puls som kan förväxlas med patientens.</p>
 </div></section></div>`;
 function pulseInit(){
   const $=id=>document.getElementById(id),svg=$('pHand'),fing=$('pFing'),rip=$('pRip');
@@ -912,12 +1045,12 @@ function pulseInit(){
 /* ---------- Manschettövning ---------- */
 const CUFFS=[{n:'Liten',lo:17,hi:22,w:80,c:'#6b8fd6'},{n:'Vuxen',lo:22,hi:32,w:100,c:'#3f5f9e'},{n:'Stor vuxen',lo:32,hi:42,w:118,c:'#26385e'}];
 const CUFF_HTML=`<div class="wrap"><section class="anim" aria-label="Övning: sätt manschetten rätt">
-<header><h2 style="margin:0">Öva: sätt manschetten rätt</h2><p id="cTask">Steg 1 av 2: måttbandet visar armens omfång. Välj den manschett som passar.</p></header>
+<header>${KICK}<h2 style="margin:0">Sätt manschetten rätt</h2><p id="cTask" class="task" aria-live="polite">Steg 1 av 2: måttbandet visar armens omfång. Välj den manschett som passar.</p></header>
 <div style="grid-column:1/-1"><svg class="arm" id="cArm" viewBox="0 0 360 190" role="img" aria-label="Arm sedd från sidan, axeln till vänster och handen till höger"></svg></div>
 <div style="grid-column:1/-1"><div class="cuffs" id="cBtns">${CUFFS.map((c,i)=>`<button class="cuffbtn" data-i="${i}" style="--cc:${c.c}"><b>${c.n}</b><span>${c.lo}–${c.hi} cm</span></button>`).join('')}</div>
 <div class="msg" id="cMsg" aria-live="polite"></div>
 <div class="btns" style="justify-content:flex-start;margin-top:12px"><button class="btn2" id="cNew">Ny patient</button></div>
-<p style="color:var(--mute);font-size:14px;margin:14px 0 0">Storleksintervallen är exempel. Läs alltid markeringen på den manschett du använder. Pilen på manschetten ska ligga över armartären på armens insida.</p></div>
+<p class="note">Storleksintervallen är exempel. Läs alltid markeringen på den manschett du använder. Pilen på manschetten ska ligga över armartären på armens insida.</p></div>
 </section></div>`;
 function cuffInit(){
   const $=id=>document.getElementById(id),svg=$('cArm'),K=8,EL=250;
@@ -995,7 +1128,7 @@ function venPhoto(s){let o=`<image href="img/ven-arm.jpg" x="0" y="0" width="360
   return o}
 function veinHit(x,y){let best=1e9;for(let t=0;t<=1;t+=.01){const a=t<.5?t*2:(t-.5)*2;let px,py;if(t<.5){px=360-146*a;py=132-26*a}else{px=214-214*a;py=106-20*a}best=Math.min(best,Math.hypot(px-x,py-y))}return best}
 const PROCS={
-kap:{title:'Öva: kapillärt blodsocker',intro:'Välj rätt sak i rätt ordning. Ibland ska du också trycka på bilden. Du får en ledtråd om du väljer fel två gånger.',view:'0 0 300 340',scene:kapScene,
+kap:{title:'Kapillärt blodsocker steg för steg',intro:'Välj rätt sak i rätt ordning. Ibland ska du också trycka på bilden. Du får en ledtråd om du väljer fel två gånger.',view:'0 0 300 340',scene:kapScene,
  tools:['hand','handskar','tval','sprit','wait','meter','lans','komp','burk','doc','stas','plaster'],
  start:()=>({val:Math.round((4+Math.random()*10)*10)/10}),
  steps:[
@@ -1012,7 +1145,7 @@ kap:{title:'Öva: kapillärt blodsocker',intro:'Välj rätt sak i rätt ordning.
  {tool:'burk',ok:'Lansetten och teststickan läggs i burken för stickande avfall.',hint:'Lansetten ligger framme. Vart ska den?',log:'Lansett i burken'},
  {tool:'doc',input:{ask:'Vad visar mätaren? Skriv värdet i mmol/l.',check:(v,s)=>Math.abs(parseFloat(v.replace(',','.'))-s.val)<.05},ok:'Rätt avläst. Du dokumenterar värdet och rapporterar till sjuksköterskan om det avviker.',hint:'Värdet ska föras in i journalen.',log:'Läs av och dokumentera'}
  ]},
-ven:{title:'Öva: venprov med vakuumrör',intro:'Välj rätt sak i rätt ordning och tryck på bilden när det behövs. Remissen visar vilka rör som ska tas. Du får en ledtråd om du väljer fel två gånger.',view:'0 0 360 200',scene:venScene,
+ven:{title:'Venprov med vakuumrör',intro:'Välj rätt sak i rätt ordning och tryck på bilden när det behövs. Remissen visar vilka rör som ska tas. Du får en ledtråd om du väljer fel två gånger.',view:'0 0 360 200',scene:venScene,
  tools:['hand','handskar','stas','sprit','wait','kanyl','komp','plaster','burk','doc','lans','tval'],
  remiss:['bla','gron','lila','gra'],remissTxt:'PK(INR), kreatinin, blodstatus, glukos',
  start:()=>({done:[]}),
@@ -1039,7 +1172,7 @@ ven:{title:'Öva: venprov med vakuumrör',intro:'Välj rätt sak i rätt ordning
  ]}
 };
 const PROC_HTML=k=>{const P=PROCS[k];return`<div class="wrap"><section class="anim" aria-label="${P.title}">
-<header><h2 style="margin:0">${P.title}</h2><p>${P.intro}</p></header>
+<header>${KICK}<h2 style="margin:0">${P.title}</h2><p>${P.intro}</p></header>
 <div><svg class="scene" id="xScene" viewBox="${P.view}" role="img" aria-label="Övningsbild"></svg>${P.remiss?`<div class="remiss"><b>Remiss:</b> ${P.remissTxt}</div>`:''}</div>
 <div><div class="readrow"><span class="ear" id="xN">1</span><div><small id="xStep"></small><div id="xQ" style="font-weight:700;font-size:19px"></div></div></div>
 <div class="msg" id="xMsg" aria-live="polite"></div>
@@ -1073,7 +1206,7 @@ function procInit(k){
     done(step)}
   function pickTube(u){if(st.i>=P.steps.length)return;const step=P.steps[st.i];
     if(!step.tube){wrong(st.s.needle?'Det här är inte rätt steg för ett nytt rör.':'Inte än. Kanylen måste sitta i venen innan du kan ta rör.');return}
-    if(!P.remiss.includes(u)){wrong(`Det ${TUBES[u].n.toLowerCase()}a röret (${TUBES[u].t}) står inte på remissen.`);return}
+    if(!P.remiss.includes(u)){wrong(`Det ${TUBES[u].a} röret (${TUBES[u].t}) står inte på remissen.`);return}
     if(u!==step.tube){wrong('Fel ordning. Titta i laboratoriets tabell över rörordning.');return}
     st.s.tube=u;st.s.fill=0;let f=0;const iv=setInterval(()=>{f+=6;st.s.fill=Math.min(58,f);render();if(f>=58)clearInterval(iv)},60);
     st.s.done.push(u);done(step)}
@@ -1103,8 +1236,8 @@ const barcode=s=>{let x=0,o='';const d=s.replace(/\D/g,'');for(let i=0;i<d.lengt
 /* Tabell att slå upp rörordningen i, som vid riktig provtagning. Eleven behöver inte kunna ordningen utantill. */
 function tubeTable(){return`<details class="rtab" open><summary>Tabell: rörordning</summary><p class="note2">Slå upp här, som du gör vid riktig provtagning. Ta rören uppifrån och ner.</p><table><thead><tr><th>Ordning</th><th>Kork</th><th>Exempel på analyser</th></tr></thead><tbody>${AGRP.map((g,i)=>`<tr><td>${i+1}</td><td>${g.tubes.map(t=>`<span class="tk" style="--tc:${TUBES[t].c}"><i></i>${TUBES[t].n}</span>`).join(' eller ')}<br><small>${TUBES[g.tubes[0]].t}</small></td><td>${g.an.join(', ')}</td></tr>`).join('')}</tbody></table><p class="note2">Exempel för övningen. På riktigt följer du alltid ditt laboratoriums tabell.</p></details>`}
 const VEN2_HTML=`<div class="wrap"><section class="anim v2" aria-label="Övning: venprov">
-<header><h2 style="margin:0">Öva: venprov steg för steg</h2>
-<p>Gör provtagningen som du gör den på riktigt. Dra en sak från brickan till rätt ställe, eller tryck på saken och sedan där den ska.</p>
+<header>${KICK}<h2 style="margin:0">Venprov steg för steg</h2>
+<p>Gör provtagningen som på riktigt. Dra en sak från brickan till rätt ställe. Du kan också trycka på saken och sedan på stället där den ska.</p>
 <div class="seg vmodes" role="group" aria-label="Nivå"><button data-m="guidad" aria-pressed="false">Guidad</button><button data-m="stod" aria-pressed="false">Med stöd</button><button data-m="sjalv" aria-pressed="false">Själv</button><button data-m="test" aria-pressed="false">Test</button></div>
 <p id="vModeTxt" class="vmt"></p></header>
 <div class="vtop"><div class="vtl" id="vTl" aria-hidden="true"></div>
@@ -1336,7 +1469,7 @@ const HYD=[{g:'0',n:'Övervätskad',c:'#f6f5dc'},{g:'1',n:'Bra',c:'#f7eea0'},{g:
 const HEM=[{g:'0',n:'Gul',b:'Ingen hematuri',c:'#efd04f'},{g:'1–2',n:'Ljusröd',b:'Lätt hematuri',c:'#de7a6a'},{g:'3–4',n:'Mörkröd',b:'Massiv hematuri',c:'#981c25'},{g:'5',n:'Svartröd',b:'Grav eller gammal hematuri',c:'#3d0b0f'}];
 const KSTEPS=['Handdesinfektion och rena handskar','Ställ mätkannan under tömningskranen utan att kranen nuddar kannan','Öppna kranen och låt urinen rinna ut','Stäng kranen och torka av den enligt lokal rutin','Läs av mängden och notera mängd, färg och klockslag'];
 const KAD_HTML=`<div class="wrap"><section class="anim" aria-label="Tömma urinpåse">
-<header><h2 style="margin:0">Töm påsen och bedöm urinen</h2><p>Töm urinpåsen steg för steg och titta på färgen. Välj en färg för att se exempel, eller öva på att bedöma själv.</p></header>
+<header>${KICK}<h2 style="margin:0">Töm påsen och bedöm urinen</h2><p>Töm urinpåsen steg för steg och titta på färgen. Välj en färg för att se exempel, eller öva på att bedöma själv.</p></header>
 <div class="kad"><div>
 <svg class="bag" id="kSvg" viewBox="0 0 300 460" role="img" aria-label="Urinpåse med tömningskran och mätkanna"></svg>
 <p class="kread" id="kRead"></p>
@@ -1418,7 +1551,7 @@ const W={kad:{html:()=>KAD_HTML,init:kadInit},bp:{html:()=>BP_HTML,init:bpInit},
 ICON.news='<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M5 12h3l1.5-3 2 6 1.5-3h6"/><path d="M8 21h8"/></svg>';
 Object.assign(GLOSS,{'news':'National Early Warning Score. Ett poängsystem som visar om en patient håller på att bli sämre.','saturation':'Hur mycket syre som finns i blodet, i procent. Mäts med en saturationsmätare på fingret.','andningsfrekvens':'Hur många andetag patienten tar på en minut.','acvpu':'Ett sätt att bedöma hur vaken patienten är: A vaken, C ny förvirring, V reagerar på tilltal, P reagerar på smärta, U reagerar inte alls.','grimma':'En tunn slang med två små pipar i näsan. Patienten får syrgas genom den.'});
 SKILLS.splice(SKILLS.findIndex(s=>s.id==='puls')+1,0,{id:'news',t:'vit',icon:'news',name:'NEWS2, kontroll av vitalparametrar',short:'Mät alla vitalparametrar, räkna ut NEWS-poängen och se vad poängen betyder.',
-desc:'[[NEWS]] hjälper dig att tidigt se om en patient håller på att bli sämre. Du mäter sju saker vid samma tillfälle: [[andningsfrekvens]], [[saturation]], om patienten får syrgas, det [[systoliska]] blodtrycket, puls, hur vaken patienten är och temperatur. Varje värde ger 0 till 3 poäng. Summan visar hur stor risken är och hur snabbt någon behöver göra något. Ofta är det du som undersköterska som mäter och rapporterar till sjuksköterskan.',
+desc:'[[NEWS]] hjälper dig att tidigt se om en patient håller på att bli sämre. Du mäter sju saker vid samma tillfälle:\n- [[andningsfrekvens]]\n- [[saturation]]\n- om patienten får syrgas\n- det [[systoliska]] blodtrycket\n- puls\n- hur vaken patienten är\n- temperatur.\n\nVarje värde ger 0 till 3 poäng. Summan visar hur stor risken är och hur snabbt någon behöver göra något. Ofta är det du som undersköterska som mäter och rapporterar till sjuksköterskan.',
 pts:['Mät **alla sju** parametrarna vid samma tillfälle och [[dokumentera]] dem tillsammans.','**Räkna andningen under en hel minut.** Gör det helst utan att patienten märker det. Du kan till exempel hålla kvar fingrarna på pulsen medan du räknar.','Kontrollera att saturationsmätarens puls stämmer med pulsen du känner vid handleden. Nagellack, kalla händer och rörelser kan ge fel värde.','Bedöm hur vaken patienten är med [[ACVPU]]. Ny förvirring (C) ger 3 poäng.','**3 poäng på en enda rad är en varning**, även om summan är låg.','Är du orolig för patienten, säg till sjuksköterskan direkt. Det gäller oavsett poäng.'],
 mist:['Du räknar andningen i 15 sekunder och gångrar med fyra.','Du säger till patienten att du ska räkna andetagen. Då andas patienten ofta annorlunda.','Du sätter saturationsmätaren på ett finger med nagellack och litar på värdet.','Du glömmer att räkna med syrgasen. Syrgas ger 2 poäng.','Du missar att en enda rad gav 3 poäng, eftersom summan var låg.'],
 story:{who:'Gösta, 79 år',where:'Medicinavdelning, kvällspass',text:['Gösta är inlagd för lunginflammation. Han får syrgas genom en [[grimma]]. För fyra timmar sedan var NEWS 3.','Nu andas han snabbare, tycker du. Han svarar kort när du pratar med honom. Sjuksköterskan är upptagen hos en annan patient.']},
@@ -1456,29 +1589,29 @@ function nRandom(){const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),sys=R(86,1
 const NBP_I=PATS.length; /* plats för NEWS-patienten i blodtrycksövningen */
 const nTool={cuffA:['Automatisk blodtrycksmanschett','arm'],bpM:['Manschett och stetoskop','arm'],palp:['Palpera pulsen','wrist'],sat:['Saturationsmätare','hand'],temp:['Örontermometer','ear'],o2:['Titta på syrgasen','o2'],rr:['Räkna andningen'],talk:['Prata med patienten']};
 const NEWS_HTML=()=>`<div class="wrap"><section class="anim" aria-label="Övning: NEWS2">
-<header><h2 style="margin:0">Öva: hel NEWS-kontroll</h2><p>Mät alla sju parametrar på patienten, fyll i protokollet, räkna ut poängen och bedöm vad den betyder. Välj ett verktyg och tryck sedan på patienten där det ska användas.</p></header>
+<header>${KICK}<h2 style="margin:0">Gör en hel NEWS-kontroll</h2><ol class="howlist"><li>Välj ett verktyg. Tryck sedan på patienten där verktyget ska användas.</li><li>Mät alla sju värden. De skrivs in i protokollet.</li><li>Välj poäng på varje rad och räkna ihop.</li><li>Välj vad summan betyder och tryck på Kontrollera.</li></ol></header>
 <div class="news"><div>
 <div class="ctrl"><label for="nPat">Patient<select id="nPat">${NPATS.map((p,i)=>`<option value="${i}">${p.n}</option>`).join('')}</select></label></div>
 <div class="seg" role="group" aria-label="Mätsätt"><button id="nmA" aria-pressed="true">Automatisk mätning</button><button id="nmM" aria-pressed="false">Manuell mätning</button></div>
-<p id="nBg" style="margin:0 0 10px;color:var(--mute)"></p>
+<p id="nBg" class="intro"></p>
 <svg class="pscene" id="nSc" viewBox="0 0 320 360" role="img" aria-label="Patienten sitter i sängen"></svg>
 <div class="mon" id="nMon"></div>
 </div><div>
-<h3 style="font-size:17px;margin:0 0 8px">Verktyg</h3>
+<h3 class="nh">Verktyg</h3>
 <div class="tray" id="nTray" style="margin-top:0"></div>
 <div class="msg" id="nMsg" aria-live="polite"></div>
 <div class="nst" id="nSt"></div>
-<h3 style="font-size:17px;margin:18px 0 8px">Att mäta</h3>
+<h3 class="nh" style="margin-top:18px">Att mäta</h3>
 <ol class="ksteps" id="nTodo"></ol>
 </div>
-<div class="prot"><h3 style="font-size:19px;margin:0 0 6px">NEWS-protokoll</h3><p style="margin:0 0 10px;color:var(--mute)">Dina mätvärden fylls i här. Välj poäng för varje rad, räkna ihop och välj vad summan betyder.</p>
+<div class="prot"><h3 style="font-size:19px;margin:0 0 6px">NEWS-protokoll</h3><p class="intro">Dina mätvärden skrivs in här. Välj poäng på varje rad, räkna ihop och välj vad summan betyder.</p>
 <div style="overflow-x:auto"><table><thead><tr><th>Parameter</th><th>Värde</th><th>Poäng</th></tr></thead><tbody id="nRows"></tbody></table></div>
 <div class="tot"><label for="nTot" style="font-weight:700">Summa NEWS</label><input id="nTot" type="number" inputmode="numeric" min="0" max="20"></div>
 <b>Vad betyder poängen?</b><div class="risk" id="nRisk">${Object.entries(NLVL).map(([k,l])=>`<label><input type="radio" name="nRisk" value="${k}"><span>${l[0]}</span></label>`).join('')}</div>
 <div class="btns" style="justify-content:flex-start"><button class="btn" id="nChk">Kontrollera</button><button class="btn2" id="nNew">Börja om</button></div>
 <div class="msg" id="nRes" aria-live="polite"></div>
 <details><summary>Visa poängtabellen för NEWS2</summary><div class="ntab"><table><thead><tr><th>Parameter</th>${[3,2,1,0,1,2,3].map(p=>`<th class="p${p}">${p}</th>`).join('')}</tr></thead><tbody>${NTAB.map(r=>`<tr><td>${r[0]}</td>${r.slice(1).map((c,i)=>`<td class="p${[3,2,1,0,1,2,3][i]}">${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
-<p style="font-size:14px;color:var(--mute)">Syremättnad skala 2 används bara när läkaren har ordinerat det, till exempel vid vissa lungsjukdomar. Den ingår inte i övningen. Läs mer i Vårdhandboken: <a href="https://www.vardhandboken.se/vard-och-behandling/akut-bedomning-och-skattning/bedomning-enligt-news/bedomningsskala/" target="_blank" rel="noopener">Bedömningsskala</a> och <a href="https://www.vardhandboken.se/vard-och-behandling/akut-bedomning-och-skattning/bedomning-enligt-news/atgarder-enligt-news/" target="_blank" rel="noopener">Åtgärder enligt NEWS</a>.</p></details>
+<p class="note">Syremättnad skala 2 används bara när läkaren har ordinerat det, till exempel vid vissa lungsjukdomar. Den ingår inte i övningen. Läs mer i Vårdhandboken: <a href="https://www.vardhandboken.se/vard-och-behandling/akut-bedomning-och-skattning/bedomning-enligt-news/bedomningsskala/" target="_blank" rel="noopener">Bedömningsskala</a> och <a href="https://www.vardhandboken.se/vard-och-behandling/akut-bedomning-och-skattning/bedomning-enligt-news/atgarder-enligt-news/" target="_blank" rel="noopener">Åtgärder enligt NEWS</a>.</p></details>
 </div></div></section></div><div id="nBpBox"></div>`;
 function newsInit(){
   const $=id=>document.getElementById(id),svg=$('nSc');
@@ -1503,7 +1636,7 @@ function newsInit(){
     const flow=p.o2,ball=96-Math.min(4,flow)*10;
     const hand=(x,y,side)=>`<g><ellipse cx="${x}" cy="${y}" rx="15" ry="12" ${S}/>${[-9,-3,3,9].map(d=>`<ellipse cx="${x+d}" cy="${y+12}" rx="3.2" ry="5" ${S}/>`).join('')}${p.nail&&side==='R'?[-9,-3,3,9].map(d=>`<ellipse cx="${x+d}" cy="${y+15}" rx="2" ry="2" fill="#d3264a"/>`).join(''):''}</g>`;
     let s=`<rect x="95" y="22" width="130" height="118" rx="30" fill="#f4f6f8" stroke="#cfd8de"/>
-    <g id="nFlow"><rect x="14" y="14" width="56" height="96" rx="8" fill="#eef3f6" stroke="#9fb2ba"/><text x="42" y="30" text-anchor="middle">O₂</text><rect x="35" y="38" width="14" height="62" rx="7" fill="#fff" stroke="#9fb2ba"/><circle cx="42" cy="${ball}" r="5" fill="#2f6db3"/><text x="42" y="124" text-anchor="middle">${flow} l/min</text></g>
+    <g id="nFlow"><rect x="14" y="14" width="56" height="118" rx="8" fill="#eef3f6" stroke="#9fb2ba"/><text x="42" y="30" text-anchor="middle">O₂</text><rect x="35" y="38" width="14" height="62" rx="7" fill="#fff" stroke="#9fb2ba"/><circle cx="42" cy="${ball}" r="5" fill="#2f6db3"/><text x="42" y="124" text-anchor="middle">${flow} l/min</text></g>
     <ellipse cx="160" cy="74" rx="43" ry="45" fill="${hair}"/>
     <g class="chest" id="nChest"><path d="M108 150L96 228L126 294M212 150L224 228L194 294" fill="none" stroke="#a8724e" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
     <path d="M108 150L96 228L126 294M212 150L224 228L194 294" fill="none" stroke="#e8b48c" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
@@ -1597,7 +1730,7 @@ function newsInit(){
       st.bpBusy=String(Math.max(0,Math.round(pr)));mon();later(tick,90)};later(tick,300)}
   function manualBp(){clearBp();PATS[NBP_I]={n:p.n,s:p.sys,d:p.dia,hr:p.hr};
     const box=$('nBpBox');box.innerHTML=BP_HTML;const sel=$('bpPat');sel.insertAdjacentHTML('beforeend',`<option value="${NBP_I}">${p.n}</option>`);sel.value=NBP_I;sel.closest('label').hidden=true;
-    box.querySelector('header h2').textContent=`Mät blodtrycket på ${p.n.split(',')[0]}`;box.querySelector('header p').textContent='Öva själv: läs av utan siffror. Mät själv: pumpa och öppna skruven själv. Ha ljudet på. Skriv sedan in värdet i rutan i NEWS-övningen ovanför.';
+    box.querySelector('header h2').textContent=`Mät blodtrycket på ${p.n.split(',')[0]}`;box.querySelector('header p').textContent='Mät blodtrycket här. Ha ljudet på. Skriv sedan in värdet i rutan i NEWS-övningen ovanför.';
     const n=stops.length;bpInit();bpStop=stops[n];$('mShow').hidden=true;$('mPrac').click();
     say('Manschetten sitter på överarmen och stetoskopet i armvecket. Mät blodtrycket i övningen nedanför.','good');
     $('nSt').innerHTML=`<p><b>Manuell blodtrycksmätning</b></p><p><a href="#nBpBox" id="nBpLink">Gå till blodtrycksmätningen ↓</a></p><form class="row" id="nBpF"><label for="nSys">Ditt avlästa blodtryck</label><input id="nSys" type="number" inputmode="numeric" min="40" max="300" required aria-label="Systoliskt"> / <input id="nDia" type="number" inputmode="numeric" min="20" max="200" required aria-label="Diastoliskt"><button class="btn">Spara</button></form>`;
@@ -1617,9 +1750,9 @@ function newsInit(){
     $('nSt').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{setV('acvpu',b.dataset.c);$('nSt').innerHTML=`<p>Sparat i protokollet: ${b.dataset.c}, ${ACVPU[b.dataset.c][0]}.</p>`})}
   /* ---- protokoll ---- */
   $('nRows').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.pts[b.dataset.k]=+b.dataset.n;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
-  function check(){const miss=NROWS.filter(r=>st.v[r.k]==null).map(r=>r.n.toLowerCase());
+  function check(){const miss=NROWS.filter(r=>st.v[r.k]==null).map(r=>r.n.charAt(0).toLowerCase()+r.n.slice(1));
     if(miss.length){$('nRes').innerHTML=`<p class="bad">Du har inte mätt allt än. Kvar: ${miss.join(', ')}.</p>`;return}
-    const nop=NROWS.filter(r=>st.pts[r.k]==null);if(nop.length){$('nRes').innerHTML=`<p class="bad">Välj poäng på alla rader. Saknas: ${nop.map(r=>r.n.toLowerCase()).join(', ')}.</p>`;return}
+    const nop=NROWS.filter(r=>st.pts[r.k]==null);if(nop.length){$('nRes').innerHTML=`<p class="bad">Välj poäng på alla rader. Saknas: ${nop.map(r=>r.n.charAt(0).toLowerCase()+r.n.slice(1)).join(', ')}.</p>`;return}
     const li=[];let tot=0,any3=false,ptsOk=0;
     NROWS.forEach(r=>{const v=st.v[r.k],c=NSC[r.k](v),u=st.pts[r.k];tot+=c;if(c===3)any3=true;if(u===c)ptsOk++;
       li.push([u===c,`${r.n}: ${valTxt(r.k)} ger ${c} poäng.${u===c?'':` Du valde ${u}.`}`])});
